@@ -1,0 +1,3 @@
+.legal { padding-top: var(--space-6); padding-bottom: var(--space-16); }
+.legal__head { margin: var(--space-8) 0 var(--space-6); h1 { margin: var(--space-2) 0; } }
+.legal__content { max-width: 860px; padding: clamp(20px, 5vw, 48px); section + section { margin-top: var(--space-7); } h2 { font-size: 1.15rem; } p { color: var(--color-text-muted); line-height: 1.75; } }

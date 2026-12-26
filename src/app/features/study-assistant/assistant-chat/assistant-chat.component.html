@@ -1,0 +1,103 @@
+<app-page-header title="Study assistant" subtitle="Ask about study plans, revision, focus and exam preparation.">
+  <a routerLink="matches" class="btn btn--outline"><span class="icon" aria-hidden="true">travel_explore</span>Library matches</a>
+</app-page-header>
+
+<app-ai-mode-banner
+  class="mb-4"
+  [connected]="connected"
+  demoMessage="Replies are prewritten study tips matched to your question by keywords. They are not written by an AI model."
+/>
+
+<div class="chat">
+  <app-chat-history-list
+    class="history"
+    [class.is-open]="showHistory()"
+    [conversations]="history.conversations()"
+    [activeId]="activeId()"
+    (newChat)="newChat()"
+    (openChat)="open($event)"
+    (remove)="remove($event)"
+    (clearAll)="clearAll()"
+  />
+
+  <section class="pane" aria-label="Conversation">
+    <header class="pane__head">
+      <button type="button" class="btn btn--icon btn--ghost show-mobile" (click)="showHistory.set(!showHistory())" [attr.aria-expanded]="showHistory()" aria-label="Show chat history">
+        <span class="icon" aria-hidden="true">history</span>
+      </button>
+      <h2>{{ active()?.title ?? 'New chat' }}</h2>
+    </header>
+
+    <div class="pane__messages" #scroller aria-live="polite">
+      @if (!messages().length) {
+        <div class="welcome">
+          <span class="welcome__icon"><span class="icon" aria-hidden="true">school</span></span>
+          <h3>How can I help you study today?</h3>
+          <p>Pick a question to start, or type your own.</p>
+          <div class="suggestions">
+            @for (q of suggestions.data() ?? []; track q.text) {
+              <button type="button" class="suggestion" (click)="send(q.text)" [disabled]="pending()">
+                <span class="icon" aria-hidden="true">{{ q.icon }}</span>{{ q.text }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+
+      @for (m of messages(); track m.id) {
+        <article class="msg" [class.msg--user]="m.role === 'user'" [class.msg--error]="m.source === 'error'">
+          @if (m.role === 'assistant') {
+            <span class="msg__avatar" aria-hidden="true"><span class="icon">{{ m.source === 'error' ? 'error' : 'school' }}</span></span>
+          }
+          <div class="msg__bubble">
+            @if (m.role === 'user') {
+              <p class="msg__plain">{{ m.content }}</p>
+            } @else {
+              <app-rich-text [content]="m.content" />
+              <footer class="msg__foot">
+                @switch (m.source) {
+                  @case ('demo') { <span class="badge badge--warning">Demo reply · prewritten tip</span> }
+                  @case ('ai') { <span class="badge badge--accent">AI-generated · may contain mistakes</span> }
+                  @case ('error') {
+                    <button type="button" class="btn btn--outline btn--sm" (click)="retry(m)" [disabled]="pending()"><span class="icon" aria-hidden="true">refresh</span>Retry</button>
+                  }
+                }
+                @if (m.source !== 'error') {
+                  <button type="button" class="btn btn--icon btn--ghost" (click)="copy(m)" aria-label="Copy reply"><span class="icon" aria-hidden="true">content_copy</span></button>
+                }
+              </footer>
+            }
+          </div>
+        </article>
+      }
+
+      @if (pending()) {
+        <article class="msg" aria-label="Assistant is replying">
+          <span class="msg__avatar" aria-hidden="true"><span class="icon">school</span></span>
+          <div class="msg__bubble typing"><span></span><span></span><span></span></div>
+        </article>
+      }
+    </div>
+
+    <form class="composer" (submit)="$event.preventDefault(); send()">
+      <label class="sr-only" for="chat-input">Your question</label>
+      <textarea
+        id="chat-input"
+        #composer
+        rows="1"
+        class="form-control"
+        placeholder="Ask a study question…"
+        [value]="draft()"
+        [attr.maxlength]="maxLength"
+        (input)="onDraftInput($event)"
+        (keydown)="onKeydown($event)"
+      ></textarea>
+      @if (pending()) {
+        <button type="button" class="btn btn--outline" (click)="stop()"><span class="icon" aria-hidden="true">stop_circle</span>Stop</button>
+      } @else {
+        <button type="submit" class="btn btn--primary" [disabled]="!canSend()" aria-label="Send"><span class="icon" aria-hidden="true">send</span></button>
+      }
+    </form>
+    <p class="composer__hint">Enter to send · Shift + Enter for a new line · {{ draft().length }}/{{ maxLength }}</p>
+  </section>
+</div>

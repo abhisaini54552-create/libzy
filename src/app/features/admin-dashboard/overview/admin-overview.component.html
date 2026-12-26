@@ -1,0 +1,19 @@
+<app-page-header [title]="greeting()" subtitle="Platform health and activity at a glance." />
+
+@if (stats.loading()) {
+  <app-loader label="Loading platform overview…" />
+} @else if (stats.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load your dashboard" [message]="error">
+    <button type="button" class="btn btn--primary" (click)="stats.reload()">
+      <span class="icon" aria-hidden="true">refresh</span>Try again
+    </button>
+  </app-empty-state>
+} @else {
+  <section class="grid grid--stats" aria-label="Key metrics">
+    @for (metric of stats.data() ?? []; track metric.id) {
+      <app-stat-card [metric]="metric" />
+    } @empty {
+      <app-empty-state icon="query_stats" title="No data yet" message="Metrics will appear here once there is activity." />
+    }
+  </section>
+}

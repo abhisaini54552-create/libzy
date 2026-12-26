@@ -1,0 +1,30 @@
+<form class="search" [class.search--lg]="size() === 'lg'" [formGroup]="form" (ngSubmit)="submit()" role="search">
+  <label class="search__field">
+    <span class="icon" aria-hidden="true">search</span>
+    <span class="sr-only">Search libraries</span>
+    <input type="search" formControlName="q" placeholder="Library name, area or exam (e.g. Vijay Nagar, UPSC)" autocomplete="off" />
+  </label>
+  @if (cities().length) {
+    <label class="search__city">
+      <span class="icon" aria-hidden="true">location_city</span>
+      <span class="sr-only">City</span>
+      <select formControlName="city">
+        <option value="">All cities</option>
+        @for (c of cities(); track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+    </label>
+  }
+  <div class="search__actions">
+    <button type="button" class="btn btn--ghost" (click)="locate.emit()" [disabled]="locating()" title="Use my current location">
+      @if (locating()) {
+        <span class="btn__spinner" aria-hidden="true"></span>
+      } @else {
+        <span class="icon" aria-hidden="true">my_location</span>
+      }
+      <span>Near me</span>
+    </button>
+    <button type="submit" class="btn btn--primary">Search</button>
+  </div>
+</form>

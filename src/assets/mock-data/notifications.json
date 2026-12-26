@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ntf-demo-1",
+    "userId": "u-student-001",
+    "type": "booking",
+    "title": "Seat reminder",
+    "message": "Your morning slot at The Focus Room starts in 2 days. Seat C4 is reserved for you.",
+    "link": "/student/bookings/bkg-demo-2",
+    "createdAt": "2026-12-22T04:30:00.000Z",
+    "read": false
+  },
+  {
+    "id": "ntf-demo-2",
+    "userId": "u-student-001",
+    "type": "membership",
+    "title": "Membership renews soon",
+    "message": "Your Monthly Reserved plan at Gyan Deep Library renews automatically in 18 days.",
+    "link": "/student/memberships",
+    "createdAt": "2026-12-21T05:30:00.000Z",
+    "read": false
+  },
+  {
+    "id": "ntf-demo-3",
+    "userId": "u-student-001",
+    "type": "payment",
+    "title": "Payment received",
+    "message": "Payment for your evening slot at Udaan Reading Hub was successful.",
+    "link": "/student/payments",
+    "createdAt": "2026-12-15T06:30:00.000Z",
+    "read": false
+  },
+  {
+    "id": "ntf-demo-4",
+    "userId": "u-student-001",
+    "type": "payment",
+    "title": "Payment failed",
+    "message": "A card payment for Udaan Reading Hub was declined. No money was deducted.",
+    "link": "/student/payments",
+    "createdAt": "2026-12-15T07:30:00.000Z",
+    "read": true
+  },
+  {
+    "id": "ntf-demo-5",
+    "userId": "u-student-001",
+    "type": "reminder",
+    "title": "Weekly goal almost there",
+    "message": "You are 4 hours away from your 30-hour weekly study goal. Keep going!",
+    "link": "/student/dashboard",
+    "createdAt": "2026-12-20T08:30:00.000Z",
+    "read": true
+  },
+  {
+    "id": "ntf-demo-6",
+    "userId": "u-student-001",
+    "type": "booking",
+    "title": "Booking cancelled",
+    "message": "Your booking SL-EK2R5T at Ekagra Library was cancelled and refunded.",
+    "link": "/student/bookings/bkg-demo-5",
+    "createdAt": "2026-11-22T09:30:00.000Z",
+    "read": true
+  },
+  {
+    "id": "ntf-demo-7",
+    "userId": "u-student-001",
+    "type": "system",
+    "title": "Welcome to Libzy",
+    "message": "Find libraries near you, book seats and track your study progress — all in one place.",
+    "link": "/libraries",
+    "createdAt": "2026-07-15T10:30:00.000Z",
+    "read": true
+  },
+  {
+    "id": "ntf-own-1",
+    "userId": "u-owner-001",
+    "type": "booking",
+    "title": "New booking",
+    "message": "Ananya Patel booked seat B2 at Gyan Deep Library (Monthly).",
+    "link": "/owner/students",
+    "createdAt": "@today+0d",
+    "read": false
+  },
+  {
+    "id": "ntf-own-2",
+    "userId": "u-owner-001",
+    "type": "payment",
+    "title": "Payout scheduled",
+    "message": "Your weekly payout will be processed on Friday.",
+    "link": "/owner/dashboard",
+    "createdAt": "@today-1d",
+    "read": false
+  },
+  {
+    "id": "ntf-own-3",
+    "userId": "u-owner-001",
+    "type": "system",
+    "title": "Complete your listing",
+    "message": "Libraries with 6+ photos get more enquiries. Add photos to The Focus Room.",
+    "link": "/owner/libraries",
+    "createdAt": "@today-3d",
+    "read": true
+  }
+]

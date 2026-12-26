@@ -1,0 +1,103 @@
+<div class="reviews__head">
+  <h2>Reviews</h2>
+  @if (summary().total) {
+    <label>
+      <span class="sr-only">Sort reviews</span>
+      <select class="form-control" #sortSel (change)="onSort(sortSel.value)">
+        @for (o of sortOptions; track o.value) {
+          <option [value]="o.value" [selected]="o.value === sort()">{{ o.label }}</option>
+        }
+      </select>
+    </label>
+  }
+</div>
+
+@if (user()?.role === 'student') {
+  <form class="review-form card" [formGroup]="reviewForm" (ngSubmit)="submitReview()" novalidate>
+    <h3>Share your experience</h3>
+    @if (reviewError(); as message) { <p class="form-error" role="alert">{{ message }}</p> }
+    <div class="form-grid form-grid--2">
+      <label class="form-field"><span class="form-label">Rating</span><select class="form-control" formControlName="rating">@for (rating of [5,4,3,2,1]; track rating) { <option [ngValue]="rating">{{ rating }} star{{ rating === 1 ? '' : 's' }}</option> }</select></label>
+      <label class="form-field"><span class="form-label">Review title</span><input class="form-control" formControlName="title" maxlength="80" /></label>
+    </div>
+    <label class="form-field"><span class="form-label">Your review</span><textarea class="form-control" formControlName="comment" rows="4" minlength="20" maxlength="1200" placeholder="What should other students know about this library?"></textarea><small class="form-hint">At least 20 characters. Keep feedback specific and respectful.</small></label>
+    <button class="btn btn--primary" type="submit" [disabled]="submitting()">{{ submitting() ? 'Submitting…' : 'Submit review' }}</button>
+  </form>
+} @else if (!user()) {
+  <p class="review-signin"><a routerLink="/auth/login">Sign in as a student</a> to write a review.</p>
+}
+
+@if (reviews.loading() && !reviews.data()) {
+  <app-loader label="Loading reviews…" />
+} @else if (reviews.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load reviews" [message]="error">
+    <button type="button" class="btn btn--outline" (click)="reviews.reload()">Try again</button>
+  </app-empty-state>
+} @else if (summary().total === 0) {
+  <app-empty-state icon="rate_review" title="No reviews yet" message="Students who study here will be able to share their experience." />
+} @else {
+  <div class="summary card">
+    <div class="summary__score">
+      <strong>{{ summary().average | number: '1.1-1' }}</strong>
+      <app-rating-stars [rating]="summary().average" />
+      <span>{{ summary().total }} reviews</span>
+    </div>
+    <ul class="summary__bars">
+      @for (row of summary().breakdown; track row.stars) {
+        <li>
+          <span>{{ row.stars }} <span class="icon icon--filled" aria-hidden="true">star</span></span>
+          <span
+            class="bar"
+            role="progressbar"
+            [attr.aria-valuenow]="row.percent"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-label]="row.stars + ' star reviews'"
+          >
+            <span [style.width.%]="row.percent"></span>
+          </span>
+          <span class="summary__count">{{ row.count }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <ul class="list">
+    @for (review of shown(); track review.id) {
+      <li class="review">
+        <div class="review__head">
+          <span class="avatar">{{ review.userName | initials }}</span>
+          <div>
+            <strong>{{ review.userName }}</strong>
+            <small>{{ review.createdAt | timeAgo }}</small>
+          </div>
+          <app-rating-stars class="review__stars" [rating]="review.rating" size="sm" />
+        </div>
+        <h3>{{ review.title }}</h3>
+        <p>{{ review.comment }}</p>
+        @if (review.ownerReply; as reply) {
+          <div class="review__reply">
+            <strong><span class="icon" aria-hidden="true">storefront</span>Response from the owner</strong>
+            <p>{{ reply.message }}</p>
+          </div>
+        }
+        <button
+          type="button"
+          class="helpful"
+          [class.is-voted]="hasVoted(review)"
+          (click)="markHelpful(review)"
+          [disabled]="hasVoted(review)"
+        >
+          <span class="icon" [class.icon--filled]="hasVoted(review)" aria-hidden="true">thumb_up</span>
+          Helpful ({{ review.helpfulCount + (hasVoted(review) ? 1 : 0) }})
+        </button>
+      </li>
+    }
+  </ul>
+
+  @if (remaining() > 0) {
+    <button type="button" class="btn btn--outline btn--block" (click)="showMore()">
+      Show more reviews ({{ remaining() }} left)
+    </button>
+  }
+}

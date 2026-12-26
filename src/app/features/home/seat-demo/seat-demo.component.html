@@ -1,0 +1,54 @@
+<div class="demo card">
+  <div class="demo__hall">
+    <div class="demo__front"><span class="icon" aria-hidden="true">meeting_room</span>Entrance</div>
+    @for (row of rows; track row.row) {
+      <div class="demo__row">
+        @for (s of row.seats; track s.label) {
+          <button
+            type="button"
+            class="seat seat--{{ s.category }}"
+            [class.is-selected]="seat().label === s.label"
+            [disabled]="s.taken"
+            [attr.aria-pressed]="seat().label === s.label"
+            [attr.aria-label]="'Seat ' + s.label + ', ' + categoryMeta[s.category].label + (s.taken ? ', taken' : '')"
+            (click)="seat.set(s)"
+          >{{ s.label }}</button>
+        }
+      </div>
+    }
+    <ul class="demo__legend">
+      <li><i class="seat"></i>Standard</li>
+      <li><i class="seat seat--premium"></i>Premium</li>
+      <li><i class="seat seat--cabin"></i>Cabin</li>
+      <li><i class="seat is-taken"></i>Taken</li>
+    </ul>
+  </div>
+
+  <div class="demo__side">
+    <div class="demo__slots" role="group" aria-label="Time slot">
+      @for (key of slots; track key) {
+        <button type="button" [class.is-active]="slot() === key" [attr.aria-pressed]="slot() === key" (click)="slot.set(key)">
+          <span class="icon" aria-hidden="true">{{ slotMeta[key].icon }}</span>{{ slotMeta[key].label }}
+        </button>
+      }
+    </div>
+    <div aria-live="polite">
+      <h3>Seat {{ seat().label }} · {{ categoryMeta[seat().category].label }}</h3>
+      <p class="text-muted text-sm">{{ categoryMeta[seat().category].description }}. {{ slotMeta[slot()].hours }}.</p>
+      <dl>
+        <div><dt>Monthly plan (example)</dt><dd>{{ price().base | inr }}</dd></div>
+        @if (price().slotAdjustment) {
+          <div><dt>{{ slotMeta[slot()].label }} slot</dt><dd>−{{ -price().slotAdjustment | inr }}</dd></div>
+        }
+        @if (price().seatSurcharge) {
+          <div><dt>{{ categoryMeta[seat().category].label }} seat</dt><dd>+{{ price().seatSurcharge | inr }}</dd></div>
+        }
+        <div><dt>GST (18%)</dt><dd>+{{ price().gst | inr }}</dd></div>
+        <div class="demo__total"><dt>Total</dt><dd>{{ price().total | inr }}</dd></div>
+      </dl>
+    </div>
+    <a class="btn btn--primary btn--block" routerLink="/libraries" [queryParams]="{ available: true }">
+      Find a real seat<span class="icon" aria-hidden="true">arrow_forward</span>
+    </a>
+  </div>
+</div>

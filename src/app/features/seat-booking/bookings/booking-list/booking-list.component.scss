@@ -1,0 +1,10 @@
+.cell-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  a { color: var(--color-secondary); font-weight: 600; }
+  small { color: var(--color-text-muted); font-size: 0.78rem; }
+}
+
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.actions { text-align: right; }

@@ -1,0 +1,55 @@
+@if (layout.sidebarOpen()) {
+  <div class="backdrop" (click)="layout.closeSidebar()" aria-hidden="true"></div>
+}
+<aside
+  class="sidebar"
+  [class.sidebar--open]="layout.sidebarOpen()"
+  [class.sidebar--collapsed]="layout.sidebarCollapsed()"
+  aria-label="Main navigation"
+>
+  <div class="sidebar__brand">
+    <a routerLink="/" class="brand">
+      <span class="brand__mark"><span class="icon" aria-hidden="true">local_library</span></span>
+      <span class="sidebar__label brand__text">
+        <strong>{{ appName }}</strong>
+        <small>{{ subtitle() }}</small>
+      </span>
+    </a>
+    <button type="button" class="btn btn--icon btn--ghost sidebar__close" (click)="layout.closeSidebar()" aria-label="Close navigation">
+      <span class="icon" aria-hidden="true">close</span>
+    </button>
+  </div>
+
+  <nav class="sidebar__nav">
+    @for (section of sections(); track $index) {
+      @if (section.title) {
+        <p class="sidebar__section">{{ section.title }}</p>
+      }
+      @for (item of section.items; track item.route) {
+        <a
+          class="sidebar__link"
+          [routerLink]="item.route"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+          [attr.title]="layout.sidebarCollapsed() ? item.label : null"
+        >
+          <span class="icon" aria-hidden="true">{{ item.icon }}</span>
+          <span class="sidebar__label">{{ item.label }}</span>
+        </a>
+      }
+    }
+  </nav>
+
+  @if (auth.user(); as user) {
+    <div class="sidebar__footer">
+      <span class="avatar">{{ user.name | initials }}</span>
+      <div class="sidebar__label sidebar__user">
+        <strong>{{ user.name }}</strong>
+        <small>{{ user.email }}</small>
+      </div>
+      <button type="button" class="btn btn--icon btn--ghost" (click)="logout()" aria-label="Sign out" title="Sign out">
+        <span class="icon" aria-hidden="true">logout</span>
+      </button>
+    </div>
+  }
+</aside>

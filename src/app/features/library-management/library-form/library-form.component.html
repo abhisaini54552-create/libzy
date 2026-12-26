@@ -1,0 +1,205 @@
+<a routerLink="/owner/libraries" class="back-link"><span class="icon" aria-hidden="true">arrow_back</span>My libraries</a>
+<app-page-header
+  [title]="isEdit() ? 'Edit ' + (existing()?.name ?? 'library') : 'Add a library'"
+  [subtitle]="isEdit() ? 'Changes go live on your listing as soon as you save.' : 'New listings are checked by our team before they appear to students.'"
+/>
+
+@if (loading()) {
+  <app-loader label="Loading library…" />
+} @else if (loadError(); as error) {
+  <app-empty-state icon="error" tone="danger" title="Couldn't open this library" [message]="error">
+    <a routerLink="/owner/libraries" class="btn btn--primary">Back to my libraries</a>
+  </app-empty-state>
+} @else {
+  <form class="lib-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <section class="panel">
+      <div class="panel__head"><h2>Basics</h2></div>
+      <div class="panel__body form-grid">
+        <div class="form-field">
+          <label class="form-label" for="lf-name">Library name</label>
+          <input id="lf-name" class="form-control" formControlName="name" />
+          <app-field-error [control]="form.controls.name" label="Library name" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="lf-desc">Description</label>
+          <textarea id="lf-desc" class="form-control" rows="4" formControlName="description"></textarea>
+          <span class="form-hint">{{ form.controls.description.value.length }}/1000 · mention the study environment, rules and what makes it special.</span>
+          <app-field-error [control]="form.controls.description" label="Description" />
+        </div>
+        <div class="form-grid form-grid--2">
+          <div class="form-field">
+            <label class="form-label" for="lf-phone">Contact mobile</label>
+            <input id="lf-phone" class="form-control" formControlName="phone" inputmode="numeric" maxlength="10" />
+            <app-field-error [control]="form.controls.phone" label="Mobile number" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="lf-email">Contact email</label>
+            <input id="lf-email" class="form-control" type="email" formControlName="email" />
+            <app-field-error [control]="form.controls.email" label="Email" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="lf-tags">Tags <span class="text-muted">(optional, comma separated)</span></label>
+          <input id="lf-tags" class="form-control" formControlName="tags" placeholder="e.g. UPSC, silent zone, girls only" />
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head"><h2>Location</h2></div>
+      <div class="panel__body form-grid" formGroupName="address">
+        <div class="form-field">
+          <label class="form-label" for="lf-line1">Building and street</label>
+          <input id="lf-line1" class="form-control" formControlName="line1" />
+          <app-field-error [control]="form.controls.address.controls.line1" label="Address" />
+        </div>
+        <div class="form-grid form-grid--2">
+          <div class="form-field">
+            <label class="form-label" for="lf-area">Area</label>
+            <input id="lf-area" class="form-control" formControlName="area" placeholder="e.g. Vijay Nagar" />
+            <app-field-error [control]="form.controls.address.controls.area" label="Area" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="lf-city">City</label>
+            <select id="lf-city" class="form-control" formControlName="city">
+              @for (city of cities; track city) { <option [value]="city">{{ city }}</option> }
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="lf-state">State</label>
+            <input id="lf-state" class="form-control" formControlName="state" />
+            <app-field-error [control]="form.controls.address.controls.state" label="State" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="lf-pin">PIN code</label>
+            <input id="lf-pin" class="form-control" formControlName="pincode" inputmode="numeric" maxlength="6" />
+            <app-field-error [control]="form.controls.address.controls.pincode" label="PIN code" />
+          </div>
+        </div>
+      </div>
+      <div class="panel__body form-grid loc">
+        <div class="form-grid form-grid--2">
+          <div class="form-field">
+            <label class="form-label" for="lf-lat">Latitude</label>
+            <input id="lf-lat" class="form-control" type="number" step="0.0001" [formControl]="form.controls.lat" />
+            <app-field-error [control]="form.controls.lat" label="Latitude" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="lf-lng">Longitude</label>
+            <input id="lf-lng" class="form-control" type="number" step="0.0001" [formControl]="form.controls.lng" />
+            <app-field-error [control]="form.controls.lng" label="Longitude" />
+          </div>
+        </div>
+        <app-map-view [markers]="marker()" height="220px" />
+        <a class="text-sm" [href]="mapsLink()" target="_blank" rel="noopener">Check this pin on Google Maps <span class="icon" aria-hidden="true">open_in_new</span></a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head"><h2>Facilities</h2></div>
+      <div class="panel__body facility-grid">
+        @for (f of facilities; track f.key) {
+          <label class="facility" [class.facility--on]="hasFacility(f.key)">
+            <input type="checkbox" class="sr-only" [checked]="hasFacility(f.key)" (change)="toggleFacility(f.key)" />
+            <span class="icon" aria-hidden="true">{{ f.icon }}</span>{{ f.label }}
+          </label>
+        }
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>Opening hours</h2>
+        <label class="switch">
+          <input type="checkbox" [formControl]="form.controls.isOpen24x7" />
+          <span class="switch__track" aria-hidden="true"></span>Open 24×7
+        </label>
+      </div>
+      <div class="panel__body">
+        @if (form.controls.isOpen24x7.value) {
+          <p class="text-muted text-sm mb-0">Students will see this library as open round the clock.</p>
+        } @else {
+          <div class="hours">
+            @for (group of hours; track group.controls.day.value; let first = $first) {
+              <div class="hours__row" [formGroup]="group">
+                <strong>{{ dayLabel[group.controls.day.value] }}</strong>
+                <label class="checkbox"><input type="checkbox" formControlName="closed" />Closed</label>
+                @if (!group.controls.closed.value) {
+                  <input class="form-control" type="time" formControlName="open" [attr.aria-label]="dayLabel[group.controls.day.value] + ' opening time'" />
+                  <input class="form-control" type="time" formControlName="close" [attr.aria-label]="dayLabel[group.controls.day.value] + ' closing time'" />
+                }
+                @if (first) {
+                  <button type="button" class="link-btn" (click)="copyMondayToAll()">Copy to all days</button>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head"><h2>Seats and pricing</h2></div>
+      <div class="panel__body form-grid form-grid--3">
+        <div class="form-field">
+          <label class="form-label" for="lf-seats">Total seats</label>
+          <input id="lf-seats" class="form-control" type="number" min="1" [formControl]="form.controls.totalSeats" />
+          @if (customLayout()) {
+            <span class="form-hint">Set by your seat plan. <a routerLink="/owner/seats" [queryParams]="{ library: existing()?.id }">Edit seats</a></span>
+          }
+          <app-field-error [control]="form.controls.totalSeats" label="Total seats" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="lf-day">Day pass (₹)</label>
+          <input id="lf-day" class="form-control" type="number" min="10" [formControl]="form.controls.pricePerDay" />
+          <app-field-error [control]="form.controls.pricePerDay" label="Day pass price" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="lf-month">Monthly from (₹)</label>
+          <input id="lf-month" class="form-control" type="number" min="100" [formControl]="form.controls.pricePerMonth" />
+          <app-field-error [control]="form.controls.pricePerMonth" label="Monthly price" />
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>Photos</h2>
+        <span class="text-sm text-muted">{{ form.controls.images.value.length }}/{{ maxImages }}</span>
+      </div>
+      <div class="panel__body">
+        <div class="photos">
+          @for (src of form.controls.images.value; track src; let i = $index) {
+            <figure class="photo">
+              <img [src]="src" [alt]="'Library photo ' + (i + 1)" appImgFallback />
+              @if (i === 0) { <span class="badge badge--primary photo__tag">Cover</span> }
+              <figcaption>
+                @if (i > 0) { <button type="button" class="btn btn--sm btn--secondary" (click)="makeCover(i)">Make cover</button> }
+                <button type="button" class="btn btn--sm btn--icon btn--secondary" (click)="removeImage(i)" [attr.aria-label]="'Remove photo ' + (i + 1)"><span class="icon" aria-hidden="true">delete</span></button>
+              </figcaption>
+            </figure>
+          }
+          @if (form.controls.images.value.length < maxImages) {
+            <label class="photo photo--add" [class.photo--busy]="uploading()">
+              <input type="file" class="sr-only" accept="image/jpeg,image/png,image/webp" multiple (change)="onImagesPicked($event)" [disabled]="uploading()" />
+              <span class="icon" aria-hidden="true">{{ uploading() ? 'hourglass_top' : 'add_photo_alternate' }}</span>
+              {{ uploading() ? 'Uploading…' : 'Add photos' }}
+            </label>
+          }
+        </div>
+        <p class="form-hint">JPG, PNG or WebP up to 5 MB each. The first photo is the cover.</p>
+        @if (form.controls.images.touched && form.controls.images.invalid) {
+          <p class="form-error" role="alert">Add at least one photo of your library.</p>
+        }
+      </div>
+    </section>
+
+    <div class="lib-form__actions">
+      <a routerLink="/owner/libraries" class="btn btn--ghost">Cancel</a>
+      <button type="submit" class="btn btn--primary" [disabled]="saving() || uploading()">
+        @if (saving()) { <span class="btn__spinner" aria-hidden="true"></span> }
+        {{ isEdit() ? 'Save changes' : 'Add library' }}
+      </button>
+    </div>
+  </form>
+}

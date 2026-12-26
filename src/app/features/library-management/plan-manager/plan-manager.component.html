@@ -1,0 +1,107 @@
+<a routerLink="/owner/libraries" class="back-link"><span class="icon" aria-hidden="true">arrow_back</span>My libraries</a>
+<app-page-header title="Membership plans" [subtitle]="data.data()?.library?.name ?? ''">
+  @if (data.data() && editing() === null) {
+    <button type="button" class="btn btn--primary" (click)="startNew()"><span class="icon" aria-hidden="true">add</span>Add plan</button>
+  }
+</app-page-header>
+
+@if (data.loading() && !data.data()) {
+  <app-loader label="Loading plans…" />
+} @else if (data.error(); as error) {
+  <app-empty-state icon="error" tone="danger" title="Couldn't load plans" [message]="error">
+    <button type="button" class="btn btn--primary" (click)="data.reload()">Try again</button>
+  </app-empty-state>
+} @else {
+  @if (editing() !== null) {
+    <section class="panel mb-6">
+      <div class="panel__head"><h2>{{ editing() ? 'Edit plan' : 'New plan' }}</h2></div>
+      <form class="panel__body form-grid" [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <div class="form-grid form-grid--2">
+          <div class="form-field">
+            <label class="form-label" for="pm-name">Plan name</label>
+            <input id="pm-name" class="form-control" formControlName="name" placeholder="e.g. Monthly Reserved" />
+            <app-field-error [control]="form.controls.name" label="Plan name" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="pm-seat">Seat type</label>
+            <select id="pm-seat" class="form-control" formControlName="seatType">
+              <option value="standard">Any free seat</option>
+              <option value="reserved">Reserved seat</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="pm-duration">Billing period</label>
+            <select id="pm-duration" class="form-control" formControlName="duration">
+              @for (d of durations; track d.value) { <option [value]="d.value">Per {{ d.label }}</option> }
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="pm-days">Valid for (days)</label>
+            <input id="pm-days" class="form-control" type="number" formControlName="durationDays" />
+            <app-field-error [control]="form.controls.durationDays" label="Days" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="pm-price">Price (₹)</label>
+            <input id="pm-price" class="form-control" type="number" formControlName="price" />
+            <app-field-error [control]="form.controls.price" label="Price" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="pm-orig">Original price (₹) <span class="text-muted">(optional)</span></label>
+            <input id="pm-orig" class="form-control" type="number" formControlName="originalPrice" />
+            <span class="form-hint">Shown crossed out to highlight a discount.</span>
+            <app-field-error [control]="form.controls.originalPrice" label="Original price" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="pm-features">What's included <span class="text-muted">(one per line)</span></label>
+          <textarea id="pm-features" class="form-control" rows="4" formControlName="features"></textarea>
+        </div>
+        <label class="checkbox"><input type="checkbox" formControlName="popular" />Mark as most popular (only one plan can be)</label>
+        <div class="cluster">
+          <button type="submit" class="btn btn--primary" [disabled]="saving()">
+            @if (saving()) { <span class="btn__spinner" aria-hidden="true"></span> }
+            Save plan
+          </button>
+          <button type="button" class="btn btn--ghost" (click)="cancel()">Cancel</button>
+        </div>
+      </form>
+    </section>
+  }
+
+  <section class="panel">
+    <div class="panel__head"><h2>{{ plans().length }} {{ plans().length === 1 ? 'plan' : 'plans' }}</h2></div>
+    <div class="panel__body panel__body--flush">
+      @if (plans().length) {
+        <div class="table-responsive">
+          <table class="table table--stack">
+            <thead><tr><th scope="col">Plan</th><th scope="col">Period</th><th scope="col">Seat</th><th scope="col">Price</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody>
+              @for (plan of plans(); track plan.id) {
+                <tr [class.is-editing]="editing() === plan.id">
+                  <td data-label="Plan">
+                    <strong>{{ plan.name }}</strong>
+                    @if (plan.popular) { <span class="badge badge--accent">Popular</span> }
+                  </td>
+                  <td data-label="Period">{{ plan.durationDays }} {{ plan.durationDays === 1 ? 'day' : 'days' }}</td>
+                  <td data-label="Seat">{{ plan.seatType === 'reserved' ? 'Reserved' : 'Any free seat' }}</td>
+                  <td data-label="Price">
+                    {{ plan.price | inr }}
+                    @if (plan.originalPrice) { <s class="text-muted text-sm">{{ plan.originalPrice | inr }}</s> }
+                  </td>
+                  <td class="row-actions">
+                    <button type="button" class="btn btn--ghost btn--sm" (click)="edit(plan)">Edit</button>
+                    <button type="button" class="btn btn--ghost btn--sm danger" (click)="remove(plan)" [disabled]="busyId() === plan.id">Delete</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <app-empty-state icon="sell" title="No plans yet" message="Add at least one plan so students can book a membership here.">
+          <button type="button" class="btn btn--primary" (click)="startNew()">Add plan</button>
+        </app-empty-state>
+      }
+    </div>
+  </section>
+}

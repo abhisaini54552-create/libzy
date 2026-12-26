@@ -1,0 +1,21 @@
+@use 'mixins' as *;
+
+.filters {
+  display: grid;
+  gap: var(--space-3);
+  align-items: end;
+  @include up(md) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: inherit;
+  strong, small { display: block; }
+  &:hover strong { color: var(--color-primary); }
+}
+
+.wrap { white-space: normal; min-width: 160px; }
+.block { display: block; margin-top: 2px; }
+.pager { padding: var(--space-4); border-top: 1px solid var(--color-border); }

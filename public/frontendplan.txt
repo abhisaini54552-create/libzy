@@ -1,0 +1,42 @@
+1. Admin panel (sabse bada kaam)
+
+Abhi sirf ek dashboard page hai jisme stat cards hain. Yeh screens baaki hain:
+
+Library approve/reject: owner ki nayi library "unverified" banti hai aur public list mein nahi dikhti. Approve karne ki screen hi nahi hai, isliye yeh flow adhoora hai.
+Users management (students aur owners)
+Reviews moderation
+Bookings aur payments ki list, reports
+2. Owner panel
+
+Dashboard, libraries, plans, seats, calendar, students aur insights ke pages bane hue hain. Yeh baaki hain:
+
+Profile aur password change page (abhi sirf student ke liye hai)
+Notifications page aur header ka bell icon (yeh bhi sirf student ke liye)
+Payments/earnings ka alag page
+Bookings ki list (abhi sirf calendar view hai)
+Reviews dekhne aur reply karne ka page
+3. Student side
+
+Review likhne ka form: abhi reviews sirf padh sakte hain aur "helpful" mark kar sakte hain.
+Saved libraries aur chat history sirf browser mein save hoti hain, dusre device par nahi dikhengi.
+4. Login aur public pages
+
+Forgot/reset password
+Email verification
+Terms of Service aur Privacy Policy pages: register form mein inka naam hai, par page aur link nahi hain.
+5. Integration aur final kaam
+
+Google Map: abhi simple schematic map hai, asli map lagana baaki hai.
+Razorpay: frontend code likha hai, par abhi mock payment chal raha hai.
+Production config: isme bhi useMockApi: true hai, live jaane se pehle badalna hoga.
+Tests: owner, admin aur login/register pages ke integration tests nahi hain. Maujooda tests pass hote hain ya nahi, yeh confirm nahi hua, kyunki run memory kam hone se crash ho gaya tha.
+Git: jab maine shuru kiya tha, naya frontend code commit nahi tha. Ise jaldi commit kar lena, warna kaam khone ka risk hai.
+Mera suggestion, is order mein karo:
+
+Git commit
+Admin library approval
+Forgot password
+Review form
+Owner profile aur notifications
+Baaki admin screens
+Terms/Privacy pages aur Google Map

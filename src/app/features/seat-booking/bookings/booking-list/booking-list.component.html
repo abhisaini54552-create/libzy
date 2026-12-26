@@ -1,0 +1,69 @@
+<app-page-header title="My bookings" subtitle="Seats you have reserved across libraries.">
+  <a routerLink="/libraries" class="btn btn--primary"><span class="icon" aria-hidden="true">add</span>Book a seat</a>
+</app-page-header>
+
+@if (bookings.loading() && !bookings.data()) {
+  <app-loader label="Loading bookings…" />
+} @else if (bookings.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load your bookings" [message]="error">
+    <button type="button" class="btn btn--outline" (click)="bookings.reload()">Try again</button>
+  </app-empty-state>
+} @else {
+  <div class="tab-list" role="tablist" aria-label="Booking status">
+    @for (t of tabs; track t.id) {
+      <button type="button" role="tab" [class.is-active]="tab() === t.id" [attr.aria-selected]="tab() === t.id" (click)="tab.set(t.id)">
+        {{ t.label }}<span class="tab-count">{{ counts()[t.id] }}</span>
+      </button>
+    }
+  </div>
+
+  @let result = current();
+  @if (result.data.length) {
+    <div class="panel">
+      <table class="table table--stack">
+        <thead>
+          <tr>
+            <th scope="col">Booking</th>
+            <th scope="col">Seat</th>
+            <th scope="col">Dates</th>
+            <th scope="col">Slot</th>
+            <th scope="col" class="num">Amount</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (b of result.data; track b.id) {
+            <tr>
+              <td data-label="Booking">
+                <div class="cell-main">
+                  <a [routerLink]="['/student/bookings', b.id]">{{ b.libraryName }}</a>
+                  <small>{{ b.code }} · {{ b.planName }}</small>
+                </div>
+              </td>
+              <td data-label="Seat">{{ b.seatLabel }} <small class="text-muted">{{ categoryMeta[b.seatCategory].label }}</small></td>
+              <td data-label="Dates">{{ b.startDate | dateRange: b.endDate }}</td>
+              <td data-label="Slot">{{ slotMeta[b.slot].label }}</td>
+              <td data-label="Amount" class="num">{{ b.price.total | inr }}</td>
+              <td data-label="Status"><span class="badge badge--{{ statusMeta[b.status].tone }}">{{ statusMeta[b.status].label }}</span></td>
+              <td class="actions">
+                @if (b.status === 'pending_payment') {
+                  <a class="btn btn--primary btn--sm" [routerLink]="['/student/payments/checkout', b.id]">Pay now</a>
+                } @else {
+                  <a class="btn btn--outline btn--sm" [routerLink]="['/student/bookings', b.id]">View</a>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (result.meta.lastPage > 1) {
+      <app-pagination class="mt-6" [page]="result.meta.currentPage" [totalPages]="result.meta.lastPage" (pageChange)="page.set($event)" />
+    }
+  } @else {
+    <app-empty-state icon="event_seat" title="Nothing here yet" [message]="emptyMessage()">
+      <a routerLink="/libraries" class="btn btn--primary">Find a library</a>
+    </app-empty-state>
+  }
+}

@@ -1,0 +1,100 @@
+<div class="toolbar no-print">
+  @if (inline()) {
+    <strong>Receipt preview</strong>
+    <button type="button" class="btn btn--ghost btn--sm" (click)="closed.emit()"><span class="icon" aria-hidden="true">close</span>Close</button>
+  } @else {
+    <a class="back-link" [routerLink]="returnPath()"><span class="icon" aria-hidden="true">arrow_back</span>Payments</a>
+  }
+  @if (invoice.data()) {
+    <button type="button" class="btn btn--primary btn--sm" (click)="print()" title="Choose Save as PDF in the print dialog">
+      <span class="icon" aria-hidden="true">download</span>Download PDF
+    </button>
+  }
+</div>
+
+@if (invoice.error(); as error) {
+  <app-empty-state icon="receipt_long" tone="danger" title="Invoice unavailable" [message]="error">
+    @if (inline()) {
+      <button type="button" class="btn btn--primary" (click)="closed.emit()">Close</button>
+    } @else {
+      <a [routerLink]="returnPath()" class="btn btn--primary">Payment history</a>
+    }
+  </app-empty-state>
+} @else if (invoice.data(); as inv) {
+  <article class="invoice">
+    <header class="invoice__head">
+      <div class="brand">
+        <span class="brand__mark"><span class="icon" aria-hidden="true">local_library</span></span>
+        <span>Libzy</span>
+      </div>
+      <div class="invoice__title">
+        <h1>Tax invoice</h1>
+        <p>{{ inv.payment.invoiceNumber }}</p>
+        @if (inv.payment.status === 'refunded') {
+          <span class="badge badge--warning">Refunded</span>
+        }
+      </div>
+    </header>
+
+    <section class="invoice__parties">
+      <div>
+        <h2>Billed to</h2>
+        <p><strong>{{ inv.billedTo.name }}</strong></p>
+        <p>{{ inv.billedTo.email }}</p>
+        <p>{{ inv.billedTo.phone }}</p>
+        <p>{{ inv.billedTo.city }}</p>
+      </div>
+      <div>
+        <h2>Service provider</h2>
+        <p><strong>{{ inv.booking.libraryName }}</strong></p>
+        @if (inv.library; as lib) {
+          <p>{{ lib.address.line1 }}, {{ lib.address.area }}</p>
+          <p>{{ lib.address.city }}, {{ lib.address.state }} {{ lib.address.pincode }}</p>
+        }
+        <p class="muted">Collected by Libzy, {{ support.address }}</p>
+      </div>
+      <div>
+        <h2>Details</h2>
+        <p>Invoice date: {{ inv.payment.createdAt | date: 'd MMM y' }}</p>
+        <p>Booking: {{ inv.booking.code }}</p>
+        <p>Paid via: {{ inv.payment.methodLabel }}</p>
+        <p>Ref: {{ inv.payment.gatewayRef }}</p>
+      </div>
+    </section>
+
+    <table class="table invoice__table">
+      <thead>
+        <tr><th scope="col">Description</th><th scope="col" class="num">Amount</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>{{ inv.booking.planName }}</strong>
+            <small>Seat {{ inv.booking.seatLabel }} ({{ categoryMeta[inv.booking.seatCategory].label }}) · {{ slotMeta[inv.booking.slot].label }} · {{ inv.booking.startDate | dateRange: inv.booking.endDate }}</small>
+          </td>
+          <td class="num">{{ inv.booking.price.base | inr }}</td>
+        </tr>
+        @if (inv.booking.price.slotAdjustment) {
+          <tr><td>Slot pricing ({{ slotMeta[inv.booking.slot].label }})</td><td class="num">−{{ -inv.booking.price.slotAdjustment | inr }}</td></tr>
+        }
+        @if (inv.booking.price.seatSurcharge) {
+          <tr><td>{{ categoryMeta[inv.booking.seatCategory].label }} seat upgrade</td><td class="num">{{ inv.booking.price.seatSurcharge | inr }}</td></tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr><td>Taxable value</td><td class="num">{{ inv.booking.price.subtotal | inr: 'precise' }}</td></tr>
+        <tr><td>CGST @ 9%</td><td class="num">{{ tax().cgst | inr: 'precise' }}</td></tr>
+        <tr><td>SGST @ 9%</td><td class="num">{{ tax().sgst | inr: 'precise' }}</td></tr>
+        <tr class="invoice__total"><td>Total paid</td><td class="num">{{ inv.payment.amount | inr: 'precise' }}</td></tr>
+      </tfoot>
+    </table>
+
+    <footer class="invoice__foot">
+      <p>This is a computer-generated invoice and does not require a signature.</p>
+      <p>Questions? {{ support.email }} · {{ support.phone }}</p>
+    </footer>
+  </article>
+  <p class="invoice__download-hint no-print">Your browser's print window will open. Choose <strong>Save as PDF</strong> to download the receipt.</p>
+} @else {
+  <app-loader variant="page" label="Loading invoice…" />
+}

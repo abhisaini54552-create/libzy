@@ -1,0 +1,57 @@
+@use 'mixins' as *;
+
+.lib-form { display: grid; gap: var(--space-5); max-width: 880px; }
+.form-grid--3 { @include up(sm) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.loc { border-top: 1px solid var(--color-border); a .icon { font-size: 14px; vertical-align: -2px; } }
+
+.facility-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--space-2); }
+.facility {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  cursor: pointer;
+  .icon { font-size: 20px; color: var(--color-text-muted); }
+  &:focus-within { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+}
+.facility--on { border-color: var(--color-primary); background: var(--color-primary-soft); .icon { color: var(--color-primary); } }
+
+.hours { display: grid; gap: var(--space-2); }
+.hours__row {
+  display: grid;
+  grid-template-columns: 90px auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  @include up(sm) { grid-template-columns: 90px 90px 130px 130px auto; }
+  .form-control { padding-block: 6px; }
+}
+
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); }
+.photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface-muted);
+  img { width: 100%; height: 100%; object-fit: cover; }
+  figcaption { position: absolute; right: 6px; bottom: 6px; display: flex; gap: 4px; }
+}
+.photo__tag { position: absolute; top: 6px; left: 6px; }
+.photo--add {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  border: 2px dashed var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+  &:hover, &:focus-within { border-color: var(--color-primary); color: var(--color-primary); }
+}
+.photo--busy { opacity: 0.6; cursor: progress; }
+
+.lib-form__actions { display: flex; justify-content: flex-end; gap: var(--space-3); }

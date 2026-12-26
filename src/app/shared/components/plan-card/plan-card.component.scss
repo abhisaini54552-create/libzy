@@ -1,0 +1,51 @@
+:host { display: block; height: 100%; }
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-5);
+  transition: border-color var(--transition), box-shadow var(--transition);
+
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+  h3 { margin: 0; font-size: 1.05rem; }
+  ul { display: grid; gap: 6px; margin: var(--space-4) 0 var(--space-5); padding: 0; list-style: none; font-size: 0.875rem; }
+  li { display: flex; gap: 6px; color: var(--color-text-muted); }
+  li .icon { color: var(--color-success); font-size: 18px; }
+  .btn { margin-top: auto; }
+}
+
+.plan--popular { border-color: var(--color-primary); box-shadow: 0 8px 24px rgb(37 99 235 / 0.12); }
+.is-selected { border-color: var(--color-primary); box-shadow: var(--focus-ring); }
+
+.plan__ribbon {
+  position: absolute;
+  top: -11px;
+  left: var(--space-5);
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.plan__price {
+  margin: var(--space-4) 0 0;
+  color: var(--color-secondary);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  small { color: var(--color-text-muted); font-size: 0.875rem; font-weight: 500; letter-spacing: 0; }
+}
+
+.plan__saving {
+  margin: 2px 0 0;
+  color: var(--color-success);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  s { margin-right: 4px; color: var(--color-text-subtle); font-weight: 400; }
+}

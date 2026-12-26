@@ -1,0 +1,117 @@
+<app-page-header title="Profile & settings" subtitle="Keep your details up to date for bookings and invoices." />
+
+@if (user(); as u) {
+  <div class="layout">
+    <aside class="card identity">
+      <span class="avatar avatar--lg">{{ u.name | initials }}</span>
+      <h2>{{ u.name }}</h2>
+      <p>{{ u.email }}</p>
+      <span class="badge badge--primary">{{ roleLabel[u.role] }}</span>
+      <dl>
+        <div><dt>Member since</dt><dd>{{ u.createdAt | date: 'MMM y' }}</dd></div>
+        <div><dt>City</dt><dd>{{ u.city }}</dd></div>
+      </dl>
+    </aside>
+
+    <div class="dashboard-stack">
+      <section class="panel">
+        <div class="panel__head"><h2>Personal details</h2></div>
+        <form class="panel__body form-grid" [formGroup]="profileForm" (ngSubmit)="saveProfile()" novalidate>
+          <div class="form-grid form-grid--2">
+            <div class="form-field">
+              <label class="form-label" for="pf-name">Full name</label>
+              <input id="pf-name" class="form-control" formControlName="name" autocomplete="name" />
+              <app-field-error [control]="profileForm.controls.name" label="Full name" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="pf-email">Email</label>
+              <input id="pf-email" class="form-control" [value]="u.email" disabled />
+              <span class="form-hint">Contact support to change your email.</span>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="pf-phone">Mobile number</label>
+              <div class="input-group">
+                <span class="icon" aria-hidden="true">call</span>
+                <input id="pf-phone" class="form-control" formControlName="phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" />
+              </div>
+              <app-field-error [control]="profileForm.controls.phone" label="Mobile number" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="pf-city">City</label>
+              <select id="pf-city" class="form-control" formControlName="city">
+                @for (c of cities; track c) {
+                  <option [value]="c">{{ c }}</option>
+                }
+              </select>
+              <app-field-error [control]="profileForm.controls.city" label="City" />
+            </div>
+            @if (u.role === 'student') {
+              <div class="form-field">
+                <label class="form-label" for="pf-exam">Preparing for</label>
+                <select id="pf-exam" class="form-control" formControlName="targetExam">
+                  <option value="">Not specified</option>
+                  @for (e of exams; track e) { <option [value]="e">{{ e }}</option> }
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="pf-slot">Preferred time slot</label>
+                <select id="pf-slot" class="form-control" formControlName="preferredSlot">
+                  @for (s of slots; track s.value) { <option [value]="s.value">{{ s.label }}</option> }
+                </select>
+                <span class="form-hint">Pre-selected when you book a seat.</span>
+              </div>
+            }
+          </div>
+          <div class="cluster">
+            <button type="submit" class="btn btn--primary" [disabled]="savingProfile() || profileForm.pristine">
+              @if (savingProfile()) {
+                <span class="btn__spinner" aria-hidden="true"></span>Saving…
+              } @else {
+                Save changes
+              }
+            </button>
+            <button type="button" class="btn btn--ghost" [disabled]="profileForm.pristine" (click)="resetProfile()">Discard</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <h2>Change password</h2>
+          <button type="button" class="link-btn" (click)="showPasswords.set(!showPasswords())">{{ showPasswords() ? 'Hide' : 'Show' }} passwords</button>
+        </div>
+        <form class="panel__body form-grid" [formGroup]="passwordForm" (ngSubmit)="changePassword()" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="pw-current">Current password</label>
+            <input id="pw-current" class="form-control" [type]="showPasswords() ? 'text' : 'password'" formControlName="currentPassword" autocomplete="current-password" />
+            <app-field-error [control]="passwordForm.controls.currentPassword" label="Current password" />
+          </div>
+          <div class="form-grid form-grid--2">
+            <div class="form-field">
+              <label class="form-label" for="pw-new">New password</label>
+              <input id="pw-new" class="form-control" [type]="showPasswords() ? 'text' : 'password'" formControlName="newPassword" autocomplete="new-password" />
+              <app-field-error [control]="passwordForm.controls.newPassword" label="New password" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="pw-confirm">Confirm new password</label>
+              <input id="pw-confirm" class="form-control" [type]="showPasswords() ? 'text' : 'password'" formControlName="confirmPassword" autocomplete="new-password" />
+              <app-field-error [control]="passwordForm.controls.confirmPassword" label="Confirmation" />
+              @if (passwordForm.hasError('fieldsMismatch') && passwordForm.controls.confirmPassword.touched) {
+                <p class="form-error"><span class="icon" aria-hidden="true">error</span>Passwords do not match.</p>
+              }
+            </div>
+          </div>
+          <div>
+            <button type="submit" class="btn btn--primary" [disabled]="savingPassword()">
+              @if (savingPassword()) {
+                <span class="btn__spinner" aria-hidden="true"></span>Updating…
+              } @else {
+                Update password
+              }
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+}

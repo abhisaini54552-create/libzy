@@ -1,0 +1,13 @@
+:host { display:block; }
+.map { overflow:hidden; }
+.map__frame { display:block; width:100%; min-height:220px; border:0; }
+.map__empty { display:grid; place-content:center; justify-items:center; background:var(--color-surface-muted); color:var(--color-text-muted); }
+.map__empty .icon { font-size:32px; }
+.map__markers { display:flex; gap:var(--space-2); overflow-x:auto; padding:var(--space-3); border-top:1px solid var(--color-border); }
+.map__markers button { display:flex; align-items:center; gap:5px; flex:none; padding:7px 10px; border:1px solid var(--color-border); border-radius:var(--radius-full); background:var(--color-surface); color:var(--color-text); font-size:.8rem; }
+.map__markers button.is-active { border-color:var(--color-primary); color:var(--color-primary); }
+.map__markers small { color:var(--color-text-muted); }
+.map__footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-2); padding:var(--space-3) var(--space-4); border-top:1px solid var(--color-border); font-size:.8125rem; }
+.map__footer span,.map__footer a { display:inline-flex; align-items:center; gap:4px; }
+.map__footer > span { color:var(--color-text-muted); }
+.map__footer .icon { font-size:16px; }

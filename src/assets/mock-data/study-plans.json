@@ -1,0 +1,22 @@
+[
+  {
+    "id": "u-student-001",
+    "userId": "u-student-001",
+    "subjects": [
+      { "id": "sub-history", "name": "History & Culture", "weeklyHours": 7, "priority": "high", "color": "#2563EB" },
+      { "id": "sub-geography", "name": "Geography", "weeklyHours": 6, "priority": "medium", "color": "#0D9488" },
+      { "id": "sub-polity", "name": "Polity & Governance", "weeklyHours": 7, "priority": "high", "color": "#9333EA" },
+      { "id": "sub-economy", "name": "Economy", "weeklyHours": 5, "priority": "medium", "color": "#DB2777" },
+      { "id": "sub-mp-gk", "name": "Madhya Pradesh GK", "weeklyHours": 5, "priority": "high", "color": "#EA580C" },
+      { "id": "sub-csat", "name": "CSAT (Aptitude)", "weeklyHours": 4, "priority": "low", "color": "#65A30D" }
+    ],
+    "goals": [
+      { "id": "goal-week", "title": "Study 30 hours this week", "kind": "weekly-hours", "target": 30 },
+      { "id": "goal-polity", "title": "Finish 7 hours of Polity", "kind": "subject-hours", "target": 7, "subjectId": "sub-polity" },
+      { "id": "goal-mock", "title": "Attempt a full-length prelims mock", "kind": "milestone", "deadline": "@today+5d", "done": false },
+      { "id": "goal-notes", "title": "Complete MP GK short notes", "kind": "milestone", "deadline": "@today+12d", "done": false }
+    ],
+    "settings": { "dailyHours": 6, "startTime": "08:00", "restDay": "sun", "blockMinutes": 60, "breakMinutes": 10 },
+    "weeks": {}
+  }
+]

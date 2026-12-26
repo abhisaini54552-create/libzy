@@ -1,0 +1,36 @@
+<div
+  class="gallery"
+  tabindex="0"
+  aria-roledescription="carousel"
+  [attr.aria-label]="name() + ' photos'"
+  (keydown.arrowleft)="show(index() - 1)"
+  (keydown.arrowright)="show(index() + 1)"
+>
+  <div class="gallery__main">
+    <img [src]="current()" [alt]="name() + ' – photo ' + (index() + 1)" appImgFallback />
+    @if (images().length > 1) {
+      <button type="button" class="gallery__nav gallery__nav--prev" (click)="show(index() - 1)" aria-label="Previous photo">
+        <span class="icon" aria-hidden="true">chevron_left</span>
+      </button>
+      <button type="button" class="gallery__nav gallery__nav--next" (click)="show(index() + 1)" aria-label="Next photo">
+        <span class="icon" aria-hidden="true">chevron_right</span>
+      </button>
+      <span class="gallery__count">{{ index() + 1 }} / {{ images().length }}</span>
+    }
+  </div>
+  @if (images().length > 1) {
+    <div class="gallery__thumbs">
+      @for (img of images(); track img; let i = $index) {
+        <button
+          type="button"
+          [class.is-active]="i === index()"
+          (click)="show(i)"
+          [attr.aria-label]="'Show photo ' + (i + 1)"
+          [attr.aria-current]="i === index()"
+        >
+          <img [src]="img" alt="" loading="lazy" appImgFallback />
+        </button>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,60 @@
+@let lib = library();
+<article class="lib card card--interactive" [class.lib--list]="layout() === 'list'">
+  <div class="lib__media">
+    <img [src]="lib.coverImage" [alt]="lib.name" loading="lazy" width="640" height="400" appImgFallback />
+    <div class="lib__badges">
+      @if (lib.isVerified) {
+        <span class="badge badge--primary"><span class="icon icon--filled" aria-hidden="true">verified</span>Verified</span>
+      }
+      @if (lib.isOpen24x7) {
+        <span class="badge badge--accent">24×7</span>
+      }
+    </div>
+    <button
+      type="button"
+      class="lib__save"
+      [class.is-saved]="saved()"
+      (click)="toggleSave.emit(lib)"
+      [attr.aria-pressed]="saved()"
+      [attr.aria-label]="(saved() ? 'Remove ' : 'Save ') + lib.name"
+    >
+      <span class="icon" [class.icon--filled]="saved()" aria-hidden="true">favorite</span>
+    </button>
+  </div>
+
+  <div class="lib__body">
+    <div class="lib__head">
+      <h3 class="lib__name">{{ lib.name }}</h3>
+      <span class="lib__rating" [attr.aria-label]="lib.rating + ' out of 5'">
+        <span class="icon icon--filled" aria-hidden="true">star</span>{{ lib.rating | number: '1.1-1' }}
+        <small>({{ lib.reviewCount }})</small>
+      </span>
+    </div>
+    <p class="lib__address">
+      <span class="icon" aria-hidden="true">location_on</span>
+      <span class="truncate">{{ lib.address.area }}, {{ lib.address.city }}</span>
+      @if (lib.distanceKm !== undefined) {
+        <span class="lib__distance">· {{ lib.distanceKm | number: '1.1-1' }} km</span>
+      }
+    </p>
+
+    <ul class="lib__facilities" aria-label="Facilities">
+      @for (facility of facilities(); track facility.key) {
+        <li [title]="facility.label"><span class="icon" aria-hidden="true">{{ facility.icon }}</span>{{ facility.label }}</li>
+      }
+      @if (extraFacilities() > 0) {
+        <li>+{{ extraFacilities() }} more</li>
+      }
+    </ul>
+
+    <div class="lib__foot">
+      <div>
+        <span class="lib__price">{{ lib.pricePerMonth | inr }}</span><span class="text-muted text-sm">/month</span>
+        <span class="badge lib__seats" [class]="'badge--' + seatTone()">
+          {{ lib.availableSeats }} seats free
+        </span>
+      </div>
+      <button type="button" class="btn btn--primary btn--sm" (click)="viewDetails.emit(lib)">View details</button>
+    </div>
+  </div>
+</article>

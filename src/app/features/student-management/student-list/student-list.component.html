@@ -1,0 +1,89 @@
+<app-page-header title="Students" subtitle="Everyone who has booked at your libraries.">
+  <button type="button" class="btn btn--outline" (click)="exportCsv()" [disabled]="!workspace.data()">
+    <span class="icon" aria-hidden="true">download</span>Export CSV
+  </button>
+</app-page-header>
+
+@if (workspace.loading()) {
+  <app-loader label="Loading students…" />
+} @else if (workspace.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load students" [message]="error">
+    <button type="button" class="btn btn--primary" (click)="workspace.reload()">Try again</button>
+  </app-empty-state>
+} @else {
+  <p class="text-sm text-muted">
+    {{ summary().total }} students · {{ summary().active }} active members · {{ summary().expiring }} expiring this week
+  </p>
+
+  <div class="filters card card--padded mb-4" role="search">
+    <div class="form-field">
+      <label class="form-label" for="st-q">Search</label>
+      <input id="st-q" class="form-control" type="search" [formControl]="search" placeholder="Name, email or mobile" />
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="st-lib">Library</label>
+      <select id="st-lib" class="form-control" [value]="libraryId()" (change)="onLibrary($event)">
+        <option value="all">All libraries</option>
+        @for (lib of workspace.data()?.libraries ?? []; track lib.id) { <option [value]="lib.id">{{ lib.name }}</option> }
+      </select>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="st-status">Membership</label>
+      <select id="st-status" class="form-control" [value]="status()" (change)="onStatus($event)">
+        <option value="all">Any status</option>
+        @for (s of statuses; track s) { <option [value]="s">{{ statusMeta[s].label }}</option> }
+      </select>
+    </div>
+    @if (hasFilters()) {
+      <button type="button" class="btn btn--ghost btn--sm" (click)="clearFilters()">Clear filters</button>
+    }
+  </div>
+
+  <section class="panel">
+    <div class="panel__head">
+      <h2>{{ filtered().length }} {{ filtered().length === 1 ? 'student' : 'students' }}</h2>
+    </div>
+    <div class="panel__body panel__body--flush">
+      @if (paged().data.length) {
+        <div class="table-responsive">
+          <table class="table table--stack">
+            <thead>
+              <tr><th scope="col">Student</th><th scope="col">Library</th><th scope="col">Membership</th><th scope="col">Bookings</th><th scope="col">Paid</th><th scope="col">Last booking</th></tr>
+            </thead>
+            <tbody>
+              @for (s of paged().data; track s.user.id) {
+                <tr>
+                  <td data-label="Student">
+                    <a class="who" [routerLink]="s.user.id">
+                      <span class="avatar" aria-hidden="true">{{ s.user.name | initials }}</span>
+                      <span><strong>{{ s.user.name }}</strong><small class="text-muted">{{ s.user.phone }}</small></span>
+                    </a>
+                  </td>
+                  <td data-label="Library" class="wrap">{{ s.libraryNames.join(', ') }}</td>
+                  <td data-label="Membership">
+                    <span class="badge badge--{{ statusMeta[s.status].tone }}">{{ statusMeta[s.status].label }}</span>
+                    @if (s.currentMembership; as m) { <small class="text-muted block">until {{ m.endDate | isoDate }}</small> }
+                  </td>
+                  <td data-label="Bookings">{{ s.bookingsCount }}</td>
+                  <td data-label="Paid">{{ s.totalPaid | inr }}</td>
+                  <td data-label="Last booking">{{ s.lastBookingAt ? (s.lastBookingAt | timeAgo) : '—' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (paged().meta.lastPage > 1) {
+          <div class="pager">
+            <app-pagination [page]="paged().meta.currentPage" [totalPages]="paged().meta.lastPage" (pageChange)="page.set($event)" />
+          </div>
+        }
+      } @else if (hasFilters()) {
+        <app-empty-state icon="search_off" title="No matching students" message="Try a different name or clear the filters.">
+          <button type="button" class="btn btn--outline btn--sm" (click)="clearFilters()">Clear filters</button>
+        </app-empty-state>
+      } @else {
+        <app-empty-state icon="groups" title="No students yet" message="Students appear here after their first booking at one of your libraries." />
+      }
+    </div>
+  </section>
+}

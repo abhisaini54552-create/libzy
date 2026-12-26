@@ -1,0 +1,13 @@
+<section class="container not-found">
+  <p class="not-found__code">404</p>
+  <app-empty-state
+    icon="explore_off"
+    title="We couldn't find that page"
+    message="The link may be broken or the page may have moved. Let's get you back on track."
+  >
+    <a routerLink="/" class="btn btn--outline">Back to home</a>
+    @if (auth.isAuthenticated()) {
+      <a [routerLink]="auth.homeRoute()" class="btn btn--primary">Go to dashboard</a>
+    }
+  </app-empty-state>
+</section>

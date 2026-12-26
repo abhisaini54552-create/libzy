@@ -1,0 +1,94 @@
+<app-page-header [title]="title()" subtitle="Review and manage Libzy activity.">
+  <a class="btn btn--outline btn--sm" routerLink="/admin/dashboard"><span class="icon" aria-hidden="true">space_dashboard</span>Dashboard</a>
+</app-page-header>
+
+<nav class="tabs" aria-label="Admin sections">
+  <a routerLink="/admin/libraries" routerLinkActive="is-active">Approvals</a>
+  <a routerLink="/admin/users" routerLinkActive="is-active">Users</a>
+  <a routerLink="/admin/reviews" routerLinkActive="is-active">Reviews</a>
+  <a routerLink="/admin/bookings" routerLinkActive="is-active">Bookings</a>
+  <a routerLink="/admin/payments" routerLinkActive="is-active">Payments</a>
+  <a routerLink="/admin/reports" routerLinkActive="is-active">Reports</a>
+</nav>
+
+@if (view() === 'reports') {
+  @if (loading()) {
+    <app-loader label="Loading reports…" />
+  } @else if (error(); as message) {
+    <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load reports" [message]="message">
+      <button class="btn btn--outline" type="button" (click)="load()">Try again</button>
+    </app-empty-state>
+  } @else if (report(); as totals) {
+    <section class="report-grid" aria-label="Platform totals">
+      <article class="card metric"><span>Libraries</span><strong>{{ totals.libraryCount }}</strong><small>{{ totals.pendingLibraries }} awaiting approval</small></article>
+      <article class="card metric"><span>Users</span><strong>{{ totals.userCount }}</strong><small>All registered roles</small></article>
+      <article class="card metric"><span>Bookings</span><strong>{{ totals.bookingCount }}</strong><small>All-time</small></article>
+      <article class="card metric"><span>Payments</span><strong>{{ totals.paymentCount }}</strong><small>All recorded transactions</small></article>
+      <article class="card metric"><span>Gross collected</span><strong>{{ totals.grossRevenue | inr }}</strong><small>Successful payments only</small></article>
+    </section>
+  }
+} @else {
+  <section class="panel">
+    <div class="panel__head">
+      <div>
+        <h2>{{ title() }}</h2>
+        <p>{{ filteredRows().length }} records</p>
+      </div>
+      <label class="search">
+        <span class="sr-only">Search {{ title() | lowercase }}</span>
+        <span class="icon" aria-hidden="true">search</span>
+        <input class="form-control" type="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="Search records" />
+      </label>
+    </div>
+    @if (loading()) {
+      <div class="panel__body"><app-loader label="Loading records…" /></div>
+    } @else if (error(); as message) {
+      <div class="panel__body"><app-empty-state icon="cloud_off" tone="danger" title="Couldn't load records" [message]="message">
+        <button class="btn btn--outline" type="button" (click)="load()">Try again</button>
+      </app-empty-state></div>
+    } @else if (!filteredRows().length) {
+      <div class="panel__body"><app-empty-state icon="inbox" title="Nothing to review" [message]="view() === 'libraries' ? 'New owner submissions will appear here.' : 'There are no matching records yet.'" /></div>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Record</th><th scope="col">Details</th><th scope="col">Status</th><th scope="col">Created</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody>
+            @for (row of filteredRows(); track row.id) {
+              <tr>
+                <th scope="row"><strong>{{ row.primary }}</strong><small>{{ row.secondary }}</small></th>
+                <td class="detail">{{ row.detail }}</td>
+                <td><span class="badge" [class.badge--warning]="row.status === 'Pending' || row.status === 'pending_payment'" [class.badge--success]="row.status === 'Approved' || row.status === 'published' || row.status === 'active' || row.status === 'success' || row.status === 'confirmed'" [class.badge--danger]="row.status === 'removed' || row.status === 'Suspended' || row.status === 'failed' || row.status === 'cancelled'">{{ row.status }}</span></td>
+                <td>{{ row.date | date: 'mediumDate' }}</td>
+                <td class="actions">
+                  @if (view() === 'libraries') {
+                    <button class="btn btn--primary btn--sm" type="button" (click)="approve(row)">Approve</button>
+                    <button class="btn btn--outline btn--sm" type="button" (click)="beginReject(row)">Reject</button>
+                  } @else if (view() === 'users') {
+                    <button class="btn btn--outline btn--sm" type="button" (click)="toggleUser(row)">{{ row.data['active'] === false ? 'Reactivate' : 'Suspend' }}</button>
+                  } @else if (view() === 'reviews') {
+                    @if (row.status !== 'published') { <button class="btn btn--primary btn--sm" type="button" (click)="setReviewStatus(row, 'published')">Publish</button> }
+                    @if (row.status !== 'removed') { <button class="btn btn--outline btn--sm" type="button" (click)="setReviewStatus(row, 'removed')">Remove</button> }
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+}
+
+@if (rejecting(); as row) {
+  <div class="modal-backdrop" role="presentation">
+    <section class="card reject-dialog" role="dialog" aria-modal="true" aria-labelledby="reject-title">
+      <h2 id="reject-title">Reject {{ row.primary }}?</h2>
+      <p>Provide a reason so the owner understands what needs to change.</p>
+      <label class="form-field"><span class="form-label">Reason</span><textarea class="form-control" rows="4" [value]="rejectReason()" (input)="rejectReason.set($any($event.target).value)" maxlength="500" required></textarea></label>
+      <div class="cluster">
+        <button type="button" class="btn btn--danger" [disabled]="!rejectReason().trim()" (click)="reject()">Reject listing</button>
+        <button type="button" class="btn btn--ghost" (click)="rejecting.set(null)">Cancel</button>
+      </div>
+    </section>
+  </div>
+}

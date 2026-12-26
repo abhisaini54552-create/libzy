@@ -1,0 +1,87 @@
+<app-page-header title="Memberships" subtitle="Your library plans, renewals and history.">
+  <a routerLink="compare" class="btn btn--outline"><span class="icon" aria-hidden="true">compare_arrows</span>Compare plans</a>
+</app-page-header>
+
+@if (memberships.loading() && !memberships.data()) {
+  <app-loader label="Loading memberships…" />
+} @else if (memberships.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load memberships" [message]="error">
+    <button type="button" class="btn btn--outline" (click)="memberships.reload()">Try again</button>
+  </app-empty-state>
+} @else {
+  <h2 class="section-title">Active <span class="tab-count">{{ active().length }}</span></h2>
+  @if (active().length) {
+    <div class="cards">
+      @for (v of active(); track v.membership.id) {
+        @let m = v.membership;
+        <article class="card mcard" [class.mcard--warn]="v.expiringSoon">
+          <header class="mcard__head">
+            <div>
+              <span class="eyebrow">{{ m.planName }}</span>
+              <h3><a [routerLink]="['/libraries', m.librarySlug]">{{ m.libraryName }}</a></h3>
+              <p>{{ m.libraryArea }}</p>
+            </div>
+            @if (v.upcoming) {
+              <span class="badge badge--primary">Starts {{ m.startDate | isoDate }}</span>
+            } @else if (v.expiringSoon) {
+              <span class="badge badge--warning">Expiring soon</span>
+            } @else {
+              <span class="badge badge--success">Active</span>
+            }
+          </header>
+
+          <dl class="mcard__facts">
+            <div><dt>Seat</dt><dd>{{ m.seatLabel }}</dd></div>
+            <div><dt>Slot</dt><dd>{{ slotMeta[m.slot].label }}</dd></div>
+            <div><dt>Paid</dt><dd>{{ m.amountPaid | inr }}</dd></div>
+          </dl>
+
+          <div class="mcard__progress">
+            <div class="mcard__progress-label">
+              <span>{{ m.startDate | dateRange: m.endDate }}</span>
+              <strong>{{ v.daysLeft }} {{ v.daysLeft === 1 ? 'day' : 'days' }} left</strong>
+            </div>
+            <div class="progress" [class.progress--accent]="!v.expiringSoon" role="progressbar" [attr.aria-valuenow]="v.percentUsed" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="v.percentUsed + '% of plan used'">
+              <span [style.width.%]="v.percentUsed"></span>
+            </div>
+          </div>
+
+          <footer class="mcard__foot">
+            <label class="switch">
+              <input type="checkbox" [checked]="m.autoRenew" [disabled]="updating() === m.id" (change)="toggleAutoRenew(v)" />
+              <span class="switch__track" aria-hidden="true"></span>
+              Auto-renew
+            </label>
+            <div class="mcard__actions">
+              <a class="btn btn--ghost btn--sm" [routerLink]="['/student/bookings', m.bookingId]">Booking</a>
+              <a class="btn btn--primary btn--sm" [routerLink]="['/student/book', m.librarySlug]" [queryParams]="{ plan: m.planId }">Renew</a>
+            </div>
+          </footer>
+        </article>
+      }
+    </div>
+  } @else {
+    <app-empty-state icon="workspace_premium" title="No active membership" message="Pick a monthly or yearly plan to reserve your seat and save over day passes.">
+      <a routerLink="compare" class="btn btn--outline">Compare plans</a>
+      <a routerLink="/libraries" class="btn btn--primary">Find a library</a>
+    </app-empty-state>
+  }
+
+  @if (past().length) {
+    <h2 class="section-title mt-6">Past <span class="tab-count">{{ past().length }}</span></h2>
+    <div class="panel">
+      @for (v of past(); track v.membership.id) {
+        @let m = v.membership;
+        <div class="list-row">
+          <span class="tone-tile" data-tone="neutral"><span class="icon" aria-hidden="true">history</span></span>
+          <div class="list-row__main">
+            <strong>{{ m.planName }} · {{ m.libraryName }}</strong>
+            <small>{{ m.startDate | dateRange: m.endDate }} · Seat {{ m.seatLabel }}</small>
+          </div>
+          <span class="badge" [class.badge--danger]="m.status === 'cancelled'">{{ m.status === 'cancelled' ? 'Cancelled' : 'Expired' }}</span>
+          <a class="btn btn--outline btn--sm" [routerLink]="['/student/book', m.librarySlug]" [queryParams]="{ plan: m.planId }">Renew</a>
+        </div>
+      }
+    </div>
+  }
+}

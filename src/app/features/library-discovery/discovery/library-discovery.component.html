@@ -1,0 +1,124 @@
+<section class="intro">
+  <div class="container">
+    <h1>Find a study library</h1>
+    <p class="text-muted">Compare verified libraries by distance, price, facilities and live seat availability.</p>
+    <app-library-search-bar [query]="query().q" [locating]="locating()" (search)="onSearch($event)" (locate)="locate()" />
+    <p class="intro__location">
+      <span class="icon" aria-hidden="true">near_me</span>
+      Distances from <strong>{{ location().label }}</strong>
+      @if (location().source === 'default') {
+        <button type="button" class="link-btn" (click)="locate()" [disabled]="locating()">Use my location</button>
+      } @else {
+        <button type="button" class="link-btn" (click)="resetLocation()">Use Indore city centre</button>
+      }
+    </p>
+  </div>
+</section>
+
+<div class="container discovery">
+  @if (filtersOpen()) {
+    <div class="drawer-backdrop" (click)="filtersOpen.set(false)" aria-hidden="true"></div>
+  }
+  <aside class="discovery__filters card" [class.is-open]="filtersOpen()" aria-label="Filters">
+    <button type="button" class="btn btn--icon btn--ghost drawer-close" (click)="filtersOpen.set(false)" aria-label="Close filters">
+      <span class="icon" aria-hidden="true">close</span>
+    </button>
+    <app-library-filters [query]="query()" [areas]="areas()" [cities]="cities()" (filtersChange)="update($event)" (clear)="clearFilters()" />
+    <button type="button" class="btn btn--primary btn--block drawer-apply" (click)="filtersOpen.set(false)">
+      Show {{ results.data()?.meta?.total ?? 0 }} libraries
+    </button>
+  </aside>
+
+  <section class="discovery__results" aria-live="polite">
+    <div class="toolbar">
+      <p class="toolbar__count">
+        @if (rangeLabel()) {
+          Showing <strong>{{ rangeLabel() }}</strong> libraries
+        } @else if (!results.loading()) {
+          No libraries found
+        }
+      </p>
+      <div class="toolbar__controls">
+        <button type="button" class="btn btn--outline btn--sm filters-toggle" (click)="filtersOpen.set(true)">
+          <span class="icon" aria-hidden="true">tune</span>Filters
+          @if (chips().length) {
+            <span class="count">{{ chips().length }}</span>
+          }
+        </button>
+        <label class="sort">
+          <span class="sr-only">Sort by</span>
+          <select class="form-control" #sort (change)="onSort(sort.value)">
+            @for (o of sortOptions; track o.value) {
+              <option [value]="o.value" [selected]="o.value === query().sort">{{ o.label }}</option>
+            }
+          </select>
+        </label>
+        <div class="view-toggle" role="group" aria-label="View">
+          <button type="button" [class.is-active]="view() === 'grid'" [attr.aria-pressed]="view() === 'grid'" (click)="setView('grid')" aria-label="Grid view">
+            <span class="icon" aria-hidden="true">grid_view</span>
+          </button>
+          <button type="button" [class.is-active]="view() === 'list'" [attr.aria-pressed]="view() === 'list'" (click)="setView('list')" aria-label="List view">
+            <span class="icon" aria-hidden="true">view_list</span>
+          </button>
+          <button type="button" [class.is-active]="view() === 'map'" [attr.aria-pressed]="view() === 'map'" (click)="setView('map')" aria-label="Map view">
+            <span class="icon" aria-hidden="true">map</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    @if (chips().length) {
+      <div class="chips">
+        @for (chip of chips(); track chip.key) {
+          <button type="button" class="chip" (click)="removeChip(chip.key)" [attr.aria-label]="'Remove filter ' + chip.label">
+            {{ chip.label }}<span class="icon" aria-hidden="true">close</span>
+          </button>
+        }
+        <button type="button" class="link-btn" (click)="clearFilters()">Clear all</button>
+      </div>
+    }
+
+    @if (results.loading() && !results.data()) {
+      <app-loader label="Finding libraries near you…" />
+    } @else if (results.error(); as error) {
+      <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load libraries" [message]="error">
+        <button type="button" class="btn btn--primary" (click)="results.reload()">Try again</button>
+      </app-empty-state>
+    } @else if (results.data(); as page) {
+      @if (page.data.length === 0) {
+        <app-empty-state
+          icon="search_off"
+          title="No libraries match your search"
+          message="Try removing a filter, increasing your budget or searching a nearby area."
+        >
+          <button type="button" class="btn btn--primary" (click)="clearFilters()">Clear filters</button>
+        </app-empty-state>
+      } @else {
+        @if (view() === 'map') {
+          <app-map-view
+            class="results__map"
+            [markers]="markers()"
+            [userLocation]="location()"
+            [selectedId]="selectedId()"
+            (markerSelect)="onMarkerSelect($event)"
+            height="420px"
+          />
+        }
+        <div class="results" [class.results--list]="view() === 'list'" [class.is-loading]="results.loading()">
+          @for (lib of page.data; track lib.id) {
+            <div class="results__item" [id]="'lib-' + lib.id" [class.is-highlighted]="lib.id === selectedId()">
+              <app-library-card
+                [library]="lib"
+                [layout]="view() === 'list' ? 'list' : 'grid'"
+                [saved]="savedIds().includes(lib.id)"
+                (viewDetails)="open($event)"
+                (toggleSave)="toggleSave($event)"
+              />
+            </div>
+          }
+        </div>
+        <app-pagination [page]="page.meta.currentPage" [totalPages]="page.meta.lastPage" (pageChange)="goToPage($event)" />
+      }
+    }
+  </section>
+</div>

@@ -1,0 +1,59 @@
+<app-page-header title="Notifications" subtitle="Booking updates, payment receipts and reminders.">
+  <button type="button" class="btn btn--outline" [disabled]="!service.unreadCount()" (click)="markAllRead()">
+    <span class="icon" aria-hidden="true">done_all</span>Mark all as read
+  </button>
+</app-page-header>
+
+<div class="tab-list" role="tablist" aria-label="Filter notifications">
+  <button type="button" role="tab" [class.is-active]="filter() === 'all'" [attr.aria-selected]="filter() === 'all'" (click)="filter.set('all')">
+    All<span class="tab-count">{{ total() }}</span>
+  </button>
+  <button type="button" role="tab" [class.is-active]="filter() === 'unread'" [attr.aria-selected]="filter() === 'unread'" (click)="filter.set('unread')">
+    Unread<span class="tab-count">{{ service.unreadCount() }}</span>
+  </button>
+</div>
+
+@if (service.loading() && !total()) {
+  <app-loader label="Loading notifications…" />
+} @else if (service.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load notifications" [message]="error">
+    <button type="button" class="btn btn--outline" (click)="service.load()">Try again</button>
+  </app-empty-state>
+} @else {
+  @let result = current();
+  @if (result.data.length) {
+    <ul class="panel notes" role="list">
+      @for (n of result.data; track n.id) {
+        <li class="note" [class.is-unread]="!n.read">
+          <button type="button" class="note__body" (click)="open(n)">
+            <span class="tone-tile" [attr.data-tone]="iconMeta[n.type].tone"><span class="icon" aria-hidden="true">{{ iconMeta[n.type].icon }}</span></span>
+            <span class="note__text">
+              <strong>{{ n.title }}@if (!n.read) {<span class="dot" aria-label="Unread"></span>}</strong>
+              <span>{{ n.message }}</span>
+              <small>{{ n.createdAt | timeAgo }}</small>
+            </span>
+          </button>
+          <div class="note__actions">
+            @if (!n.read) {
+              <button type="button" class="btn btn--icon btn--ghost" (click)="markRead(n, $event)" aria-label="Mark as read" title="Mark as read">
+                <span class="icon" aria-hidden="true">drafts</span>
+              </button>
+            }
+            <button type="button" class="btn btn--icon btn--ghost" (click)="remove(n, $event)" aria-label="Delete notification" title="Delete">
+              <span class="icon" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+    @if (result.meta.lastPage > 1) {
+      <app-pagination class="mt-6" [page]="result.meta.currentPage" [totalPages]="result.meta.lastPage" (pageChange)="page.set($event)" />
+    }
+  } @else {
+    <app-empty-state
+      icon="notifications_off"
+      [title]="filter() === 'unread' ? 'You are all caught up' : 'No notifications yet'"
+      [message]="filter() === 'unread' ? 'There are no unread notifications.' : 'Updates about your bookings and payments will appear here.'"
+    />
+  }
+}

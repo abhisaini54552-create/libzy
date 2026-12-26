@@ -1,0 +1,21 @@
+<app-page-header title="Saved libraries" [subtitle]="saved.count() + ' ' + (saved.count() === 1 ? 'library' : 'libraries') + ' on your shortlist'">
+  <a routerLink="/libraries" class="btn btn--outline"><span class="icon" aria-hidden="true">travel_explore</span>Explore more</a>
+</app-page-header>
+
+@if (libraries.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load saved libraries" [message]="error">
+    <button type="button" class="btn btn--outline" (click)="libraries.reload()">Try again</button>
+  </app-empty-state>
+} @else if (libraries.loading() && !libraries.data()) {
+  <app-loader label="Loading saved libraries…" />
+} @else {
+  <div class="grid grid--cards">
+    @for (lib of libraries.data() ?? []; track lib.id) {
+      <app-library-card [library]="lib" [saved]="true" (viewDetails)="open($event)" (toggleSave)="saved.toggle($event)" />
+    } @empty {
+      <app-empty-state icon="favorite" title="No saved libraries yet" message="Tap the heart on any library to compare it later.">
+        <a routerLink="/libraries" class="btn btn--primary">Find libraries</a>
+      </app-empty-state>
+    }
+  </div>
+}

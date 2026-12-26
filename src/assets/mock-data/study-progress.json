@@ -1,0 +1,100 @@
+[
+  {
+    "userId": "u-student-001",
+    "weeklyGoalHours": 30,
+    "sessions": [
+      {
+        "date": "@today-27d",
+        "hours": 8
+      },
+      {
+        "date": "@today-26d",
+        "hours": 4
+      },
+      {
+        "date": "@today-24d",
+        "hours": 7
+      },
+      {
+        "date": "@today-23d",
+        "hours": 3
+      },
+      {
+        "date": "@today-22d",
+        "hours": 4.5
+      },
+      {
+        "date": "@today-21d",
+        "hours": 5.5
+      },
+      {
+        "date": "@today-20d",
+        "hours": 7
+      },
+      {
+        "date": "@today-19d",
+        "hours": 3.5
+      },
+      {
+        "date": "@today-17d",
+        "hours": 6
+      },
+      {
+        "date": "@today-16d",
+        "hours": 7
+      },
+      {
+        "date": "@today-14d",
+        "hours": 5
+      },
+      {
+        "date": "@today-13d",
+        "hours": 6
+      },
+      {
+        "date": "@today-12d",
+        "hours": 7.5
+      },
+      {
+        "date": "@today-10d",
+        "hours": 5
+      },
+      {
+        "date": "@today-9d",
+        "hours": 6.5
+      },
+      {
+        "date": "@today-8d",
+        "hours": 7.5
+      },
+      {
+        "date": "@today-7d",
+        "hours": 4
+      },
+      {
+        "date": "@today-6d",
+        "hours": 5
+      },
+      {
+        "date": "@today-5d",
+        "hours": 6.5
+      },
+      {
+        "date": "@today-3d",
+        "hours": 4
+      },
+      {
+        "date": "@today-2d",
+        "hours": 5.5
+      },
+      {
+        "date": "@today-1d",
+        "hours": 6.5
+      },
+      {
+        "date": "@today+0d",
+        "hours": 3
+      }
+    ]
+  }
+]

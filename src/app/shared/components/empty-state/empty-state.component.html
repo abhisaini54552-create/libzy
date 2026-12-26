@@ -1,0 +1,10 @@
+<div class="empty">
+  <span class="tone-tile empty__icon" [attr.data-tone]="tone() === 'danger' ? 'danger' : 'primary'">
+    <span class="icon" aria-hidden="true">{{ icon() }}</span>
+  </span>
+  <h3>{{ title() }}</h3>
+  @if (message()) {
+    <p>{{ message() }}</p>
+  }
+  <div class="empty__actions"><ng-content /></div>
+</div>

@@ -1,0 +1,75 @@
+<app-page-header title="Business insights" subtitle="Revenue, occupancy and membership trends across your libraries.">
+  @if ((workspace.data()?.libraries?.length ?? 0) > 1) {
+    <label class="sr-only" for="insight-lib-filter">Show figures for</label>
+    <select id="insight-lib-filter" class="form-control filter-select" [value]="libraryFilter()" (change)="onFilter($event)">
+      <option value="all">All libraries</option>
+      @for (lib of workspace.data()?.libraries ?? []; track lib.id) {
+        <option [value]="lib.id">{{ lib.name }}</option>
+      }
+    </select>
+  }
+</app-page-header>
+
+<app-ai-mode-banner
+  [connected]="aiConnected"
+  demoMessage="The AI service isn't connected, so these insights are calculated in the app with fixed rules from your own booking and payment data. Connect the Laravel AI endpoint to get written analysis."
+  connectedMessage="Insights are written by AI from your data and can be wrong. Check the numbers before acting on them."
+/>
+
+@if (workspace.loading()) {
+  <app-loader label="Analysing your bookings…" />
+} @else if (workspace.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load your data" [message]="error">
+    <button type="button" class="btn btn--primary" (click)="workspace.reload()">Try again</button>
+  </app-empty-state>
+} @else if (!workspace.data()?.libraries?.length) {
+  <app-empty-state icon="insights" title="No libraries yet" message="Insights appear once your first library is listed and taking bookings.">
+    <a routerLink="/owner/libraries/new" class="btn btn--primary">Add library</a>
+  </app-empty-state>
+} @else {
+  <div class="dashboard-grid">
+    <div class="dashboard-stack">
+      <section class="panel">
+        <div class="panel__head"><h2>Revenue trend</h2></div>
+        <div class="panel__body"><app-chart [config]="revenueChart()" [label]="revenueLabel()" /></div>
+      </section>
+      <div class="insight-charts">
+        <section class="panel">
+          <div class="panel__head"><h2>Occupancy today</h2></div>
+          <div class="panel__body"><app-chart [config]="occupancyChart()" [label]="occupancyLabel()" [height]="occupancyHeight()" /></div>
+        </section>
+        <section class="panel">
+          <div class="panel__head"><h2>Demand by slot</h2></div>
+          <div class="panel__body"><app-chart [config]="slotChart()" [label]="slotLabel()" height="220px" /></div>
+        </section>
+      </div>
+      <section class="panel">
+        <div class="panel__head"><h2>Membership trend</h2></div>
+        <div class="panel__body"><app-chart [config]="membershipChart()" [label]="membershipLabel()" /></div>
+      </section>
+    </div>
+
+    <div class="dashboard-stack">
+      <section class="panel">
+        <div class="panel__head">
+          <h2>{{ report.data()?.source === 'ai' ? 'AI summary' : 'Summary' }}</h2>
+          <button type="button" class="btn btn--ghost btn--sm" (click)="report.reload()" [disabled]="report.loading()">
+            <span class="icon" aria-hidden="true">refresh</span>Refresh
+          </button>
+        </div>
+        <div class="panel__body">
+          @if (report.loading()) {
+            <app-loader label="Working out insights…" />
+          } @else if (report.error(); as error) {
+            <p class="text-muted">{{ error }} <button type="button" class="link-btn" (click)="report.reload()">Retry</button></p>
+          } @else if (report.data(); as r) {
+            @if (r.summary) {
+              <p class="summary">{{ r.summary }}</p>
+            }
+            <app-insight-list [insights]="r.insights" />
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+}

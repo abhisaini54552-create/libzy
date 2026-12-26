@@ -1,0 +1,24 @@
+<div class="head">
+  <button type="button" class="btn btn--primary btn--sm btn--block" (click)="newChat.emit()"><span class="icon" aria-hidden="true">add</span>New chat</button>
+</div>
+<ul class="list">
+  @for (c of conversations(); track c.id) {
+    <li>
+      <button type="button" class="item" [class.is-active]="c.id === activeId()" (click)="openChat.emit(c.id)" [attr.aria-current]="c.id === activeId() ? 'true' : null">
+        <span class="icon" aria-hidden="true">chat_bubble</span>
+        <span class="text">
+          <strong>{{ c.title }}</strong>
+          <small>{{ c.updatedAt | timeAgo }}</small>
+        </span>
+      </button>
+      <button type="button" class="btn btn--icon btn--ghost delete" (click)="remove.emit(c.id)" [attr.aria-label]="'Delete chat ' + c.title">
+        <span class="icon" aria-hidden="true">delete</span>
+      </button>
+    </li>
+  } @empty {
+    <li class="empty">No chats yet.</li>
+  }
+</ul>
+@if (conversations().length) {
+  <button type="button" class="link-btn clear" (click)="clearAll.emit()">Delete all chats</button>
+}

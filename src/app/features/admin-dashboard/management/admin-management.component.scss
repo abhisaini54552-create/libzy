@@ -1,0 +1,36 @@
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  a { padding: 10px 14px; color: var(--color-text-muted); white-space: nowrap; border-bottom: 2px solid transparent; }
+  a.is-active { color: var(--color-primary); border-color: var(--color-primary); font-weight: 700; }
+}
+.panel { overflow: hidden; }
+.panel__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.panel__head h2 { margin: 0; font-size: 1.1rem; }
+.panel__head p { margin: 4px 0 0; color: var(--color-text-muted); font-size: .85rem; }
+.search { display: flex; align-items: center; gap: 8px; width: min(100%, 300px); }
+.search .icon { color: var(--color-text-muted); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+th, td { padding: 14px 16px; border-top: 1px solid var(--color-border); vertical-align: middle; }
+thead th { color: var(--color-text-muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
+tbody th { min-width: 190px; font-weight: 500; }
+tbody th strong, tbody th small { display: block; }
+tbody th small, .detail { max-width: 360px; overflow: hidden; color: var(--color-text-muted); text-overflow: ellipsis; white-space: nowrap; }
+.actions { display: flex; justify-content: flex-end; gap: 6px; white-space: nowrap; }
+.report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space-4); }
+.metric { display: grid; gap: 6px; padding: var(--space-5); }
+.metric span, .metric small { color: var(--color-text-muted); }
+.metric strong { color: var(--color-secondary); font-size: 1.8rem; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgb(15 23 42 / 55%); }
+.reject-dialog { width: min(100%, 480px); padding: var(--space-6); }
+.reject-dialog h2 { margin: 0; }
+.reject-dialog p { color: var(--color-text-muted); }
+.reject-dialog .cluster { margin-top: var(--space-4); }
+@media (max-width: 640px) {
+  .panel__head { align-items: stretch; flex-direction: column; }
+  .search { width: 100%; }
+}

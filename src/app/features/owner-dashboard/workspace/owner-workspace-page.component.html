@@ -1,0 +1,68 @@
+<app-page-header [title]="pageTitle()" [subtitle]="view() === 'earnings' ? 'Review payment transactions and your gross collected totals.' : view() === 'reviews' ? 'Read student feedback and respond on behalf of your library.' : 'View reservations across your libraries.'">
+  <a class="btn btn--outline btn--sm" routerLink="/owner/dashboard"><span class="icon" aria-hidden="true">space_dashboard</span>Dashboard</a>
+</app-page-header>
+
+<nav class="tabs" aria-label="Owner workspace">
+  <a routerLink="/owner/bookings" routerLinkActive="is-active">Bookings</a>
+  <a routerLink="/owner/earnings" routerLinkActive="is-active">Payments & earnings</a>
+  <a routerLink="/owner/reviews" routerLinkActive="is-active">Reviews</a>
+</nav>
+
+@if (view() === 'earnings') {
+  <section class="summary">
+    <article class="card"><span>Successful payments</span><strong>{{ successfulTotal() | inr }}</strong></article>
+    <article class="card"><span>Refunded</span><strong>{{ refundedTotal() | inr }}</strong></article>
+  </section>
+}
+
+<section class="panel">
+  <div class="panel__head"><h2>{{ pageTitle() }}</h2><button class="btn btn--ghost btn--sm" type="button" (click)="load()" [disabled]="loading()"><span class="icon" aria-hidden="true">refresh</span>Refresh</button></div>
+  @if (loading()) {
+    <div class="panel__body"><app-loader label="Loading your workspace…" /></div>
+  } @else if (error(); as message) {
+    <div class="panel__body"><app-empty-state icon="cloud_off" tone="danger" title="Couldn't load this page" [message]="message"><button class="btn btn--outline" type="button" (click)="load()">Try again</button></app-empty-state></div>
+  } @else if (!rows().length) {
+    <div class="panel__body"><app-empty-state [icon]="view() === 'reviews' ? 'rate_review' : view() === 'earnings' ? 'payments' : 'event_seat'" [title]="view() === 'reviews' ? 'No reviews yet' : view() === 'earnings' ? 'No payments yet' : 'No bookings yet'" message="Activity from your libraries will appear here." /></div>
+  } @else if (view() === 'reviews') {
+    <ul class="review-list">
+      @for (row of rows(); track row.id) {
+        <li class="review">
+          <div class="review__head"><div><h3>{{ row.title }}</h3><span>{{ row.subtitle }}</span></div><time>{{ row.date | date: 'mediumDate' }}</time></div>
+          <p>{{ row.review?.comment }}</p>
+          @if (row.review?.ownerReply; as reply) {
+            <div class="reply"><strong>Your reply</strong><p>{{ reply.message }}</p></div>
+          } @else {
+            <label class="form-field"><span class="form-label">Reply to this review</span><textarea class="form-control" rows="3" maxlength="800" [value]="replyDrafts()[row.id]" (input)="setReply(row.id, $any($event.target).value)" placeholder="Thank the student or address their feedback."></textarea></label>
+            <button type="button" class="btn btn--primary btn--sm" [disabled]="!replyDrafts()[row.id]?.trim() || savingReply() === row.id" (click)="reply(row)">{{ savingReply() === row.id ? 'Publishing…' : 'Publish reply' }}</button>
+          }
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">{{ view() === 'earnings' ? 'Payment' : 'Booking' }}</th><th scope="col">Details</th><th scope="col">Status</th><th scope="col">Date</th><th scope="col" class="amount">Amount</th>@if (view() === 'earnings') { <th scope="col">Receipt</th> }</tr></thead>
+        <tbody>
+          @for (row of rows(); track row.id) {
+            <tr>
+              <th scope="row"><strong>{{ row.title }}</strong><small>{{ row.subtitle }}</small></th>
+              <td>{{ row.detail }}</td>
+              <td><span class="badge">{{ row.status }}</span></td>
+              <td>{{ row.date | date: 'mediumDate' }}</td>
+              <td class="amount">{{ (row.amount ?? 0) | inr }}</td>
+              @if (view() === 'earnings') {
+                <td>
+                  @if (row.receiptAvailable) {
+                    <a class="btn btn--outline btn--sm" [routerLink]="['/owner/earnings', row.id, 'invoice']">View receipt</a>
+                  } @else {
+                    <span class="text-muted">Unavailable</span>
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

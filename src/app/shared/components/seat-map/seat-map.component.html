@@ -1,0 +1,50 @@
+<ul class="legend" aria-label="Seat legend">
+  <li><span class="dot dot--available"></span>Available</li>
+  <li><span class="dot dot--selected"></span>Selected</li>
+  <li><span class="dot dot--occupied"></span>Occupied</li>
+  <li><span class="dot dot--blocked"></span>Unavailable</li>
+  <li><span class="dot dot--premium"></span>Premium</li>
+  <li><span class="dot dot--cabin"></span>Cabin</li>
+</ul>
+
+<div class="map-scroll">
+  <div class="hall" role="grid" aria-label="Seat map">
+    <div class="hall__front" aria-hidden="true"><span class="icon">door_front</span>Entrance &amp; front desk</div>
+    @for (r of rows(); track r.row) {
+      <div class="hall__row" role="row">
+        <span class="hall__label" aria-hidden="true">{{ r.row }}</span>
+        <div class="hall__block">
+          @for (seat of r.left; track seat.id) {
+            <ng-container *ngTemplateOutlet="seatTpl; context: { $implicit: seat }" />
+          }
+        </div>
+        <span class="hall__aisle" aria-hidden="true"></span>
+        <div class="hall__block">
+          @for (seat of r.right; track seat.id) {
+            <ng-container *ngTemplateOutlet="seatTpl; context: { $implicit: seat }" />
+          }
+        </div>
+        <span class="hall__label" aria-hidden="true">{{ r.row }}</span>
+      </div>
+    }
+  </div>
+</div>
+
+<ng-template #seatTpl let-seat>
+  <button
+    type="button"
+    role="gridcell"
+    class="seat"
+    [attr.data-status]="seat.status"
+    [attr.data-category]="seat.category"
+    [class.is-selected]="seat.id === selectedId()"
+    [class.is-dimmed]="seat.status === 'available' && !isSelectable(seat)"
+    [disabled]="!isSelectable(seat)"
+    [attr.aria-pressed]="seat.id === selectedId()"
+    [attr.aria-label]="describe(seat)"
+    [title]="describe(seat)"
+    (click)="select(seat)"
+  >
+    {{ seat.number }}
+  </button>
+</ng-template>

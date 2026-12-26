@@ -1,0 +1,13 @@
+@let p = price();
+<dl class="price">
+  <div><dt>Plan price</dt><dd>{{ p.base | inr }}</dd></div>
+  @if (p.slotAdjustment) {
+    <div class="is-discount"><dt>{{ slotMeta[slot()].label }} slot pricing</dt><dd>−{{ -p.slotAdjustment | inr }}</dd></div>
+  }
+  @if (p.seatSurcharge) {
+    <div><dt>{{ categoryMeta[category()].label }} seat upgrade</dt><dd>+{{ p.seatSurcharge | inr }}</dd></div>
+  }
+  <div class="is-sub"><dt>Subtotal</dt><dd>{{ p.subtotal | inr }}</dd></div>
+  <div><dt>GST (18%)</dt><dd>{{ p.gst | inr }}</dd></div>
+  <div class="is-total"><dt>Total payable</dt><dd>{{ p.total | inr }}</dd></div>
+</dl>

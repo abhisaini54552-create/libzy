@@ -1,0 +1,22 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  .tab-list { flex: 1; margin-bottom: 0; }
+}
+
+.filter .form-control { width: auto; min-width: 170px; height: 38px; }
+
+.cell-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  span { color: var(--color-secondary); font-weight: 600; }
+  small { color: var(--color-text-muted); font-size: 0.75rem; font-family: ui-monospace, monospace; }
+}
+
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.actions { text-align: right; }

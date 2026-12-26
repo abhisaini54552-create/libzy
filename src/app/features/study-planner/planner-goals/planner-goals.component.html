@@ -1,0 +1,102 @@
+<div class="dashboard-grid">
+  <section class="panel">
+    <div class="panel__head"><h2>Your goals</h2><span class="text-sm text-muted">Hour goals track the current week</span></div>
+    <ul class="goals">
+      @for (g of goals(); track g.goal.id) {
+        <li class="goal" [class.is-done]="g.progress.percent === 100">
+          <span class="tone-tile" [attr.data-tone]="g.progress.percent === 100 ? 'success' : 'primary'"><span class="icon" aria-hidden="true">{{ kindMeta[g.goal.kind].icon }}</span></span>
+          <div class="goal__main">
+            <div class="goal__row">
+              <strong>{{ g.goal.title }}</strong>
+              @if (g.goal.kind === 'milestone') {
+                @if (g.goal.done) {
+                  <span class="badge badge--success">Done</span>
+                } @else if (g.daysLeft !== null && g.daysLeft < 0) {
+                  <span class="badge badge--danger">Overdue</span>
+                } @else if (g.daysLeft !== null) {
+                  <span class="badge" [class.badge--warning]="g.daysLeft <= 3">{{ g.daysLeft === 0 ? 'Due today' : g.daysLeft + ' days left' }}</span>
+                }
+              } @else {
+                <span class="goal__pct">{{ g.progress.percent }}%</span>
+              }
+            </div>
+            @if (g.goal.kind === 'milestone') {
+              <small>Due {{ g.goal.deadline | isoDate }}</small>
+            } @else {
+              <div class="progress" [class.progress--accent]="g.progress.percent === 100"><span [style.width.%]="g.progress.percent"></span></div>
+              <small>{{ g.progress.label }}</small>
+            }
+          </div>
+          <div class="goal__actions">
+            @if (g.goal.kind === 'milestone') {
+              <button type="button" class="btn btn--icon btn--ghost" (click)="store.toggleMilestone(g.goal)" [attr.aria-label]="g.goal.done ? 'Mark as not done' : 'Mark as done'">
+                <span class="icon" aria-hidden="true">{{ g.goal.done ? 'undo' : 'task_alt' }}</span>
+              </button>
+            }
+            <button type="button" class="btn btn--icon btn--ghost" (click)="edit(g.goal)" [attr.aria-label]="'Edit ' + g.goal.title"><span class="icon" aria-hidden="true">edit</span></button>
+            <button type="button" class="btn btn--icon btn--ghost" (click)="store.removeGoal(g.goal)" [attr.aria-label]="'Delete ' + g.goal.title"><span class="icon" aria-hidden="true">delete</span></button>
+          </div>
+        </li>
+      } @empty {
+        <li class="panel__body"><app-empty-state icon="flag" title="No goals yet" message="Set a weekly hours target or a milestone like finishing a mock test." /></li>
+      }
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="panel__head"><h2>{{ editingId() ? 'Edit goal' : 'Add a goal' }}</h2></div>
+    <form class="panel__body form-grid" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="form-field">
+        <label class="form-label" for="goal-title">Goal</label>
+        <input id="goal-title" class="form-control" formControlName="title" placeholder="e.g. Study 30 hours this week" maxlength="80" />
+        <app-field-error [control]="form.controls.title" label="Goal" />
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="goal-kind">Type</label>
+        <select id="goal-kind" class="form-control" formControlName="kind" (change)="onKindChange()">
+          @for (k of kinds; track k) {
+            <option [value]="k">{{ kindMeta[k].label }}</option>
+          }
+        </select>
+        <span class="form-hint">{{ kindMeta[kind()].hint }}</span>
+      </div>
+      @if (kind() === 'subject-hours') {
+        <div class="form-field">
+          <label class="form-label" for="goal-subject">Subject</label>
+          <select id="goal-subject" class="form-control" formControlName="subjectId">
+            <option value="" disabled>Choose a subject</option>
+            @for (s of store.plan()?.subjects ?? []; track s.id) {
+              <option [value]="s.id">{{ s.name }}</option>
+            }
+          </select>
+          @if (submitted() && form.hasError('subject')) {
+            <p class="form-error"><span class="icon" aria-hidden="true">error</span>Choose a subject.</p>
+          }
+        </div>
+      }
+      @if (kind() === 'milestone') {
+        <div class="form-field">
+          <label class="form-label" for="goal-deadline">Deadline</label>
+          <input id="goal-deadline" class="form-control" type="date" formControlName="deadline" [min]="today" />
+          @if (submitted() && form.hasError('deadline')) {
+            <p class="form-error"><span class="icon" aria-hidden="true">error</span>Pick a deadline.</p>
+          }
+        </div>
+      } @else {
+        <div class="form-field">
+          <label class="form-label" for="goal-target">Target hours per week</label>
+          <input id="goal-target" class="form-control" type="number" min="1" max="100" formControlName="target" />
+          @if (submitted() && form.hasError('target')) {
+            <p class="form-error"><span class="icon" aria-hidden="true">error</span>Enter between 1 and 100 hours.</p>
+          }
+        </div>
+      }
+      <div class="cluster">
+        <button type="submit" class="btn btn--primary">{{ editingId() ? 'Save goal' : 'Add goal' }}</button>
+        @if (editingId()) {
+          <button type="button" class="btn btn--ghost" (click)="cancel()">Cancel</button>
+        }
+      </div>
+    </form>
+  </section>
+</div>

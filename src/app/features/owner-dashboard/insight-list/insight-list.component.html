@@ -1,0 +1,16 @@
+<ul class="insights">
+  @for (item of insights(); track item.id) {
+    <li class="insight" [attr.data-tone]="item.tone">
+      <span class="tone-tile" aria-hidden="true"><span class="icon">{{ item.icon }}</span></span>
+      <div class="insight__body">
+        <strong>{{ item.title }}</strong>
+        <p>{{ item.detail }}</p>
+        @if (item.action; as action) {
+          <a [routerLink]="action.link" class="insight__link">{{ action.label }} <span class="icon" aria-hidden="true">arrow_forward</span></a>
+        }
+      </div>
+    </li>
+  } @empty {
+    <li class="text-muted text-sm">Not enough booking data yet to suggest anything.</li>
+  }
+</ul>

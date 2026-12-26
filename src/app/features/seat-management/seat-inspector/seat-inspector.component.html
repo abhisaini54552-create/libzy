@@ -1,0 +1,48 @@
+<section class="panel inspector" aria-live="polite">
+  <div class="panel__head">
+    <h2>Seat {{ seat().label }}</h2>
+    <button type="button" class="btn btn--ghost btn--icon btn--sm" (click)="closed.emit()" aria-label="Close seat details">
+      <span class="icon" aria-hidden="true">close</span>
+    </button>
+  </div>
+  <div class="panel__body form-grid">
+    <div class="form-field">
+      <label class="form-label" for="si-cat">Category</label>
+      <select id="si-cat" class="form-control" [value]="seat().category" (change)="setCategory($event)">
+        @for (c of categories; track c.key) { <option [value]="c.key">{{ c.label }}</option> }
+      </select>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="si-feat">Features <span class="text-muted">(comma separated)</span></label>
+      <input id="si-feat" class="form-control" [value]="featureText()" (change)="setFeatures($event)" placeholder="e.g. Window side, Power socket" />
+    </div>
+
+    <div class="cluster">
+      <button type="button" class="btn btn--sm" [class.btn--outline]="!blocked()" [class.btn--primary]="blocked()" (click)="toggleBlocked()">
+        <span class="icon" aria-hidden="true">{{ blocked() ? 'lock_open' : 'block' }}</span>{{ blocked() ? 'Unblock seat' : 'Block seat' }}
+      </button>
+      <button type="button" class="btn btn--ghost btn--sm danger" (click)="remove.emit(seat())">
+        <span class="icon" aria-hidden="true">delete</span>Remove
+      </button>
+    </div>
+    @if (blocked()) {
+      <p class="text-sm text-muted mb-0">Blocked seats can't be booked, for example during repairs.</p>
+    }
+
+    <div>
+      <h3 class="inspector__sub">Current and upcoming bookings</h3>
+      @for (b of bookings(); track b.id) {
+        <div class="inspector__booking">
+          @if (showStudentLinks()) {
+            <a [routerLink]="['/owner/students', b.userId]">{{ studentNames().get(b.userId) ?? 'Student' }}</a>
+          } @else {
+            <span>{{ studentNames().get(b.userId) ?? 'Student' }}</span>
+          }
+          <small class="text-muted">{{ b.startDate | dateRange: b.endDate }} · {{ slotMeta[b.slot].label }}</small>
+        </div>
+      } @empty {
+        <p class="text-sm text-muted mb-0">No bookings for this seat.</p>
+      }
+    </div>
+  </div>
+</section>

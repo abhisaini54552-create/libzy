@@ -1,0 +1,1080 @@
+[
+  {
+    "id": "lib-001-daily",
+    "libraryId": "lib-001",
+    "name": "Day Pass",
+    "duration": "daily",
+    "durationDays": 1,
+    "price": 90,
+    "seatType": "standard",
+    "features": [
+      "Any available seat",
+      "Wi-Fi access",
+      "Valid for one day"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-001-monthly",
+    "libraryId": "lib-001",
+    "name": "Monthly",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1800,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Wi-Fi & charging",
+      "Locker on request"
+    ],
+    "popular": true
+  },
+  {
+    "id": "lib-001-monthly-reserved",
+    "libraryId": "lib-001",
+    "name": "Monthly Reserved",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 2350,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "Personal locker",
+      "Priority support"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-001-quarterly",
+    "libraryId": "lib-001",
+    "name": "Quarterly",
+    "duration": "quarterly",
+    "durationDays": 90,
+    "price": 4850,
+    "originalPrice": 5400,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Save 10%",
+      "Free locker"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-001-yearly",
+    "libraryId": "lib-001",
+    "name": "Yearly",
+    "duration": "yearly",
+    "durationDays": 365,
+    "price": 18000,
+    "originalPrice": 21600,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "2 months free",
+      "Free locker & priority"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-002-daily",
+    "libraryId": "lib-002",
+    "name": "Day Pass",
+    "duration": "daily",
+    "durationDays": 1,
+    "price": 60,
+    "seatType": "standard",
+    "features": [
+      "Any available seat",
+      "Wi-Fi access",
+      "Valid for one day"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-002-monthly",
+    "libraryId": "lib-002",
+    "name": "Monthly",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1200,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Wi-Fi & charging",
+      "Locker on request"
+    ],
+    "popular": true
+  },
+  {
+    "id": "lib-002-monthly-reserved",
+    "libraryId": "lib-002",
+    "name": "Monthly Reserved",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1550,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "Personal locker",
+      "Priority support"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-002-quarterly",
+    "libraryId": "lib-002",
+    "name": "Quarterly",
+    "duration": "quarterly",
+    "durationDays": 90,
+    "price": 3250,
+    "originalPrice": 3600,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Save 10%",
+      "Free locker"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-002-yearly",
+    "libraryId": "lib-002",
+    "name": "Yearly",
+    "duration": "yearly",
+    "durationDays": 365,
+    "price": 12000,
+    "originalPrice": 14400,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "2 months free",
+      "Free locker & priority"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-003-daily",
+    "libraryId": "lib-003",
+    "name": "Day Pass",
+    "duration": "daily",
+    "durationDays": 1,
+    "price": 130,
+    "seatType": "standard",
+    "features": [
+      "Any available seat",
+      "Wi-Fi access",
+      "Valid for one day"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-003-monthly",
+    "libraryId": "lib-003",
+    "name": "Monthly",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 2500,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Wi-Fi & charging",
+      "Locker on request"
+    ],
+    "popular": true
+  },
+  {
+    "id": "lib-003-monthly-reserved",
+    "libraryId": "lib-003",
+    "name": "Monthly Reserved",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 3250,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "Personal locker",
+      "Priority support"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-003-quarterly",
+    "libraryId": "lib-003",
+    "name": "Quarterly",
+    "duration": "quarterly",
+    "durationDays": 90,
+    "price": 6750,
+    "originalPrice": 7500,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Save 10%",
+      "Free locker"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-003-yearly",
+    "libraryId": "lib-003",
+    "name": "Yearly",
+    "duration": "yearly",
+    "durationDays": 365,
+    "price": 25000,
+    "originalPrice": 30000,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "2 months free",
+      "Free locker & priority"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-004-daily",
+    "libraryId": "lib-004",
+    "name": "Day Pass",
+    "duration": "daily",
+    "durationDays": 1,
+    "price": 50,
+    "seatType": "standard",
+    "features": [
+      "Any available seat",
+      "Wi-Fi access",
+      "Valid for one day"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-004-monthly",
+    "libraryId": "lib-004",
+    "name": "Monthly",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 900,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Wi-Fi & charging",
+      "Locker on request"
+    ],
+    "popular": true
+  },
+  {
+    "id": "lib-004-monthly-reserved",
+    "libraryId": "lib-004",
+    "name": "Monthly Reserved",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1150,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "Personal locker",
+      "Priority support"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-004-quarterly",
+    "libraryId": "lib-004",
+    "name": "Quarterly",
+    "duration": "quarterly",
+    "durationDays": 90,
+    "price": 2450,
+    "originalPrice": 2700,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Save 10%",
+      "Free locker"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-004-yearly",
+    "libraryId": "lib-004",
+    "name": "Yearly",
+    "duration": "yearly",
+    "durationDays": 365,
+    "price": 9000,
+    "originalPrice": 10800,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "2 months free",
+      "Free locker & priority"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-005-daily",
+    "libraryId": "lib-005",
+    "name": "Day Pass",
+    "duration": "daily",
+    "durationDays": 1,
+    "price": 80,
+    "seatType": "standard",
+    "features": [
+      "Any available seat",
+      "Wi-Fi access",
+      "Valid for one day"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-005-monthly",
+    "libraryId": "lib-005",
+    "name": "Monthly",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1500,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Wi-Fi & charging",
+      "Locker on request"
+    ],
+    "popular": true
+  },
+  {
+    "id": "lib-005-monthly-reserved",
+    "libraryId": "lib-005",
+    "name": "Monthly Reserved",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1950,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "Personal locker",
+      "Priority support"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-005-quarterly",
+    "libraryId": "lib-005",
+    "name": "Quarterly",
+    "duration": "quarterly",
+    "durationDays": 90,
+    "price": 4050,
+    "originalPrice": 4500,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Save 10%",
+      "Free locker"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-005-yearly",
+    "libraryId": "lib-005",
+    "name": "Yearly",
+    "duration": "yearly",
+    "durationDays": 365,
+    "price": 15000,
+    "originalPrice": 18000,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "2 months free",
+      "Free locker & priority"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-006-daily",
+    "libraryId": "lib-006",
+    "name": "Day Pass",
+    "duration": "daily",
+    "durationDays": 1,
+    "price": 100,
+    "seatType": "standard",
+    "features": [
+      "Any available seat",
+      "Wi-Fi access",
+      "Valid for one day"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-006-monthly",
+    "libraryId": "lib-006",
+    "name": "Monthly",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 2000,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Wi-Fi & charging",
+      "Locker on request"
+    ],
+    "popular": true
+  },
+  {
+    "id": "lib-006-monthly-reserved",
+    "libraryId": "lib-006",
+    "name": "Monthly Reserved",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 2600,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "Personal locker",
+      "Priority support"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-006-quarterly",
+    "libraryId": "lib-006",
+    "name": "Quarterly",
+    "duration": "quarterly",
+    "durationDays": 90,
+    "price": 5400,
+    "originalPrice": 6000,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Save 10%",
+      "Free locker"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-006-yearly",
+    "libraryId": "lib-006",
+    "name": "Yearly",
+    "duration": "yearly",
+    "durationDays": 365,
+    "price": 20000,
+    "originalPrice": 24000,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "2 months free",
+      "Free locker & priority"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-007-daily",
+    "libraryId": "lib-007",
+    "name": "Day Pass",
+    "duration": "daily",
+    "durationDays": 1,
+    "price": 110,
+    "seatType": "standard",
+    "features": [
+      "Any available seat",
+      "Wi-Fi access",
+      "Valid for one day"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-007-monthly",
+    "libraryId": "lib-007",
+    "name": "Monthly",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 2200,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Wi-Fi & charging",
+      "Locker on request"
+    ],
+    "popular": true
+  },
+  {
+    "id": "lib-007-monthly-reserved",
+    "libraryId": "lib-007",
+    "name": "Monthly Reserved",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 2850,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "Personal locker",
+      "Priority support"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-007-quarterly",
+    "libraryId": "lib-007",
+    "name": "Quarterly",
+    "duration": "quarterly",
+    "durationDays": 90,
+    "price": 5950,
+    "originalPrice": 6600,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Save 10%",
+      "Free locker"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-007-yearly",
+    "libraryId": "lib-007",
+    "name": "Yearly",
+    "duration": "yearly",
+    "durationDays": 365,
+    "price": 22000,
+    "originalPrice": 26400,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "2 months free",
+      "Free locker & priority"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-008-daily",
+    "libraryId": "lib-008",
+    "name": "Day Pass",
+    "duration": "daily",
+    "durationDays": 1,
+    "price": 80,
+    "seatType": "standard",
+    "features": [
+      "Any available seat",
+      "Wi-Fi access",
+      "Valid for one day"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-008-monthly",
+    "libraryId": "lib-008",
+    "name": "Monthly",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1600,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Wi-Fi & charging",
+      "Locker on request"
+    ],
+    "popular": true
+  },
+  {
+    "id": "lib-008-monthly-reserved",
+    "libraryId": "lib-008",
+    "name": "Monthly Reserved",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 2100,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "Personal locker",
+      "Priority support"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-008-quarterly",
+    "libraryId": "lib-008",
+    "name": "Quarterly",
+    "duration": "quarterly",
+    "durationDays": 90,
+    "price": 4300,
+    "originalPrice": 4800,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Save 10%",
+      "Free locker"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-008-yearly",
+    "libraryId": "lib-008",
+    "name": "Yearly",
+    "duration": "yearly",
+    "durationDays": 365,
+    "price": 16000,
+    "originalPrice": 19200,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "2 months free",
+      "Free locker & priority"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-009-daily",
+    "libraryId": "lib-009",
+    "name": "Day Pass",
+    "duration": "daily",
+    "durationDays": 1,
+    "price": 60,
+    "seatType": "standard",
+    "features": [
+      "Any available seat",
+      "Wi-Fi access",
+      "Valid for one day"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-009-monthly",
+    "libraryId": "lib-009",
+    "name": "Monthly",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1100,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Wi-Fi & charging",
+      "Locker on request"
+    ],
+    "popular": true
+  },
+  {
+    "id": "lib-009-monthly-reserved",
+    "libraryId": "lib-009",
+    "name": "Monthly Reserved",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1450,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "Personal locker",
+      "Priority support"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-009-quarterly",
+    "libraryId": "lib-009",
+    "name": "Quarterly",
+    "duration": "quarterly",
+    "durationDays": 90,
+    "price": 2950,
+    "originalPrice": 3300,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Save 10%",
+      "Free locker"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-009-yearly",
+    "libraryId": "lib-009",
+    "name": "Yearly",
+    "duration": "yearly",
+    "durationDays": 365,
+    "price": 11000,
+    "originalPrice": 13200,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "2 months free",
+      "Free locker & priority"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-010-daily",
+    "libraryId": "lib-010",
+    "name": "Day Pass",
+    "duration": "daily",
+    "durationDays": 1,
+    "price": 50,
+    "seatType": "standard",
+    "features": [
+      "Any available seat",
+      "Wi-Fi access",
+      "Valid for one day"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-010-monthly",
+    "libraryId": "lib-010",
+    "name": "Monthly",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1000,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Wi-Fi & charging",
+      "Locker on request"
+    ],
+    "popular": true
+  },
+  {
+    "id": "lib-010-monthly-reserved",
+    "libraryId": "lib-010",
+    "name": "Monthly Reserved",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1300,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "Personal locker",
+      "Priority support"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-010-quarterly",
+    "libraryId": "lib-010",
+    "name": "Quarterly",
+    "duration": "quarterly",
+    "durationDays": 90,
+    "price": 2700,
+    "originalPrice": 3000,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Save 10%",
+      "Free locker"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-010-yearly",
+    "libraryId": "lib-010",
+    "name": "Yearly",
+    "duration": "yearly",
+    "durationDays": 365,
+    "price": 10000,
+    "originalPrice": 12000,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "2 months free",
+      "Free locker & priority"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-011-daily",
+    "libraryId": "lib-011",
+    "name": "Day Pass",
+    "duration": "daily",
+    "durationDays": 1,
+    "price": 70,
+    "seatType": "standard",
+    "features": [
+      "Any available seat",
+      "Wi-Fi access",
+      "Valid for one day"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-011-monthly",
+    "libraryId": "lib-011",
+    "name": "Monthly",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1300,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Wi-Fi & charging",
+      "Locker on request"
+    ],
+    "popular": true
+  },
+  {
+    "id": "lib-011-monthly-reserved",
+    "libraryId": "lib-011",
+    "name": "Monthly Reserved",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1700,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "Personal locker",
+      "Priority support"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-011-quarterly",
+    "libraryId": "lib-011",
+    "name": "Quarterly",
+    "duration": "quarterly",
+    "durationDays": 90,
+    "price": 3500,
+    "originalPrice": 3900,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Save 10%",
+      "Free locker"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-011-yearly",
+    "libraryId": "lib-011",
+    "name": "Yearly",
+    "duration": "yearly",
+    "durationDays": 365,
+    "price": 13000,
+    "originalPrice": 15600,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "2 months free",
+      "Free locker & priority"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-012-daily",
+    "libraryId": "lib-012",
+    "name": "Day Pass",
+    "duration": "daily",
+    "durationDays": 1,
+    "price": 70,
+    "seatType": "standard",
+    "features": [
+      "Any available seat",
+      "Wi-Fi access",
+      "Valid for one day"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-012-monthly",
+    "libraryId": "lib-012",
+    "name": "Monthly",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1400,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Wi-Fi & charging",
+      "Locker on request"
+    ],
+    "popular": true
+  },
+  {
+    "id": "lib-012-monthly-reserved",
+    "libraryId": "lib-012",
+    "name": "Monthly Reserved",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1800,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "Personal locker",
+      "Priority support"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-012-quarterly",
+    "libraryId": "lib-012",
+    "name": "Quarterly",
+    "duration": "quarterly",
+    "durationDays": 90,
+    "price": 3800,
+    "originalPrice": 4200,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Save 10%",
+      "Free locker"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-012-yearly",
+    "libraryId": "lib-012",
+    "name": "Yearly",
+    "duration": "yearly",
+    "durationDays": 365,
+    "price": 14000,
+    "originalPrice": 16800,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "2 months free",
+      "Free locker & priority"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-013-daily",
+    "libraryId": "lib-013",
+    "name": "Day Pass",
+    "duration": "daily",
+    "durationDays": 1,
+    "price": 90,
+    "seatType": "standard",
+    "features": [
+      "Any available seat",
+      "Wi-Fi access",
+      "Valid for one day"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-013-monthly",
+    "libraryId": "lib-013",
+    "name": "Monthly",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1700,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Wi-Fi & charging",
+      "Locker on request"
+    ],
+    "popular": true
+  },
+  {
+    "id": "lib-013-monthly-reserved",
+    "libraryId": "lib-013",
+    "name": "Monthly Reserved",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 2200,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "Personal locker",
+      "Priority support"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-013-quarterly",
+    "libraryId": "lib-013",
+    "name": "Quarterly",
+    "duration": "quarterly",
+    "durationDays": 90,
+    "price": 4600,
+    "originalPrice": 5100,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Save 10%",
+      "Free locker"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-013-yearly",
+    "libraryId": "lib-013",
+    "name": "Yearly",
+    "duration": "yearly",
+    "durationDays": 365,
+    "price": 17000,
+    "originalPrice": 20400,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "2 months free",
+      "Free locker & priority"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-014-daily",
+    "libraryId": "lib-014",
+    "name": "Day Pass",
+    "duration": "daily",
+    "durationDays": 1,
+    "price": 80,
+    "seatType": "standard",
+    "features": [
+      "Any available seat",
+      "Wi-Fi access",
+      "Valid for one day"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-014-monthly",
+    "libraryId": "lib-014",
+    "name": "Monthly",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1500,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Wi-Fi & charging",
+      "Locker on request"
+    ],
+    "popular": true
+  },
+  {
+    "id": "lib-014-monthly-reserved",
+    "libraryId": "lib-014",
+    "name": "Monthly Reserved",
+    "duration": "monthly",
+    "durationDays": 30,
+    "price": 1950,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "Personal locker",
+      "Priority support"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-014-quarterly",
+    "libraryId": "lib-014",
+    "name": "Quarterly",
+    "duration": "quarterly",
+    "durationDays": 90,
+    "price": 4050,
+    "originalPrice": 4500,
+    "seatType": "standard",
+    "features": [
+      "Flexible seating",
+      "Save 10%",
+      "Free locker"
+    ],
+    "popular": false
+  },
+  {
+    "id": "lib-014-yearly",
+    "libraryId": "lib-014",
+    "name": "Yearly",
+    "duration": "yearly",
+    "durationDays": 365,
+    "price": 15000,
+    "originalPrice": 18000,
+    "seatType": "reserved",
+    "features": [
+      "Fixed personal seat",
+      "2 months free",
+      "Free locker & priority"
+    ],
+    "popular": false
+  }
+]

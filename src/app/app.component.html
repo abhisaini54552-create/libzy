@@ -1,0 +1,7 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+@if (busy()) {
+  <app-loader variant="bar" />
+}
+<router-outlet />
+<app-toast-container />
+<app-confirm-dialog />

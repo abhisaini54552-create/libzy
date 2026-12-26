@@ -1,0 +1,30 @@
+@use 'mixins' as *;
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.nav { display: flex; align-items: center; gap: var(--space-1); h2 { margin: 0 var(--space-2); font-size: 1.05rem; } }
+.alert-row { display: flex; flex: 1; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.meta { display: flex; align-items: center; gap: 6px; margin: 0 0 var(--space-4); color: var(--color-text-muted); font-size: 0.85rem; .icon { font-size: 18px; color: var(--color-primary); } }
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(120px, 1fr));
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  @include down(md) { grid-template-columns: 1fr; overflow: visible; }
+}
+
+.day { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); &.is-today { border-color: var(--color-primary); box-shadow: var(--focus-ring); } }
+.day__head { display: flex; align-items: baseline; justify-content: space-between; padding: 2px 4px 6px; border-bottom: 1px solid var(--color-border); strong { color: var(--color-secondary); font-size: 0.85rem; } small { color: var(--color-text-muted); font-size: 0.75rem; } }
+.day__empty { margin: var(--space-3) 0; color: var(--color-text-subtle); font-size: 0.8rem; text-align: center; }
+.day__foot { margin-top: auto; color: #0f766e; font-size: 0.72rem; font-weight: 600; text-align: center; }
+
+.block {
+  position: relative; display: flex; flex-direction: column; gap: 1px; padding: 6px 8px; border: 0; border-left: 3px solid var(--subject); border-radius: 6px;
+  background: color-mix(in srgb, var(--subject) 10%, white); text-align: left; transition: opacity var(--transition);
+  &:hover { background: color-mix(in srgb, var(--subject) 18%, white); }
+  &.is-done { opacity: 0.6; .block__name { text-decoration: line-through; } }
+}
+.block__time { color: var(--color-text-muted); font-size: 0.68rem; font-weight: 600; }
+.block__name { color: var(--color-secondary); font-size: 0.78rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.block__done { position: absolute; top: 4px; right: 4px; color: var(--color-success); font-size: 16px; }

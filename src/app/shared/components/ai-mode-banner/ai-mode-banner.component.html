@@ -1,0 +1,7 @@
+<div class="banner" [class.banner--live]="connected()" role="note">
+  <span class="icon" aria-hidden="true">{{ connected() ? 'auto_awesome' : 'science' }}</span>
+  <p>
+    <strong>{{ connected() ? 'AI connected.' : 'Demo mode: AI backend not connected.' }}</strong>
+    {{ connected() ? connectedMessage() : demoMessage() }}
+  </p>
+</div>

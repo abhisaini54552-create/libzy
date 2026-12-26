@@ -1,0 +1,6 @@
+.goals { margin: 0; padding: 0; list-style: none; }
+.goal { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--color-border); &:last-child { border-bottom: 0; } }
+.goal__main { display: grid; flex: 1; gap: 6px; min-width: 0; small { color: var(--color-text-muted); font-size: 0.78rem; } }
+.goal__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); strong { color: var(--color-secondary); overflow-wrap: anywhere; } .is-done & strong { color: var(--color-text-muted); } }
+.goal__pct { color: var(--color-secondary); font-weight: 700; font-size: 0.85rem; }
+.goal__actions { display: flex; flex-shrink: 0; }

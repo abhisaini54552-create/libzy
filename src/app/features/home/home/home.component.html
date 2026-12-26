@@ -1,0 +1,262 @@
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<section class="hero">
+  <div class="hero__float hero__float--left" aria-hidden="true">
+    <span class="tone-tile" data-tone="accent"><span class="icon">event_seat</span></span>Pick your exact seat
+  </div>
+  <div class="hero__float hero__float--right" aria-hidden="true">
+    <span class="tone-tile" data-tone="success"><span class="icon">verified_user</span></span>Reviewed listings
+  </div>
+  <div class="container hero__inner">
+    <span class="badge badge--primary hero__pill" appReveal>
+      <span class="icon" aria-hidden="true">auto_awesome</span>Smarter study spaces across India
+    </span>
+    <h1 appReveal [revealDelay]="80">Find your perfect <span class="hero__accent">study space</span>, in minutes.</h1>
+    <p class="hero__lead" appReveal [revealDelay]="160">
+      Discover verified self-study libraries near you, compare facilities and prices, and book your seat online.
+    </p>
+    <app-library-search-bar
+      class="hero__search"
+      appReveal
+      [revealDelay]="240"
+      size="lg"
+      [cities]="cities()"
+      [locating]="locating()"
+      (search)="search($event)"
+      (locate)="locate(true)"
+    />
+    <nav class="hero__exams" aria-label="Popular exams" appReveal [revealDelay]="320">
+      <span>Preparing for</span>
+      @for (exam of popularExams; track exam) {
+        <a routerLink="/libraries" [queryParams]="{ q: exam }">{{ exam }}</a>
+      }
+    </nav>
+    <dl class="hero__stats" appReveal [revealDelay]="400">
+      @for (stat of heroStats; track stat.label) {
+        <div>
+          <dt>{{ stat.label }}</dt>
+          <dd>{{ stat.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="section needs-section">
+  <div class="container">
+    <div class="needs">
+      @for (need of needs; track need.title) {
+        <a class="need card card--interactive" routerLink="/libraries" [queryParams]="need.params" appReveal [revealDelay]="$index * 60">
+          <span class="tone-tile" [attr.data-tone]="need.tone"><span class="icon" aria-hidden="true">{{ need.icon }}</span></span>
+          <span><strong>{{ need.title }}</strong><small>{{ need.text }}</small></span>
+          <span class="icon need__go" aria-hidden="true">arrow_forward</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="row-head" appReveal>
+      <div>
+        <span class="eyebrow">Featured</span>
+        <h2>Handpicked libraries</h2>
+      </div>
+      <a routerLink="/libraries" class="btn btn--outline btn--sm">View all<span class="icon" aria-hidden="true">arrow_forward</span></a>
+    </div>
+    @if (featured.loading() && !featured.data()) {
+      <app-loader label="Loading featured libraries…" />
+    } @else if (featured.error(); as error) {
+      <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load libraries" [message]="error">
+        <button type="button" class="btn btn--primary" (click)="featured.reload()">Try again</button>
+      </app-empty-state>
+    } @else {
+      <div class="grid grid--4">
+        @for (lib of featured.data() ?? []; track lib.id) {
+          <app-library-card appReveal [revealDelay]="$index * 80" [library]="lib" [saved]="savedIds().includes(lib.id)" (viewDetails)="openLibrary($event)" (toggleSave)="toggleSave($event)" />
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row-head" appReveal>
+      <div>
+        <span class="eyebrow">Popular study spaces</span>
+        <h2>Explore by area</h2>
+      </div>
+    </div>
+    <div class="areas">
+      @for (area of popularAreas(); track area.city + area.area) {
+        <button type="button" class="area" appReveal [revealDelay]="$index * 60" (click)="browseArea(area)">
+          <img [src]="area.coverImage" alt="" loading="lazy" appImgFallback />
+          <span class="area__body">
+            <strong>{{ area.area }}</strong>
+            <small>{{ area.city }} · {{ area.libraryCount }} {{ area.libraryCount === 1 ? 'library' : 'libraries' }}</small>
+            <small>From {{ area.startingPrice | inr }}/month</small>
+          </span>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="row-head" appReveal>
+      <div>
+        <span class="eyebrow">Nearby</span>
+        <h2>Libraries near {{ location().label }}</h2>
+      </div>
+      @if (location().source === 'default') {
+        <button type="button" class="btn btn--outline btn--sm" (click)="locate(false)" [disabled]="locating()">
+          <span class="icon" aria-hidden="true">my_location</span>Use my location
+        </button>
+      }
+    </div>
+    @if (nearby.loading() && !nearby.data()) {
+      <app-loader label="Finding libraries near you…" />
+    } @else if (nearby.error(); as error) {
+      <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load nearby libraries" [message]="error">
+        <button type="button" class="btn btn--primary" (click)="nearby.reload()">Try again</button>
+      </app-empty-state>
+    } @else {
+      <div class="grid grid--4">
+        @for (lib of nearby.data() ?? []; track lib.id) {
+          <app-library-card appReveal [revealDelay]="$index * 80" [library]="lib" [saved]="savedIds().includes(lib.id)" (viewDetails)="openLibrary($event)" (toggleSave)="toggleSave($event)" />
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<section id="how-it-works" class="section">
+  <div class="container">
+    <div class="section-heading" appReveal>
+      <span class="eyebrow">How it works</span>
+      <h2>From search to seat in four simple steps</h2>
+      <p>No more calling around or visiting library after library.</p>
+    </div>
+    <ol class="grid grid--4 steps">
+      @for (step of steps; track step.title; let i = $index) {
+        <li class="card card--padded card--interactive step" appReveal [revealDelay]="i * 100">
+          <span class="step__num">{{ i + 1 }}</span>
+          <span class="tone-tile"><span class="icon" aria-hidden="true">{{ step.icon }}</span></span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-heading" appReveal>
+      <span class="eyebrow">Try it</span>
+      <h2>See your seat before you book it</h2>
+      <p>Tap a seat and a time slot in this sample hall to see how the price is worked out.</p>
+    </div>
+    <app-seat-demo appReveal [revealDelay]="100" />
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div class="container">
+    <div class="section-heading" appReveal>
+      <span class="eyebrow">Features</span>
+      <h2>Everything you need to study better</h2>
+      <p>Built for students preparing for exams and the libraries that support them.</p>
+    </div>
+    <div class="grid grid--3">
+      @for (feature of features; track feature.title) {
+        <article class="feature" appReveal [revealDelay]="($index % 3) * 80">
+          <span class="tone-tile" data-tone="accent"><span class="icon" aria-hidden="true">{{ feature.icon }}</span></span>
+          <div>
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.text }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+@if ((testimonials.data() ?? []).length) {
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-heading" appReveal>
+        <span class="eyebrow">Testimonials</span>
+        <h2>Loved by students and owners</h2>
+      </div>
+      <div class="grid grid--4">
+        @for (t of testimonials.data() ?? []; track t.id) {
+          <figure class="card card--padded quote" appReveal [revealDelay]="$index * 80">
+            <app-rating-stars [rating]="t.rating" size="sm" />
+            <blockquote>“{{ t.quote }}”</blockquote>
+            <figcaption>
+              <span class="avatar">{{ t.name | initials }}</span>
+              <span><strong>{{ t.name }}</strong><small>{{ t.role }}, {{ t.city }}</small></span>
+            </figcaption>
+          </figure>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<section class="section">
+  <div class="container grid roles">
+    @for (item of roleCtas; track item.role) {
+      <article class="card card--padded role" [class.role--dark]="item.role === 'owner'" appReveal [revealDelay]="$index * 100">
+        <span class="tone-tile"><span class="icon" aria-hidden="true">{{ item.icon }}</span></span>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.text }}</p>
+        <ul>
+          @for (point of item.points; track point) {
+            <li><span class="icon" aria-hidden="true">check_circle</span>{{ point }}</li>
+          }
+        </ul>
+        @if (auth.isAuthenticated()) {
+          <a class="btn btn--primary" [routerLink]="auth.homeRoute()">Go to my dashboard<span class="icon" aria-hidden="true">arrow_forward</span></a>
+        } @else {
+          <a
+            class="btn"
+            [class.btn--primary]="item.role === 'student'"
+            [class.btn--accent]="item.role === 'owner'"
+            routerLink="/auth/register"
+            [queryParams]="{ role: item.role }"
+          >{{ item.cta }}<span class="icon" aria-hidden="true">arrow_forward</span></a>
+        }
+      </article>
+    }
+  </div>
+</section>
+
+<section id="faq" class="section section--alt">
+  <div class="container">
+    <div class="section-heading" appReveal>
+      <span class="eyebrow">Questions</span>
+      <h2>Good to know before you book</h2>
+    </div>
+    <app-home-faq />
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="closing" appReveal>
+      <h2>Your next study session starts here</h2>
+      <p>Compare libraries, pick a seat and get back to your books.</p>
+      <div class="cluster">
+        <a class="btn btn--lg closing__main" routerLink="/libraries">Browse libraries</a>
+        <button type="button" class="btn btn--lg closing__alt" (click)="locate(true)" [disabled]="locating()">
+          <span class="icon" aria-hidden="true">my_location</span>Find one near me
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

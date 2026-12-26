@@ -1,0 +1,34 @@
+[
+  {
+    "id": "t-1",
+    "name": "Ananya Joshi",
+    "role": "MPPSC aspirant",
+    "city": "Indore",
+    "rating": 5,
+    "quote": "I found a quiet AC library 2 km from home in five minutes. Booking my monthly seat online saved me so many visits."
+  },
+  {
+    "id": "t-2",
+    "name": "Rahul Patidar",
+    "role": "CA Intermediate student",
+    "city": "Indore",
+    "rating": 5,
+    "quote": "Comparing facilities and prices side by side helped me pick a library that fits my budget. The seat map is brilliant."
+  },
+  {
+    "id": "t-3",
+    "name": "Priya Jain",
+    "role": "Library owner, The Focus Room",
+    "city": "Indore",
+    "rating": 5,
+    "quote": "Our occupancy went from 60% to over 85% in three months. Managing memberships and payments is now effortless."
+  },
+  {
+    "id": "t-4",
+    "name": "Saurabh Yadav",
+    "role": "UPSC aspirant",
+    "city": "Bhopal",
+    "rating": 4,
+    "quote": "The study planner keeps me consistent and I always know which seats are free before I leave home."
+  }
+]

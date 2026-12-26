@@ -1,0 +1,31 @@
+@let p = plan();
+<article class="plan card" [class.plan--popular]="p.popular" [class.is-selected]="selected()">
+  @if (p.popular) {
+    <span class="plan__ribbon">Most popular</span>
+  }
+  <header>
+    <h3>{{ p.name }}</h3>
+    <span class="badge" [class.badge--accent]="p.seatType === 'reserved'">
+      <span class="icon" aria-hidden="true">{{ p.seatType === 'reserved' ? 'event_seat' : 'swap_horiz' }}</span>
+      {{ p.seatType === 'reserved' ? 'Reserved seat' : 'Flexible seat' }}
+    </span>
+  </header>
+  <p class="plan__price">
+    {{ p.price | inr }}<small>/{{ per() }}</small>
+  </p>
+  @if (savingsPercent()) {
+    <p class="plan__saving"><s>{{ p.originalPrice | inr }}</s> Save {{ savingsPercent() }}%</p>
+  }
+  <ul>
+    @for (feature of p.features; track feature) {
+      <li><span class="icon" aria-hidden="true">check</span>{{ feature }}</li>
+    }
+  </ul>
+  <button
+    type="button"
+    class="btn btn--block"
+    [class.btn--primary]="p.popular || selected()"
+    [class.btn--outline]="!p.popular && !selected()"
+    (click)="choose.emit(p)"
+  >{{ ctaLabel() }}</button>
+</article>

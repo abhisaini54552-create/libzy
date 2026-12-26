@@ -1,0 +1,13 @@
+.over { color: var(--color-danger); font-weight: 600; }
+.capacity { margin: var(--space-3) var(--space-4) 0; }
+.subjects { margin: 0; padding: 0; list-style: none; }
+.is-editing { background: var(--color-primary-soft); }
+.swatch { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+fieldset { margin: 0; padding: 0; border: 0; }
+.colors { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+.color {
+  position: relative; width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+  input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  &:has(input:checked) { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-secondary); }
+  &:has(input:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+}

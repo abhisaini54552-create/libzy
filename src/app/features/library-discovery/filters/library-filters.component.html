@@ -1,0 +1,95 @@
+@let q = query();
+<div class="filters">
+  <div class="filters__head">
+    <h2>Filters</h2>
+    <button type="button" class="link-btn" (click)="clear.emit()">Clear all</button>
+  </div>
+
+  <div class="group">
+    <label class="form-label" for="f-city">City</label>
+    <select id="f-city" class="form-control" #city (change)="emit({ city: city.value, area: '' })">
+      <option value="" [selected]="!q.city">All cities</option>
+      @for (c of cities(); track c) {
+        <option [value]="c" [selected]="c === q.city">{{ c }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="group">
+    <label class="form-label" for="f-area">Area</label>
+    <select id="f-area" class="form-control" #area (change)="emit({ area: area.value })">
+      <option value="" [selected]="!q.area">All areas</option>
+      @for (a of visibleAreas(); track a.city + a.area) {
+        <option [value]="a.area" [selected]="a.area === q.area">{{ a.area }} ({{ a.libraryCount }})</option>
+      }
+    </select>
+  </div>
+
+  <div class="group">
+    <div class="group__row">
+      <label class="form-label" for="f-price">Monthly budget</label>
+      <span class="group__value">{{ priceDraft() >= priceMax ? 'Any' : 'Up to ' + (priceDraft() | inr) }}</span>
+    </div>
+    <input
+      id="f-price"
+      type="range"
+      class="range"
+      [min]="priceMin"
+      [max]="priceMax"
+      step="100"
+      [value]="priceDraft()"
+      #price
+      (input)="priceDraft.set(+price.value)"
+      (change)="commitPrice(price.value)"
+    />
+    <div class="group__scale"><span>{{ priceMin | inr }}</span><span>{{ priceMax | inr }}+</span></div>
+  </div>
+
+  <fieldset class="group">
+    <legend class="form-label">Cooling</legend>
+    <div class="segmented">
+      @for (o of acOptions; track o.value) {
+        <button type="button" [class.is-active]="q.ac === o.value" [attr.aria-pressed]="q.ac === o.value" (click)="emit({ ac: o.value })">
+          {{ o.label }}
+        </button>
+      }
+    </div>
+  </fieldset>
+
+  <fieldset class="group">
+    <legend class="form-label">Opening hours</legend>
+    <div class="segmented">
+      @for (o of hoursOptions; track o.value) {
+        <button type="button" [class.is-active]="q.hours === o.value" [attr.aria-pressed]="q.hours === o.value" (click)="emit({ hours: o.value })">
+          {{ o.label }}
+        </button>
+      }
+    </div>
+  </fieldset>
+
+  <fieldset class="group">
+    <legend class="form-label">Minimum rating</legend>
+    <div class="segmented">
+      @for (o of ratingOptions; track o.value) {
+        <button type="button" [class.is-active]="q.minRating === o.value" [attr.aria-pressed]="q.minRating === o.value" (click)="emit({ minRating: o.value })">
+          @if (o.value) {
+            <span class="icon icon--filled star" aria-hidden="true">star</span>
+          }
+          {{ o.label }}
+        </button>
+      }
+    </div>
+  </fieldset>
+
+  <fieldset class="group group--checks">
+    <legend class="form-label">Amenities & availability</legend>
+    <label class="checkbox">
+      <input type="checkbox" #wifi [checked]="q.wifi" (change)="emit({ wifi: wifi.checked })" />
+      High-speed Wi-Fi
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" #seats [checked]="q.availableOnly" (change)="emit({ availableOnly: seats.checked })" />
+      Seats available now
+    </label>
+  </fieldset>
+</div>

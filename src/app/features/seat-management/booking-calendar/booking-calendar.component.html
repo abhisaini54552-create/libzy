@@ -1,0 +1,74 @@
+<a routerLink="/owner/seats" [queryParams]="{ library: libraryId() === 'all' ? null : libraryId() }" class="back-link"><span class="icon" aria-hidden="true">arrow_back</span>Seat management</a>
+<app-page-header title="Booking calendar" subtitle="Seats booked each day. Pick a day to see who is booked." />
+
+@if (workspace.loading()) {
+  <app-loader label="Loading bookings…" />
+} @else if (workspace.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load bookings" [message]="error">
+    <button type="button" class="btn btn--primary" (click)="workspace.reload()">Try again</button>
+  </app-empty-state>
+} @else {
+  <div class="dashboard-grid">
+    <section class="panel">
+      <div class="panel__head cal-head">
+        <div class="cluster">
+          <button type="button" class="btn btn--ghost btn--icon btn--sm" (click)="shiftMonth(-1)" aria-label="Previous month"><span class="icon" aria-hidden="true">chevron_left</span></button>
+          <h2 aria-live="polite">{{ monthTitle() }}</h2>
+          <button type="button" class="btn btn--ghost btn--icon btn--sm" (click)="shiftMonth(1)" aria-label="Next month"><span class="icon" aria-hidden="true">chevron_right</span></button>
+          <button type="button" class="btn btn--outline btn--sm" (click)="goToday()">Today</button>
+        </div>
+        <label class="sr-only" for="cal-lib">Library</label>
+        <select id="cal-lib" class="form-control cal-lib" [value]="libraryId()" (change)="onLibrary($event)">
+          <option value="all">All libraries</option>
+          @for (lib of workspace.data()?.libraries ?? []; track lib.id) { <option [value]="lib.id">{{ lib.name }}</option> }
+        </select>
+      </div>
+      <div class="panel__body">
+        <div class="cal" role="grid" [attr.aria-label]="'Bookings in ' + monthTitle()">
+          @for (w of weekdays; track w) { <span class="cal__wd" role="columnheader">{{ w }}</span> }
+          @for (day of days(); track day.date) {
+            <button
+              type="button"
+              role="gridcell"
+              class="cal__day"
+              [class.is-out]="!day.inMonth"
+              [class.is-today]="day.date === today"
+              [class.is-selected]="day.date === selectedDate()"
+              [attr.data-heat]="heat(day)"
+              [attr.aria-label]="day.date + ': ' + day.active + ' bookings, ' + day.occupancy + '% of seats'"
+              (click)="selectedDate.set(day.date)"
+            >
+              <span class="cal__num">{{ day.day }}</span>
+              @if (day.active) {
+                <span class="cal__count">{{ day.active }}</span>
+                <span class="cal__pct">{{ day.occupancy }}%</span>
+              }
+              @if (day.starting) { <span class="cal__new" title="New bookings starting">+{{ day.starting }}</span> }
+            </button>
+          }
+        </div>
+        <p class="text-sm text-muted mt-4 mb-0">The number is active bookings and the percentage is share of seats in use. +N shows bookings starting that day.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>{{ dayTitle() }}</h2>
+        <span class="badge badge--primary">{{ dayBookings().length }}</span>
+      </div>
+      <div class="panel__body panel__body--flush">
+        @for (b of dayBookings(); track b.id) {
+          <div class="list-row">
+            <span class="seat-chip">{{ b.seatLabel }}</span>
+            <div class="list-row__main">
+              <strong><a [routerLink]="['/owner/students', b.userId]">{{ studentNames().get(b.userId) ?? 'Student' }}</a></strong>
+              <small class="text-muted">{{ slotMeta[b.slot].label }} · {{ b.planName }}@if (libraryId() === 'all') { · {{ b.libraryName }} }</small>
+            </div>
+          </div>
+        } @empty {
+          <app-empty-state icon="event_available" title="No bookings" message="Nobody is booked on this day." />
+        }
+      </div>
+    </section>
+  </div>
+}

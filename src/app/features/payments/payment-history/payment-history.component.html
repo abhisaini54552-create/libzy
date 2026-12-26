@@ -1,0 +1,95 @@
+<app-page-header title="Payments" subtitle="Your transactions, refunds and invoices.">
+  <button type="button" class="btn btn--outline" (click)="exportCsv()" [disabled]="!payments.data()">
+    <span class="icon" aria-hidden="true">download</span>Export CSV
+  </button>
+</app-page-header>
+
+@if (payments.loading() && !payments.data()) {
+  <app-loader label="Loading payments…" />
+} @else if (payments.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load payments" [message]="error">
+    <button type="button" class="btn btn--outline" (click)="payments.reload()">Try again</button>
+  </app-empty-state>
+} @else {
+  @let s = stats();
+  <div class="grid grid--stats mb-6">
+    @for (m of metrics(); track m.id) {
+      <app-stat-card [metric]="m" />
+    }
+  </div>
+
+  <div class="toolbar">
+    <div class="tab-list" role="tablist" aria-label="View">
+      <button type="button" role="tab" [class.is-active]="view() === 'transactions'" [attr.aria-selected]="view() === 'transactions'" (click)="view.set('transactions')">
+        Transactions<span class="tab-count">{{ s.transactions }}</span>
+      </button>
+      <button type="button" role="tab" [class.is-active]="view() === 'invoices'" [attr.aria-selected]="view() === 'invoices'" (click)="view.set('invoices')">
+        Invoices<span class="tab-count">{{ invoiceCount() }}</span>
+      </button>
+    </div>
+    <label class="filter">
+      <span class="sr-only">Filter by status</span>
+      <select class="form-control" [value]="status()" (change)="onStatusChange($event)">
+        @for (o of statusOptions; track o.value) {
+          <option [value]="o.value">{{ o.label }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  @let result = current();
+  @if (result.data.length) {
+    <div class="panel">
+      <table class="table table--stack">
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Description</th>
+            <th scope="col">Method</th>
+            <th scope="col" class="num">Amount</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of result.data; track p.id) {
+            <tr>
+              <td data-label="Date">{{ p.createdAt | date: 'd MMM y' }}</td>
+              <td data-label="Description">
+                <div class="cell-main">
+                  <span>{{ p.description }}</span>
+                  <small>{{ view() === 'invoices' ? p.invoiceNumber : p.gatewayRef }}</small>
+                </div>
+              </td>
+              <td data-label="Method">{{ p.methodLabel }}</td>
+              <td data-label="Amount" class="num">{{ p.amount | inr }}</td>
+              <td data-label="Status"><span class="badge badge--{{ statusMeta[p.status].tone }}">{{ statusMeta[p.status].label }}</span></td>
+              <td class="actions">
+                @if (p.invoiceNumber) {
+                  <a class="btn btn--outline btn--sm" [routerLink]="['/student/payments', p.id, 'invoice']">Receipt</a>
+                } @else if (p.status === 'failed') {
+                  <a class="btn btn--ghost btn--sm" [routerLink]="['/student/payments', p.id, 'status']">Details</a>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (result.meta.lastPage > 1) {
+      <app-pagination class="mt-6" [page]="result.meta.currentPage" [totalPages]="result.meta.lastPage" (pageChange)="page.set($event)" />
+    }
+  } @else {
+    <app-empty-state
+      icon="receipt_long"
+      title="No payments found"
+      [message]="status() === 'all' ? 'Payments for your bookings will show up here.' : 'No payments match this filter.'"
+    >
+      @if (status() !== 'all') {
+        <button type="button" class="btn btn--outline" (click)="status.set('all')">Clear filter</button>
+      } @else {
+        <a routerLink="/libraries" class="btn btn--primary">Book a seat</a>
+      }
+    </app-empty-state>
+  }
+}

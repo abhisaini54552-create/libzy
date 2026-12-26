@@ -1,0 +1,120 @@
+<a class="back-link" routerLink="/student/assistant"><span class="icon" aria-hidden="true">arrow_back</span>Study assistant</a>
+<app-page-header title="Library matches" subtitle="Libraries ranked against your budget, distance and must-haves." />
+
+<app-ai-mode-banner
+  class="mb-4"
+  [connected]="connected"
+  demoMessage="Libraries are ranked by a transparent points system (budget, distance, facilities, rating, exam focus and availability), not by an AI model. Every reason is shown."
+/>
+
+<div class="layout">
+  <form class="panel prefs" [formGroup]="form" (ngSubmit)="apply()" novalidate>
+    <div class="panel__head"><h2>Your preferences</h2></div>
+    <div class="panel__body form-grid">
+      <div class="form-field">
+        <label class="form-label" for="m-budget">Monthly budget</label>
+        <select id="m-budget" class="form-control" formControlName="maxMonthlyBudget" [compareWith]="sameValue">
+          @for (b of budgets; track b.label) {
+            <option [ngValue]="b.value">{{ b.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="m-distance">Distance</label>
+        <select id="m-distance" class="form-control" formControlName="maxDistanceKm" [compareWith]="sameValue">
+          @for (d of distances; track d.label) {
+            <option [ngValue]="d.value">{{ d.label }}</option>
+          }
+        </select>
+        <span class="form-hint">
+          From {{ geo.location().label }}.
+          <button type="button" class="link-btn" (click)="useMyLocation()" [disabled]="locating()">{{ locating() ? 'Locating…' : 'Use my location' }}</button>
+        </span>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="m-slot">Time slot</label>
+        <select id="m-slot" class="form-control" formControlName="slot">
+          @for (s of slotOptions; track s.value) {
+            <option [value]="s.value">{{ s.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="m-exam">Preparing for</label>
+        <select id="m-exam" class="form-control" formControlName="exam" [compareWith]="sameValue">
+          <option [ngValue]="null">Not specified</option>
+          @for (e of exams; track e) {
+            <option [ngValue]="e">{{ e }}</option>
+          }
+        </select>
+      </div>
+      <fieldset class="form-field">
+        <legend class="form-label">Must-have facilities</legend>
+        <div class="chips">
+          @for (f of facilityOptions; track f.id) {
+            <button type="button" class="chip" [class.is-on]="facilities().includes(f.id)" [attr.aria-pressed]="facilities().includes(f.id)" (click)="toggleFacility(f.id)">
+              <span class="icon" aria-hidden="true">{{ f.icon }}</span>{{ f.label }}
+            </button>
+          }
+        </div>
+      </fieldset>
+      <label class="switch">
+        <input type="checkbox" formControlName="needsQuiet" />
+        <span class="switch__track" aria-hidden="true"></span>
+        I need a silent study zone
+      </label>
+      <button type="submit" class="btn btn--primary btn--block"><span class="icon" aria-hidden="true">tune</span>Find matches</button>
+    </div>
+  </form>
+
+  <section aria-live="polite">
+    @if (results.loading()) {
+      <app-loader label="Ranking libraries…" />
+    } @else if (results.error(); as error) {
+      <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load matches" [message]="error">
+        <button type="button" class="btn btn--outline" (click)="results.reload()">Try again</button>
+      </app-empty-state>
+    } @else if (results.data(); as r) {
+      @if (r.summary) {
+        <div class="alert alert--info mb-4"><span class="icon" aria-hidden="true">auto_awesome</span><app-rich-text [content]="r.summary" /></div>
+      }
+      <ol class="matches">
+        @for (m of r.items; track m.library.id; let i = $index) {
+          <li class="card match">
+            <div class="match__head">
+              <span class="match__rank">{{ i + 1 }}</span>
+              <div class="match__title">
+                <h3><a [routerLink]="['/libraries', m.library.slug]">{{ m.library.name }}</a></h3>
+                <p>{{ m.library.address.area }}, {{ m.library.address.city }} · {{ monthlyPrice(m.library, applied()) | inr }}/month</p>
+              </div>
+              <div class="match__score" [attr.aria-label]="'Match score ' + m.score + ' out of 100'">
+                <strong>{{ m.score }}</strong><small>/100</small>
+              </div>
+            </div>
+            <div class="progress" [class.progress--accent]="m.score >= 70"><span [style.width.%]="m.score"></span></div>
+            <ul class="reasons">
+              @for (reason of m.reasons; track reason) {
+                <li><span class="icon ok" aria-hidden="true">check_circle</span>{{ reason }}</li>
+              }
+              @for (t of m.tradeOffs; track t) {
+                <li class="trade"><span class="icon" aria-hidden="true">info</span>{{ t }}</li>
+              }
+            </ul>
+            <div class="cluster">
+              <a class="btn btn--primary btn--sm" [routerLink]="['/student/book', m.library.slug]">Book a seat</a>
+              <a class="btn btn--ghost btn--sm" [routerLink]="['/libraries', m.library.slug]">View details</a>
+            </div>
+          </li>
+        } @empty {
+          <app-empty-state icon="search_off" title="No libraries found" message="Try a higher budget or a longer distance." />
+        }
+      </ol>
+      @if (r.rankedBy === 'rules') {
+        <details class="how">
+          <summary>How the score works</summary>
+          <p>Budget {{ weights.budget }} · Distance {{ weights.distance }} · Facilities {{ weights.facilities }} · Rating {{ weights.rating }} · Exam focus {{ weights.exam }} · Seats available {{ weights.availability }} points. Libraries over budget or out of range lose points but stay listed, with the trade-off shown.</p>
+        </details>
+      }
+    }
+  </section>
+</div>

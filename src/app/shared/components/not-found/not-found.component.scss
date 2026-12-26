@@ -1,0 +1,16 @@
+.not-found {
+  padding: var(--space-16) var(--space-4);
+  text-align: center;
+}
+
+.not-found__code {
+  margin: 0;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(4rem, 10vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}

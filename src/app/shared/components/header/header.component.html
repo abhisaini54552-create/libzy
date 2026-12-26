@@ -1,0 +1,104 @@
+<header class="header" [class.header--dashboard]="variant() === 'dashboard'">
+  <div class="header__inner" [class.container]="variant() === 'public'">
+    @if (variant() === 'dashboard') {
+      <button type="button" class="btn btn--icon btn--ghost" (click)="layout.toggleSidebar()" aria-label="Toggle navigation">
+        <span class="icon" aria-hidden="true">menu</span>
+      </button>
+    } @else {
+      <a routerLink="/" class="brand" (click)="closeMenus()">
+        <span class="brand__mark"><span class="icon" aria-hidden="true">local_library</span></span>
+        <span>{{ appName }}</span>
+      </a>
+      <nav class="header__nav" [class.header__nav--open]="mobileMenuOpen()" aria-label="Primary">
+        @for (link of publicLinks; track link.label) {
+          <a
+            [routerLink]="link.route"
+            [fragment]="link.fragment"
+            [queryParams]="link.queryParams"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="exactMatch"
+            (click)="closeMenus()"
+          >{{ link.label }}</a>
+        }
+      </nav>
+    }
+
+    <div class="header__actions">
+      @if (auth.user(); as user) {
+        @if (variant() === 'public') {
+          <a class="btn btn--primary btn--sm hide-mobile" [routerLink]="auth.homeRoute()">Dashboard</a>
+        }
+        @if (user.role === 'student' || user.role === 'owner') {
+          <a
+            class="btn btn--icon btn--ghost bell"
+            [routerLink]="user.role === 'student' ? '/student/notifications' : '/owner/notifications'"
+            [attr.aria-label]="notifications.unreadCount() ? 'Notifications, ' + notifications.unreadCount() + ' unread' : 'Notifications'"
+            (click)="closeMenus()"
+          >
+            <span class="icon" aria-hidden="true">notifications</span>
+            @if (notifications.unreadCount(); as count) {
+              <span class="bell__count" aria-hidden="true">{{ count > 9 ? '9+' : count }}</span>
+            }
+          </a>
+        }
+        @if (!user.emailVerifiedAt) {
+          <a class="verify-link hide-mobile" routerLink="/verification" (click)="closeMenus()">Verify email</a>
+        }
+        <div class="user-menu" (appClickOutside)="userMenuOpen.set(false)">
+          <button
+            type="button"
+            class="user-menu__trigger"
+            (click)="toggleUserMenu()"
+            [attr.aria-expanded]="userMenuOpen()"
+            aria-haspopup="menu"
+            aria-label="Account menu"
+          >
+            <span class="avatar">{{ user.name | initials }}</span>
+            <span class="user-menu__meta hide-mobile">
+              <strong>{{ user.name }}</strong>
+              <small>{{ roleLabel() }}</small>
+            </span>
+            <span class="icon hide-mobile" aria-hidden="true">expand_more</span>
+          </button>
+          @if (userMenuOpen()) {
+            <div class="user-menu__panel card" role="menu">
+              <div class="user-menu__header">
+                <strong>{{ user.name }}</strong>
+                <small>{{ user.email }}</small>
+              </div>
+              <a role="menuitem" [routerLink]="auth.homeRoute()" (click)="closeMenus()">
+                <span class="icon" aria-hidden="true">space_dashboard</span>Dashboard
+              </a>
+              @if (user.role === 'student') {
+                <a role="menuitem" routerLink="/student/bookings" (click)="closeMenus()">
+                  <span class="icon" aria-hidden="true">event_seat</span>My bookings
+                </a>
+                <a role="menuitem" routerLink="/student/profile" (click)="closeMenus()">
+                  <span class="icon" aria-hidden="true">manage_accounts</span>Profile & settings
+                </a>
+              }
+              <button type="button" role="menuitem" (click)="logout()">
+                <span class="icon" aria-hidden="true">logout</span>Sign out
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <a routerLink="/auth/login" class="btn btn--ghost btn--sm">Sign in</a>
+        <a routerLink="/auth/register" class="btn btn--primary btn--sm hide-mobile">Get started</a>
+      }
+
+      @if (variant() === 'public') {
+        <button
+          type="button"
+          class="btn btn--icon btn--ghost header__burger"
+          (click)="toggleMobileMenu()"
+          [attr.aria-expanded]="mobileMenuOpen()"
+          aria-label="Toggle menu"
+        >
+          <span class="icon" aria-hidden="true">{{ mobileMenuOpen() ? 'close' : 'menu' }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</header>

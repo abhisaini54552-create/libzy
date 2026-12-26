@@ -1,0 +1,33 @@
+<div class="map card">
+  @if (embedUrl(); as url) {
+    <iframe
+      class="map__frame"
+      [src]="url"
+      [style.height]="height()"
+      title="Google Maps location"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+  } @else {
+    <div class="map__empty" [style.height]="height()"><span class="icon" aria-hidden="true">location_off</span><p>Location coordinates are not available.</p></div>
+  }
+  @if (markers().length > 1) {
+    <nav class="map__markers" aria-label="Map locations">
+      @for (marker of markers(); track marker.id) {
+        <button type="button" class="pin" [class.is-active]="marker.id === (activeId() ?? selectedId())" [attr.aria-pressed]="marker.id === (activeId() ?? selectedId())" (click)="activeId.set(marker.id); markerSelect.emit(marker)">
+          <span class="icon" aria-hidden="true">location_on</span>{{ marker.label }}
+          @if (marker.caption) { <small>{{ marker.caption }}</small> }
+        </button>
+      }
+    </nav>
+  }
+  <div class="map__footer">
+    <span><span class="icon" aria-hidden="true">map</span>Google Maps</span>
+    @if (activeMarker(); as marker) {
+      <a [href]="mapsUrl(marker)" target="_blank" rel="noopener noreferrer">
+        Open {{ marker.label }} in Google Maps<span class="icon" aria-hidden="true">open_in_new</span>
+      </a>
+    }
+  </div>
+</div>

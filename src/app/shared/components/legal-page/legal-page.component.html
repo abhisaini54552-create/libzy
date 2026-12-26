@@ -1,0 +1,9 @@
+<main class="container legal">
+  <nav class="crumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span aria-hidden="true">/</span><span>{{ title() }}</span></nav>
+  <header class="legal__head"><span class="badge badge--primary">Libzy</span><h1>{{ title() }}</h1><p class="text-muted">Last updated December 22, 2026</p></header>
+  <article class="card legal__content">
+    @for (section of sections(); track section.heading) {
+      <section><h2>{{ section.heading }}</h2>@for (paragraph of section.paragraphs; track paragraph) { <p>{{ paragraph }}</p> }</section>
+    }
+  </article>
+</main>

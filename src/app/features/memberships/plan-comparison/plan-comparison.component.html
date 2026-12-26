@@ -1,0 +1,128 @@
+<a class="back-link" routerLink="/student/memberships"><span class="icon" aria-hidden="true">arrow_back</span>Memberships</a>
+<app-page-header title="Compare plans" subtitle="See every plan a library offers side by side, with the real cost per day." />
+
+@if (libraries.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load libraries" [message]="error">
+    <button type="button" class="btn btn--outline" (click)="libraries.reload()">Try again</button>
+  </app-empty-state>
+} @else if (libraries.data(); as list) {
+  <div class="controls">
+    <div class="form-field">
+      <label class="form-label" for="compare-library">Library</label>
+      <select id="compare-library" class="form-control" [value]="libraryId()" (change)="onLibraryChange($event)">
+        @for (lib of list; track lib.id) {
+          <option [value]="lib.id">{{ lib.name }} · {{ lib.address.area }}</option>
+        }
+      </select>
+    </div>
+    <div class="segmented-tabs" role="group" aria-label="Plan length">
+      @for (f of filters; track f.value) {
+        <button type="button" [class.is-active]="filter() === f.value" [attr.aria-pressed]="filter() === f.value" (click)="filter.set(f.value)">{{ f.label }}</button>
+      }
+    </div>
+  </div>
+
+  @if (plans.loading()) {
+    <app-loader label="Loading plans…" />
+  } @else if (plans.error(); as error) {
+    <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load plans" [message]="error">
+      <button type="button" class="btn btn--outline" (click)="plans.reload()">Try again</button>
+    </app-empty-state>
+  } @else if (columns().length) {
+    <div class="panel compare">
+      <div class="compare__scroll">
+        <table class="table compare__table">
+          <thead>
+            <tr>
+              <th scope="col" class="compare__corner">Plan</th>
+              @for (c of columns(); track c.plan.id) {
+                <th scope="col" [class.is-popular]="c.plan.popular">
+                  @if (c.plan.popular) {
+                    <span class="badge badge--primary">Most popular</span>
+                  }
+                  <strong>{{ c.plan.name }}</strong>
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Price</th>
+              @for (c of columns(); track c.plan.id) {
+                <td>
+                  <span class="price">{{ c.plan.price | inr }}</span><small>/{{ durationLabel[c.plan.duration] }}</small>
+                  @if (c.plan.originalPrice) {
+                    <s class="text-muted">{{ c.plan.originalPrice | inr }}</s>
+                  }
+                </td>
+              }
+            </tr>
+            <tr>
+              <th scope="row">Cost per day</th>
+              @for (c of columns(); track c.plan.id) {
+                <td>{{ c.perDay | inr }}</td>
+              }
+            </tr>
+            <tr>
+              <th scope="row">Monthly equivalent</th>
+              @for (c of columns(); track c.plan.id) {
+                <td>{{ c.perMonth | inr }}</td>
+              }
+            </tr>
+            <tr>
+              <th scope="row">You save</th>
+              @for (c of columns(); track c.plan.id) {
+                <td>
+                  @if (c.savingsPercent > 0) {
+                    <span class="badge badge--success">{{ c.savingsPercent }}% vs monthly</span>
+                  } @else {
+                    <span class="text-muted">—</span>
+                  }
+                </td>
+              }
+            </tr>
+            <tr>
+              <th scope="row">Seat</th>
+              @for (c of columns(); track c.plan.id) {
+                <td>{{ c.plan.seatType === 'reserved' ? 'Reserved (same seat daily)' : 'Any free seat' }}</td>
+              }
+            </tr>
+            @for (feature of features(); track feature) {
+              <tr>
+                <th scope="row">{{ feature }}</th>
+                @for (c of columns(); track c.plan.id) {
+                  <td>
+                    @if (c.plan.features.includes(feature)) {
+                      <span class="icon yes" aria-label="Included">check_circle</span>
+                    } @else {
+                      <span class="icon no" aria-label="Not included">remove</span>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+          @if (library(); as lib) {
+            <tfoot>
+              <tr>
+                <th scope="row"></th>
+                @for (c of columns(); track c.plan.id) {
+                  <td>
+                    <a class="btn btn--sm" [class.btn--primary]="c.plan.popular" [class.btn--outline]="!c.plan.popular" [routerLink]="['/student/book', lib.slug]" [queryParams]="{ plan: c.plan.id }">Choose</a>
+                  </td>
+                }
+              </tr>
+            </tfoot>
+          }
+        </table>
+      </div>
+    </div>
+    <p class="text-sm text-muted mt-4">Prices exclude 18% GST. Half-day slots cost 40% less; premium and cabin seats add a surcharge at booking.</p>
+  } @else {
+    <app-empty-state icon="workspace_premium" title="No plans to compare" message="This library has no plans for the selected length.">
+      <button type="button" class="btn btn--outline" (click)="filter.set('all')">Show all plans</button>
+    </app-empty-state>
+  }
+} @else {
+  <app-loader label="Loading libraries…" />
+}

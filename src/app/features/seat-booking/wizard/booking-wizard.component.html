@@ -1,0 +1,214 @@
+@if (library.error(); as error) {
+  <app-empty-state icon="location_off" tone="danger" title="Library not available" [message]="error">
+    <a routerLink="/libraries" class="btn btn--primary">Browse libraries</a>
+  </app-empty-state>
+} @else if (library.data(); as lib) {
+  <a class="back-link" [routerLink]="['/libraries', lib.slug]"><span class="icon" aria-hidden="true">arrow_back</span>{{ lib.name }}</a>
+  <app-page-header title="Book a seat" [subtitle]="lib.name + ' · ' + lib.address.area + ', ' + lib.address.city" />
+
+  <ol class="stepper">
+    @for (s of steps; track s.id; let i = $index) {
+      <li [class.is-active]="s.id === step()" [class.is-done]="i < stepIndex()">
+        <button type="button" (click)="goTo(s.id)" [disabled]="i > stepIndex()" [attr.aria-current]="s.id === step() ? 'step' : null">
+          <span class="stepper__num">
+            @if (i < stepIndex()) {
+              <span class="icon" aria-hidden="true">check</span>
+            } @else {
+              {{ i + 1 }}
+            }
+          </span>
+          <span class="stepper__label">{{ s.label }}</span>
+        </button>
+      </li>
+    }
+  </ol>
+
+  <div class="layout">
+    <div class="main">
+      @switch (step()) {
+        @case ('plan') {
+          <section class="panel">
+            <div class="panel__head"><h2>1. Choose a membership plan</h2></div>
+            <div class="panel__body">
+              @if (plans.loading()) {
+                <app-loader label="Loading plans…" />
+              } @else if (plans.error(); as error) {
+                <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load plans" [message]="error">
+                  <button type="button" class="btn btn--outline" (click)="plans.reload()">Try again</button>
+                </app-empty-state>
+              } @else {
+                <div class="plans" role="radiogroup" aria-label="Membership plans">
+                  @for (plan of plans.data() ?? []; track plan.id) {
+                    <app-plan-card
+                      [plan]="plan"
+                      [selected]="plan.id === planId()"
+                      [ctaLabel]="plan.id === planId() ? 'Selected' : 'Select'"
+                      (choose)="planId.set($event.id)"
+                    />
+                  }
+                </div>
+              }
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><h2>2. Pick your {{ selectedPlan()?.duration === 'daily' ? 'date' : 'start date' }}</h2></div>
+            <div class="panel__body">
+              <div class="dates" role="radiogroup" aria-label="Date">
+                @for (d of dates(); track d.iso) {
+                  <button
+                    type="button"
+                    class="date"
+                    role="radio"
+                    [class.is-active]="d.iso === startDate()"
+                    [attr.aria-checked]="d.iso === startDate()"
+                    [disabled]="d.closed"
+                    (click)="startDate.set(d.iso)"
+                  >
+                    <small>{{ d.weekday }}</small>
+                    <strong>{{ d.day }}</strong>
+                    <small>{{ d.closed ? 'Closed' : d.month }}</small>
+                  </button>
+                }
+              </div>
+              @if (selectedPlan(); as plan) {
+                @if (plan.duration !== 'daily') {
+                  <p class="hint"><span class="icon" aria-hidden="true">event</span>Valid {{ startDate() | dateRange: endDate() }}</p>
+                }
+              }
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><h2>3. Select a time slot</h2></div>
+            <div class="panel__body">
+              <div class="slots" role="radiogroup" aria-label="Time slot">
+                @for (o of slotOptions; track o.value) {
+                  <button
+                    type="button"
+                    class="slot"
+                    role="radio"
+                    [class.is-active]="o.value === slot()"
+                    [attr.aria-checked]="o.value === slot()"
+                    (click)="slot.set(o.value)"
+                  >
+                    <span class="icon" aria-hidden="true">{{ o.icon }}</span>
+                    <strong>{{ o.label }}</strong>
+                    <small>{{ o.hours }}</small>
+                    @if (o.priceFactor < 1) {
+                      <span class="badge badge--success">Save {{ 100 - o.priceFactor * 100 }}%</span>
+                    }
+                  </button>
+                }
+              </div>
+              @if (!layout.loading()) {
+                <p class="hint" [class.hint--warn]="seatCounts().available === 0">
+                  <span class="icon" aria-hidden="true">event_seat</span>
+                  @if (seatCounts().available === 0) {
+                    No seats left for this date and slot. Try another slot or date.
+                  } @else {
+                    {{ seatCounts().available }} of {{ seatCounts().total }} seats available for this slot
+                  }
+                </p>
+              }
+            </div>
+          </section>
+        }
+
+        @case ('seat') {
+          <section class="panel">
+            <div class="panel__head">
+              <h2>Choose your seat</h2>
+              <span class="text-muted text-sm">{{ startDate() | isoDate }} · {{ slotMeta[slot()].label }}</span>
+            </div>
+            <div class="panel__body">
+              <div class="segmented-tabs mb-4" role="group" aria-label="Seat category">
+                @for (o of categoryOptions; track o.value) {
+                  <button type="button" [class.is-active]="categoryFilter() === o.value" [attr.aria-pressed]="categoryFilter() === o.value" (click)="categoryFilter.set(o.value)">
+                    {{ o.label }}
+                  </button>
+                }
+              </div>
+              @if (layout.loading() && !layout.data()) {
+                <app-loader label="Loading seat map…" />
+              } @else if (layout.error(); as error) {
+                <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load seats" [message]="error">
+                  <button type="button" class="btn btn--outline" (click)="layout.reload()">Try again</button>
+                </app-empty-state>
+              } @else if (layout.data(); as l) {
+                <app-seat-map
+                  [seats]="l.seats"
+                  [selectedId]="seatId()"
+                  [categoryFilter]="categoryFilter()"
+                  (seatSelect)="selectSeat($event)"
+                />
+              }
+              @if (selectedSeat(); as seat) {
+                <div class="seat-info">
+                  <span class="tone-tile" [attr.data-tone]="seat.category === 'standard' ? 'primary' : 'accent'"><span class="icon" aria-hidden="true">event_seat</span></span>
+                  <div>
+                    <strong>Seat {{ seat.label }} · {{ categoryMeta[seat.category].label }}</strong>
+                    <small>{{ categoryMeta[seat.category].description }}@if (seat.features.length) { · {{ seat.features.join(', ') }} }</small>
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
+        }
+
+        @case ('review') {
+          <section class="panel">
+            <div class="panel__head"><h2>Review your booking</h2></div>
+            <div class="panel__body">
+              <dl class="dl-grid">
+                <div><dt>Library</dt><dd>{{ lib.name }}</dd></div>
+                <div><dt>Plan</dt><dd>{{ selectedPlan()?.name }}</dd></div>
+                <div><dt>{{ selectedPlan()?.duration === 'daily' ? 'Date' : 'Valid' }}</dt><dd>{{ startDate() | dateRange: endDate() }}</dd></div>
+                <div><dt>Time slot</dt><dd>{{ slotMeta[slot()].label }} <small class="text-muted">({{ slotMeta[slot()].hours }})</small></dd></div>
+                <div><dt>Seat</dt><dd>{{ selectedSeat()?.label }} · {{ categoryMeta[selectedSeat()?.category ?? 'standard'].label }}</dd></div>
+                <div><dt>Address</dt><dd>{{ lib.address.line1 }}, {{ lib.address.area }}</dd></div>
+              </dl>
+              <div class="alert alert--info mt-6">
+                <span class="icon" aria-hidden="true">info</span>
+                Your seat is held when you continue. Complete the payment to confirm the booking; you can cancel free of charge before the start date.
+              </div>
+            </div>
+          </section>
+        }
+      }
+    </div>
+
+    <aside class="side">
+      <div class="panel summary">
+        <div class="panel__head"><h2>Booking summary</h2></div>
+        <div class="panel__body">
+          <ul class="summary__list">
+            <li><span class="icon" aria-hidden="true">workspace_premium</span>{{ selectedPlan()?.name ?? 'Choose a plan' }}</li>
+            <li><span class="icon" aria-hidden="true">calendar_month</span>{{ startDate() | dateRange: endDate() }}</li>
+            <li><span class="icon" aria-hidden="true">{{ slotMeta[slot()].icon }}</span>{{ slotMeta[slot()].label }} · {{ slotMeta[slot()].hours }}</li>
+            <li><span class="icon" aria-hidden="true">event_seat</span>{{ selectedSeat() ? 'Seat ' + selectedSeat()?.label : 'Seat not selected' }}</li>
+          </ul>
+          @if (price(); as p) {
+            <app-price-breakdown [price]="p" [slot]="slot()" [category]="selectedSeat()?.category ?? 'standard'" />
+          }
+          <div class="summary__actions">
+            <button type="button" class="btn btn--primary btn--lg btn--block" [disabled]="!canContinue()" (click)="next()">
+              @if (submitting()) {
+                <span class="btn__spinner" aria-hidden="true"></span>Holding your seat…
+              } @else if (step() === 'review') {
+                Continue to payment
+              } @else {
+                Continue<span class="icon" aria-hidden="true">arrow_forward</span>
+              }
+            </button>
+            @if (step() !== 'plan') {
+              <button type="button" class="btn btn--ghost btn--block" (click)="back()">Back</button>
+            }
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+} @else {
+  <app-loader variant="page" label="Loading booking…" />
+}

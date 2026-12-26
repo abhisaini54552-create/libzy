@@ -1,0 +1,35 @@
+@use 'mixins' as *;
+
+.section-title { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-4); font-size: 1.05rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--space-5); }
+
+.mcard { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5); &--warn { border-color: #fde68a; } }
+
+.mcard__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  h3 { margin: 2px 0 0; font-size: 1.1rem; a { color: var(--color-secondary); } }
+  p { margin: 0; color: var(--color-text-muted); font-size: 0.85rem; }
+}
+
+.mcard__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  dt { color: var(--color-text-muted); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; }
+  dd { margin: 0; color: var(--color-secondary); font-weight: 600; }
+}
+
+.mcard__progress-label { display: flex; justify-content: space-between; gap: var(--space-2); margin-bottom: 6px; font-size: 0.8rem; color: var(--color-text-muted); strong { color: var(--color-secondary); } }
+
+.mcard__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+.mcard__actions { display: flex; gap: var(--space-2); }
+
+.list-row { flex-wrap: wrap; }

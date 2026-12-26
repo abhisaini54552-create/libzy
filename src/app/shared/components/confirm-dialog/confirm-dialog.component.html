@@ -1,0 +1,24 @@
+@if (dialog.request(); as request) {
+  <div class="backdrop" (click)="dialog.close(false)" aria-hidden="true"></div>
+  <div class="dialog card" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <span class="tone-tile" [attr.data-tone]="request.config.tone === 'danger' ? 'danger' : 'primary'">
+      <span class="icon" aria-hidden="true">{{ request.config.icon }}</span>
+    </span>
+    <h3 id="confirm-title">{{ request.config.title }}</h3>
+    <p id="confirm-message">{{ request.config.message }}</p>
+    <div class="dialog__actions">
+      <button #cancelButton type="button" class="btn btn--outline" (click)="dialog.close(false)">
+        {{ request.config.cancelText }}
+      </button>
+      <button
+        type="button"
+        class="btn"
+        [class.btn--danger]="request.config.tone === 'danger'"
+        [class.btn--primary]="request.config.tone !== 'danger'"
+        (click)="dialog.close(true)"
+      >
+        {{ request.config.confirmText }}
+      </button>
+    </div>
+  </div>
+}

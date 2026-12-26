@@ -1,0 +1,31 @@
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a routerLink="/" class="brand">
+        <span class="brand__mark"><span class="icon" aria-hidden="true">local_library</span></span>
+        <span>{{ appName }}</span>
+      </a>
+      <p>Discover, compare and book focused study spaces near you, with tools that help library owners run their business.</p>
+    </div>
+
+    @for (column of columns; track column.title) {
+      <nav class="footer__col" [attr.aria-label]="column.title">
+        <h4>{{ column.title }}</h4>
+        @for (link of column.links; track link.label) {
+          <a [routerLink]="link.route" [fragment]="link.fragment" [queryParams]="link.queryParams">{{ link.label }}</a>
+        }
+      </nav>
+    }
+
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+      <a [href]="'tel:' + contact.phone.replaceAll(' ', '')">{{ contact.phone }}</a>
+      <span>{{ contact.address }}</span>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© {{ year }} {{ appName }}. All rights reserved.</span>
+    <span>Made in India for students and library owners.</span>
+  </div>
+</footer>

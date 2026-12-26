@@ -1,0 +1,1330 @@
+[
+  {
+    "id": "lib-001",
+    "slug": "gyan-deep-library",
+    "name": "Gyan Deep Library",
+    "ownerId": "u-owner-001",
+    "description": "Gyan Deep Library is a dedicated self-study library in Vijay Nagar, Indore, designed for students preparing for competitive and academic exams. We offer ergonomic seating, individual reading lamps and a strictly silent environment. The hall is fully air-conditioned, with high-speed Wi-Fi and reliable power backup so you can focus on what matters.",
+    "address": {
+      "line1": "Plot 14, Scheme No. 54, near C21 Mall",
+      "area": "Vijay Nagar",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "pincode": "452010"
+    },
+    "location": {
+      "lat": 22.7533,
+      "lng": 75.8937
+    },
+    "coverImage": "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=1200&q=70",
+    "images": [
+      "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=70"
+    ],
+    "rating": 4.7,
+    "reviewCount": 9,
+    "pricePerDay": 90,
+    "pricePerMonth": 1800,
+    "totalSeats": 50,
+    "availableSeats": 4,
+    "facilities": [
+      "ac",
+      "wifi",
+      "cctv",
+      "drinking-water",
+      "washroom"
+    ],
+    "openingHours": [
+      {
+        "day": "mon",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "tue",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "wed",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "thu",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "fri",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "sat",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "sun",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      }
+    ],
+    "isOpen24x7": true,
+    "isVerified": true,
+    "isFeatured": true,
+    "phone": "9363269463",
+    "email": "contact@gyandeeplibrary.in",
+    "tags": [
+      "JEE",
+      "Silent zone",
+      "Girls-friendly"
+    ]
+  },
+  {
+    "id": "lib-002",
+    "slug": "lakshya-study-point",
+    "name": "Lakshya Study Point",
+    "ownerId": "u-owner-001",
+    "description": "Lakshya Study Point is a dedicated self-study library in Bhawarkua, Indore, designed for students preparing for competitive and academic exams. We offer ergonomic seating, individual reading lamps and a strictly silent environment. The hall is well ventilated, with high-speed Wi-Fi and reliable power backup so you can focus on what matters.",
+    "address": {
+      "line1": "2nd Floor, Shree Complex, Bhawarkua Square",
+      "area": "Bhawarkua",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "pincode": "452001"
+    },
+    "location": {
+      "lat": 22.6926,
+      "lng": 75.8673
+    },
+    "coverImage": "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=1200&q=70",
+    "images": [
+      "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=1200&q=70"
+    ],
+    "rating": 4.2,
+    "reviewCount": 14,
+    "pricePerDay": 60,
+    "pricePerMonth": 1200,
+    "totalSeats": 80,
+    "availableSeats": 19,
+    "facilities": [
+      "wifi",
+      "parking",
+      "cctv",
+      "drinking-water",
+      "washroom"
+    ],
+    "openingHours": [
+      {
+        "day": "mon",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "tue",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "wed",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "thu",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "fri",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "sat",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "sun",
+        "open": "08:00",
+        "close": "18:00",
+        "closed": true
+      }
+    ],
+    "isOpen24x7": false,
+    "isVerified": true,
+    "isFeatured": false,
+    "phone": "9231970473",
+    "email": "contact@lakshyastudypoint.in",
+    "tags": [
+      "SSC",
+      "CA",
+      "Girls-friendly"
+    ]
+  },
+  {
+    "id": "lib-003",
+    "slug": "the-focus-room",
+    "name": "The Focus Room",
+    "ownerId": "u-owner-001",
+    "description": "The Focus Room is a dedicated self-study library in Palasia, Indore, designed for students preparing for competitive and academic exams. We offer ergonomic seating, individual reading lamps and a strictly silent environment. The hall is fully air-conditioned, with high-speed Wi-Fi and reliable power backup so you can focus on what matters.",
+    "address": {
+      "line1": "11/3 New Palasia, opp. Industry House",
+      "area": "Palasia",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "pincode": "452001"
+    },
+    "location": {
+      "lat": 22.7244,
+      "lng": 75.8839
+    },
+    "coverImage": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=70",
+    "images": [
+      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=70"
+    ],
+    "rating": 4.5,
+    "reviewCount": 11,
+    "pricePerDay": 130,
+    "pricePerMonth": 2500,
+    "totalSeats": 50,
+    "availableSeats": 15,
+    "facilities": [
+      "ac",
+      "wifi",
+      "power-backup",
+      "cctv",
+      "drinking-water",
+      "cafeteria",
+      "washroom",
+      "charging-points"
+    ],
+    "openingHours": [
+      {
+        "day": "mon",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "tue",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "wed",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "thu",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "fri",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "sat",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "sun",
+        "open": "08:00",
+        "close": "18:00",
+        "closed": false
+      }
+    ],
+    "isOpen24x7": false,
+    "isVerified": true,
+    "isFeatured": true,
+    "phone": "9472565250",
+    "email": "contact@thefocusroom.in",
+    "tags": [
+      "MPPSC",
+      "JEE",
+      "Silent zone"
+    ]
+  },
+  {
+    "id": "lib-004",
+    "slug": "vidya-vihar-library",
+    "name": "Vidya Vihar Library",
+    "ownerId": "u-owner-005",
+    "description": "Vidya Vihar Library is a dedicated self-study library in Rajwada, Indore, designed for students preparing for competitive and academic exams. We offer ergonomic seating, individual reading lamps and a strictly silent environment. The hall is well ventilated, with high-speed Wi-Fi and reliable power backup so you can focus on what matters.",
+    "address": {
+      "line1": "45 Jawahar Marg, near Rajwada Palace",
+      "area": "Rajwada",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "pincode": "452002"
+    },
+    "location": {
+      "lat": 22.7187,
+      "lng": 75.8553
+    },
+    "coverImage": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=70",
+    "images": [
+      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=70"
+    ],
+    "rating": 4.5,
+    "reviewCount": 8,
+    "pricePerDay": 50,
+    "pricePerMonth": 900,
+    "totalSeats": 120,
+    "availableSeats": 0,
+    "facilities": [
+      "wifi",
+      "parking",
+      "cctv",
+      "drinking-water",
+      "cafeteria",
+      "washroom"
+    ],
+    "openingHours": [
+      {
+        "day": "mon",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "tue",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "wed",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "thu",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "fri",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "sat",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "sun",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      }
+    ],
+    "isOpen24x7": true,
+    "isVerified": true,
+    "isFeatured": false,
+    "phone": "9855961990",
+    "email": "contact@vidyaviharlibrary.in",
+    "tags": [
+      "Banking",
+      "CA",
+      "CAT"
+    ]
+  },
+  {
+    "id": "lib-005",
+    "slug": "udaan-reading-hub",
+    "name": "Udaan Reading Hub",
+    "ownerId": "u-owner-006",
+    "description": "Udaan Reading Hub is a dedicated self-study library in Sapna Sangeeta, Indore, designed for students preparing for competitive and academic exams. We offer ergonomic seating, individual reading lamps and a strictly silent environment. The hall is fully air-conditioned, with high-speed Wi-Fi and reliable power backup so you can focus on what matters.",
+    "address": {
+      "line1": "3rd Floor, Agrawal Tower, Sapna Sangeeta Road",
+      "area": "Sapna Sangeeta",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "pincode": "452001"
+    },
+    "location": {
+      "lat": 22.7047,
+      "lng": 75.877
+    },
+    "coverImage": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=70",
+    "images": [
+      "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=70"
+    ],
+    "rating": 4.2,
+    "reviewCount": 11,
+    "pricePerDay": 80,
+    "pricePerMonth": 1500,
+    "totalSeats": 80,
+    "availableSeats": 19,
+    "facilities": [
+      "ac",
+      "wifi",
+      "cctv",
+      "drinking-water",
+      "lockers",
+      "washroom"
+    ],
+    "openingHours": [
+      {
+        "day": "mon",
+        "open": "06:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "tue",
+        "open": "06:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "wed",
+        "open": "06:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "thu",
+        "open": "06:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "fri",
+        "open": "06:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "sat",
+        "open": "06:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "sun",
+        "open": "08:00",
+        "close": "18:00",
+        "closed": true
+      }
+    ],
+    "isOpen24x7": false,
+    "isVerified": true,
+    "isFeatured": true,
+    "phone": "9259152315",
+    "email": "contact@udaanreadinghub.in",
+    "tags": [
+      "CA",
+      "SSC",
+      "Banking"
+    ]
+  },
+  {
+    "id": "lib-006",
+    "slug": "saraswati-study-lounge",
+    "name": "Saraswati Study Lounge",
+    "ownerId": "u-owner-007",
+    "description": "Saraswati Study Lounge is a dedicated self-study library in Geeta Bhawan, Indore, designed for students preparing for competitive and academic exams. We offer ergonomic seating, individual reading lamps and a strictly silent environment. The hall is fully air-conditioned, with high-speed Wi-Fi and reliable power backup so you can focus on what matters.",
+    "address": {
+      "line1": "8 Manoramaganj, near Geeta Bhawan Square",
+      "area": "Geeta Bhawan",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "pincode": "452001"
+    },
+    "location": {
+      "lat": 22.7177,
+      "lng": 75.8847
+    },
+    "coverImage": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=70",
+    "images": [
+      "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1200&q=70"
+    ],
+    "rating": 4,
+    "reviewCount": 7,
+    "pricePerDay": 100,
+    "pricePerMonth": 2000,
+    "totalSeats": 60,
+    "availableSeats": 6,
+    "facilities": [
+      "ac",
+      "wifi",
+      "power-backup",
+      "cctv",
+      "drinking-water",
+      "lockers",
+      "cafeteria",
+      "washroom",
+      "charging-points"
+    ],
+    "openingHours": [
+      {
+        "day": "mon",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "tue",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "wed",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "thu",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "fri",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "sat",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "sun",
+        "open": "08:00",
+        "close": "18:00",
+        "closed": false
+      }
+    ],
+    "isOpen24x7": false,
+    "isVerified": true,
+    "isFeatured": false,
+    "phone": "9154821480",
+    "email": "contact@saraswatistudylounge.in",
+    "tags": [
+      "SSC",
+      "Banking",
+      "GATE"
+    ]
+  },
+  {
+    "id": "lib-007",
+    "slug": "pathshala-24x7",
+    "name": "Pathshala 24x7",
+    "ownerId": "u-owner-008",
+    "description": "Pathshala 24x7 is a dedicated self-study library in Vijay Nagar, Indore, designed for students preparing for competitive and academic exams. We offer ergonomic seating, individual reading lamps and a strictly silent environment. The hall is fully air-conditioned, with high-speed Wi-Fi and reliable power backup so you can focus on what matters.",
+    "address": {
+      "line1": "Sector C, Scheme No. 74, behind Malhar Mega Mall",
+      "area": "Vijay Nagar",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "pincode": "452010"
+    },
+    "location": {
+      "lat": 22.7505,
+      "lng": 75.895
+    },
+    "coverImage": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1200&q=70",
+    "images": [
+      "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=70"
+    ],
+    "rating": 3.6,
+    "reviewCount": 13,
+    "pricePerDay": 110,
+    "pricePerMonth": 2200,
+    "totalSeats": 50,
+    "availableSeats": 10,
+    "facilities": [
+      "ac",
+      "wifi",
+      "power-backup",
+      "cctv",
+      "drinking-water",
+      "lockers",
+      "cafeteria",
+      "washroom"
+    ],
+    "openingHours": [
+      {
+        "day": "mon",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "tue",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "wed",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "thu",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "fri",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "sat",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "sun",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      }
+    ],
+    "isOpen24x7": true,
+    "isVerified": true,
+    "isFeatured": true,
+    "phone": "9288302539",
+    "email": "contact@pathshala24x7.in",
+    "tags": [
+      "CA",
+      "JEE",
+      "SSC"
+    ]
+  },
+  {
+    "id": "lib-008",
+    "slug": "ekagra-library",
+    "name": "Ekagra Library",
+    "ownerId": "u-owner-009",
+    "description": "Ekagra Library is a dedicated self-study library in MG Road, Indore, designed for students preparing for competitive and academic exams. We offer ergonomic seating, individual reading lamps and a strictly silent environment. The hall is fully air-conditioned, with high-speed Wi-Fi and reliable power backup so you can focus on what matters.",
+    "address": {
+      "line1": "1st Floor, Sanghi Complex, MG Road",
+      "area": "MG Road",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "pincode": "452001"
+    },
+    "location": {
+      "lat": 22.7208,
+      "lng": 75.8722
+    },
+    "coverImage": "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=1200&q=70",
+    "images": [
+      "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=70"
+    ],
+    "rating": 4.1,
+    "reviewCount": 8,
+    "pricePerDay": 80,
+    "pricePerMonth": 1600,
+    "totalSeats": 50,
+    "availableSeats": 2,
+    "facilities": [
+      "ac",
+      "wifi",
+      "cctv",
+      "drinking-water",
+      "lockers",
+      "washroom",
+      "charging-points"
+    ],
+    "openingHours": [
+      {
+        "day": "mon",
+        "open": "06:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "tue",
+        "open": "06:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "wed",
+        "open": "06:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "thu",
+        "open": "06:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "fri",
+        "open": "06:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "sat",
+        "open": "06:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "sun",
+        "open": "08:00",
+        "close": "18:00",
+        "closed": true
+      }
+    ],
+    "isOpen24x7": false,
+    "isVerified": true,
+    "isFeatured": false,
+    "phone": "9390545004",
+    "email": "contact@ekagralibrary.in",
+    "tags": [
+      "UPSC",
+      "MPPSC",
+      "Girls-friendly"
+    ]
+  },
+  {
+    "id": "lib-009",
+    "slug": "kautilya-reading-room",
+    "name": "Kautilya Reading Room",
+    "ownerId": "u-owner-010",
+    "description": "Kautilya Reading Room is a dedicated self-study library in Navlakha, Indore, designed for students preparing for competitive and academic exams. We offer ergonomic seating, individual reading lamps and a strictly silent environment. The hall is well ventilated, with high-speed Wi-Fi and reliable power backup so you can focus on what matters.",
+    "address": {
+      "line1": "27 Navlakha Main Road, near bus stand",
+      "area": "Navlakha",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "pincode": "452001"
+    },
+    "location": {
+      "lat": 22.7012,
+      "lng": 75.8822
+    },
+    "coverImage": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=70",
+    "images": [
+      "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=1200&q=70"
+    ],
+    "rating": 4.2,
+    "reviewCount": 10,
+    "pricePerDay": 60,
+    "pricePerMonth": 1100,
+    "totalSeats": 50,
+    "availableSeats": 13,
+    "facilities": [
+      "wifi",
+      "parking",
+      "cctv",
+      "drinking-water",
+      "cafeteria",
+      "washroom",
+      "charging-points"
+    ],
+    "openingHours": [
+      {
+        "day": "mon",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "tue",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "wed",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "thu",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "fri",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "sat",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      },
+      {
+        "day": "sun",
+        "open": "00:00",
+        "close": "23:59",
+        "closed": false
+      }
+    ],
+    "isOpen24x7": true,
+    "isVerified": true,
+    "isFeatured": false,
+    "phone": "9169416400",
+    "email": "contact@kautilyareadingroom.in",
+    "tags": [
+      "Girls-friendly",
+      "NEET",
+      "GATE"
+    ]
+  },
+  {
+    "id": "lib-010",
+    "slug": "prerna-library-and-study-hall",
+    "name": "Prerna Library & Study Hall",
+    "ownerId": "u-owner-011",
+    "description": "Prerna Library & Study Hall is a dedicated self-study library in Annapurna, Indore, designed for students preparing for competitive and academic exams. We offer ergonomic seating, individual reading lamps and a strictly silent environment. The hall is well ventilated, with high-speed Wi-Fi and reliable power backup so you can focus on what matters.",
+    "address": {
+      "line1": "56 Annapurna Road, near Annapurna Temple",
+      "area": "Annapurna",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "pincode": "452009"
+    },
+    "location": {
+      "lat": 22.6948,
+      "lng": 75.837
+    },
+    "coverImage": "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1200&q=70",
+    "images": [
+      "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=1200&q=70"
+    ],
+    "rating": 4.2,
+    "reviewCount": 6,
+    "pricePerDay": 50,
+    "pricePerMonth": 1000,
+    "totalSeats": 50,
+    "availableSeats": 12,
+    "facilities": [
+      "wifi",
+      "parking",
+      "power-backup",
+      "drinking-water",
+      "lockers",
+      "washroom"
+    ],
+    "openingHours": [
+      {
+        "day": "mon",
+        "open": "07:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "tue",
+        "open": "07:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "wed",
+        "open": "07:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "thu",
+        "open": "07:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "fri",
+        "open": "07:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "sat",
+        "open": "07:00",
+        "close": "22:30",
+        "closed": false
+      },
+      {
+        "day": "sun",
+        "open": "08:00",
+        "close": "18:00",
+        "closed": false
+      }
+    ],
+    "isOpen24x7": false,
+    "isVerified": true,
+    "isFeatured": false,
+    "phone": "9677092197",
+    "email": "contact@prernalibraryandstudyhall.in",
+    "tags": [
+      "Girls-friendly",
+      "SSC",
+      "CAT"
+    ]
+  },
+  {
+    "id": "lib-011",
+    "slug": "abhyas-study-centre",
+    "name": "Abhyas Study Centre",
+    "ownerId": "u-owner-012",
+    "description": "Abhyas Study Centre is a dedicated self-study library in Bhawarkua, Indore, designed for students preparing for competitive and academic exams. We offer ergonomic seating, individual reading lamps and a strictly silent environment. The hall is fully air-conditioned, with high-speed Wi-Fi and reliable power backup so you can focus on what matters.",
+    "address": {
+      "line1": "Above Axis Bank, Holkar College Road",
+      "area": "Bhawarkua",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "pincode": "452001"
+    },
+    "location": {
+      "lat": 22.6889,
+      "lng": 75.8649
+    },
+    "coverImage": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=70",
+    "images": [
+      "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=70"
+    ],
+    "rating": 3.9,
+    "reviewCount": 11,
+    "pricePerDay": 70,
+    "pricePerMonth": 1300,
+    "totalSeats": 72,
+    "availableSeats": 4,
+    "facilities": [
+      "ac",
+      "wifi",
+      "power-backup",
+      "cctv",
+      "drinking-water",
+      "lockers",
+      "washroom",
+      "charging-points"
+    ],
+    "openingHours": [
+      {
+        "day": "mon",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "tue",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "wed",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "thu",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "fri",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "sat",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "sun",
+        "open": "08:00",
+        "close": "18:00",
+        "closed": false
+      }
+    ],
+    "isOpen24x7": false,
+    "isVerified": true,
+    "isFeatured": false,
+    "phone": "9101443144",
+    "email": "contact@abhyasstudycentre.in",
+    "tags": [
+      "JEE",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "lib-012",
+    "slug": "dhyey-self-study-library",
+    "name": "Dhyey Self Study Library",
+    "ownerId": "u-owner-013",
+    "description": "Dhyey Self Study Library is a dedicated self-study library in Khajrana, Indore, designed for students preparing for competitive and academic exams. We offer ergonomic seating, individual reading lamps and a strictly silent environment. The hall is fully air-conditioned, with high-speed Wi-Fi and reliable power backup so you can focus on what matters.",
+    "address": {
+      "line1": "Ring Road, near Khajrana Square",
+      "area": "Khajrana",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "pincode": "452016"
+    },
+    "location": {
+      "lat": 22.734,
+      "lng": 75.9073
+    },
+    "coverImage": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=70",
+    "images": [
+      "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=70"
+    ],
+    "rating": 4.3,
+    "reviewCount": 12,
+    "pricePerDay": 70,
+    "pricePerMonth": 1400,
+    "totalSeats": 120,
+    "availableSeats": 43,
+    "facilities": [
+      "ac",
+      "wifi",
+      "power-backup",
+      "cctv",
+      "drinking-water",
+      "cafeteria",
+      "washroom"
+    ],
+    "openingHours": [
+      {
+        "day": "mon",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "tue",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "wed",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "thu",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "fri",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "sat",
+        "open": "06:00",
+        "close": "23:00",
+        "closed": false
+      },
+      {
+        "day": "sun",
+        "open": "08:00",
+        "close": "18:00",
+        "closed": false
+      }
+    ],
+    "isOpen24x7": false,
+    "isVerified": false,
+    "isFeatured": false,
+    "phone": "9381553592",
+    "email": "contact@dhyeyselfstudylibrary.in",
+    "tags": [
+      "UPSC",
+      "NEET",
+      "SSC"
+    ]
+  },
+  {
+    "id": "lib-013",
+    "slug": "sankalp-study-space",
+    "name": "Sankalp Study Space",
+    "ownerId": "u-owner-014",
+    "description": "Sankalp Study Space is a dedicated self-study library in MP Nagar, Bhopal, designed for students preparing for competitive and academic exams. We offer ergonomic seating, individual reading lamps and a strictly silent environment. The hall is fully air-conditioned, with high-speed Wi-Fi and reliable power backup so you can focus on what matters.",
+    "address": {
+      "line1": "Zone-II, Plot 98, MP Nagar",
+      "area": "MP Nagar",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "pincode": "462011"
+    },
+    "location": {
+      "lat": 23.2332,
+      "lng": 77.4343
+    },
+    "coverImage": "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=70",
+    "images": [
+      "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=70"
+    ],
+    "rating": 4,
+    "reviewCount": 12,
+    "pricePerDay": 90,
+    "pricePerMonth": 1700,
+    "totalSeats": 50,
+    "availableSeats": 17,
+    "facilities": [
+      "ac",
+      "wifi",
+      "parking",
+      "power-backup",
+      "cctv",
+      "drinking-water",
+      "lockers",
+      "washroom",
+      "charging-points"
+    ],
+    "openingHours": [
+      {
+        "day": "mon",
+        "open": "06:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "tue",
+        "open": "06:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "wed",
+        "open": "06:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "thu",
+        "open": "06:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "fri",
+        "open": "06:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "sat",
+        "open": "06:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "sun",
+        "open": "08:00",
+        "close": "18:00",
+        "closed": false
+      }
+    ],
+    "isOpen24x7": false,
+    "isVerified": true,
+    "isFeatured": true,
+    "phone": "9490795755",
+    "email": "contact@sankalpstudyspace.in",
+    "tags": [
+      "JEE",
+      "CA",
+      "SSC"
+    ]
+  },
+  {
+    "id": "lib-014",
+    "slug": "shiksha-reading-hall",
+    "name": "Shiksha Reading Hall",
+    "ownerId": "u-owner-015",
+    "description": "Shiksha Reading Hall is a dedicated self-study library in Arera Colony, Bhopal, designed for students preparing for competitive and academic exams. We offer ergonomic seating, individual reading lamps and a strictly silent environment. The hall is fully air-conditioned, with high-speed Wi-Fi and reliable power backup so you can focus on what matters.",
+    "address": {
+      "line1": "E-7, Arera Colony, near 10 No. Market",
+      "area": "Arera Colony",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "pincode": "462016"
+    },
+    "location": {
+      "lat": 23.2105,
+      "lng": 77.43
+    },
+    "coverImage": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=70",
+    "images": [
+      "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=1200&q=70",
+      "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1200&q=70"
+    ],
+    "rating": 4,
+    "reviewCount": 13,
+    "pricePerDay": 80,
+    "pricePerMonth": 1500,
+    "totalSeats": 60,
+    "availableSeats": 12,
+    "facilities": [
+      "ac",
+      "wifi",
+      "drinking-water",
+      "washroom",
+      "charging-points"
+    ],
+    "openingHours": [
+      {
+        "day": "mon",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "tue",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "wed",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "thu",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "fri",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "sat",
+        "open": "07:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": "sun",
+        "open": "08:00",
+        "close": "18:00",
+        "closed": false
+      }
+    ],
+    "isOpen24x7": false,
+    "isVerified": true,
+    "isFeatured": false,
+    "phone": "9301636191",
+    "email": "contact@shikshareadinghall.in",
+    "tags": [
+      "GATE",
+      "SSC",
+      "Silent zone"
+    ]
+  }
+]

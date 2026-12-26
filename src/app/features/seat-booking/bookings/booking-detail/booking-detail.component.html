@@ -1,0 +1,129 @@
+<a class="back-link no-print" routerLink="/student/bookings"><span class="icon" aria-hidden="true">arrow_back</span>My bookings</a>
+
+@if (request.error(); as error) {
+  <app-empty-state icon="event_busy" tone="danger" title="Booking not found" [message]="error">
+    <a routerLink="/student/bookings" class="btn btn--primary">Back to bookings</a>
+  </app-empty-state>
+} @else if (booking(); as b) {
+  @if (justConfirmed() && b.status === 'confirmed') {
+    <div class="success-banner" role="status">
+      <span class="success-banner__icon"><span class="icon" aria-hidden="true">check_circle</span></span>
+      <div>
+        <h1>Your seat is confirmed!</h1>
+        <p>Show booking code <strong>{{ b.code }}</strong> at the front desk on your first visit.</p>
+      </div>
+    </div>
+  } @else {
+    <app-page-header [title]="'Booking ' + b.code" [subtitle]="b.libraryName + ' · ' + b.libraryArea" />
+  }
+
+  @if (b.status === 'pending_payment') {
+    <div class="alert alert--warning mb-6">
+      <span class="icon" aria-hidden="true">schedule</span>
+      <div>Payment is pending. Your seat is held only until you complete the payment.</div>
+    </div>
+  }
+
+  <div class="dashboard-grid">
+    <article class="ticket">
+      <header class="ticket__head">
+        <div>
+          <span class="eyebrow">{{ b.planName }}</span>
+          <h2>{{ b.libraryName }}</h2>
+          <p>{{ b.libraryArea }}</p>
+        </div>
+        <span class="badge badge--{{ statusMeta[b.status].tone }}">{{ statusMeta[b.status].label }}</span>
+      </header>
+
+      <div class="ticket__seat">
+        <div>
+          <small>Seat</small>
+          <strong>{{ b.seatLabel }}</strong>
+          <span>{{ categoryMeta[b.seatCategory].label }}</span>
+        </div>
+        <div>
+          <small>Slot</small>
+          <strong class="ticket__slot"><span class="icon" aria-hidden="true">{{ slotMeta[b.slot].icon }}</span>{{ slotMeta[b.slot].label }}</strong>
+          <span>{{ slotMeta[b.slot].hours }}</span>
+        </div>
+        <div>
+          <small>Code</small>
+          <strong class="ticket__code">{{ b.code }}</strong>
+          <span>Booked {{ b.createdAt | isoDate }}</span>
+        </div>
+      </div>
+
+      <dl class="dl-grid ticket__body">
+        <div><dt>{{ b.startDate === b.endDate ? 'Date' : 'Valid' }}</dt><dd>{{ b.startDate | dateRange: b.endDate }}</dd></div>
+        @switch (phase()) {
+          @case ('upcoming') {
+            <div><dt>Starts</dt><dd>{{ daysToStart() === 0 ? 'Today' : daysToStart() === 1 ? 'Tomorrow' : 'In ' + daysToStart() + ' days' }}</dd></div>
+          }
+          @case ('active') {
+            <div><dt>Remaining</dt><dd>{{ daysLeft() }} {{ daysLeft() === 1 ? 'day' : 'days' }}</dd></div>
+          }
+        }
+        @if (library.data(); as lib) {
+          <div><dt>Address</dt><dd>{{ lib.address.line1 }}, {{ lib.address.area }}</dd></div>
+          <div><dt>Contact</dt><dd><a [href]="'tel:' + lib.phone">{{ lib.phone }}</a></dd></div>
+        }
+      </dl>
+
+      <footer class="ticket__actions no-print">
+        @if (b.status === 'pending_payment') {
+          <a class="btn btn--primary" [routerLink]="['/student/payments/checkout', b.id]"><span class="icon" aria-hidden="true">payments</span>Complete payment</a>
+        }
+        @if (b.status === 'confirmed') {
+          <button type="button" class="btn btn--outline" (click)="addToCalendar()"><span class="icon" aria-hidden="true">calendar_add_on</span>Add to calendar</button>
+        }
+        @if (directionsUrl(); as url) {
+          <a class="btn btn--outline" [href]="url" target="_blank" rel="noopener"><span class="icon" aria-hidden="true">directions</span>Directions</a>
+        }
+        @if (b.status === 'completed' || b.status === 'cancelled') {
+          <a class="btn btn--outline" [routerLink]="['/student/book', b.librarySlug]" [queryParams]="{ plan: b.planId }"><span class="icon" aria-hidden="true">replay</span>Book again</a>
+        }
+        @if (cancellable()) {
+          <button type="button" class="btn btn--ghost btn--danger-text" [disabled]="cancelling()" (click)="cancel()">
+            @if (cancelling()) {
+              <span class="btn__spinner" aria-hidden="true"></span>Cancelling…
+            } @else {
+              Cancel booking
+            }
+          </button>
+        }
+      </footer>
+    </article>
+
+    <aside class="dashboard-stack">
+      <section class="panel">
+        <div class="panel__head">
+          <h2>Payment</h2>
+          @if (b.paymentId && b.status !== 'pending_payment') {
+            <a [routerLink]="['/student/payments', b.paymentId, 'invoice']">View invoice</a>
+          }
+        </div>
+        <div class="panel__body">
+          <app-price-breakdown [price]="b.price" [slot]="b.slot" [category]="b.seatCategory" />
+          @if (b.status === 'cancelled' && b.paymentId) {
+            <p class="text-sm text-muted mt-4">The amount paid has been refunded to your original payment method.</p>
+          }
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><h2>Good to know</h2></div>
+        <ul class="panel__body notes">
+          <li><span class="icon" aria-hidden="true">badge</span>Carry a photo ID on your first visit.</li>
+          <li><span class="icon" aria-hidden="true">event_busy</span>Free cancellation until the day before the start date.</li>
+          <li><span class="icon" aria-hidden="true">volume_off</span>Keep phones on silent inside the reading hall.</li>
+        </ul>
+      </section>
+
+      @if (library.data(); as lib) {
+        <a class="btn btn--ghost no-print" [routerLink]="['/libraries', lib.slug]">View library page<span class="icon" aria-hidden="true">arrow_forward</span></a>
+      }
+    </aside>
+  </div>
+} @else {
+  <app-loader variant="page" label="Loading booking…" />
+}

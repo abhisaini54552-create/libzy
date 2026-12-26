@@ -1,0 +1,28 @@
+@let m = metric();
+<article class="stat card">
+  <div class="stat__top">
+    <p class="stat__label">{{ m.label }}</p>
+    <span class="tone-tile" [attr.data-tone]="m.tone"><span class="icon" aria-hidden="true">{{ m.icon }}</span></span>
+  </div>
+  <p class="stat__value">
+    @switch (m.format) {
+      @case ('currency') { {{ m.value | inr }} }
+      @case ('percent') { {{ m.value | number: '1.0-1' }}% }
+      @default { {{ m.value | number }} }
+    }
+    @if (m.suffix) {
+      <small>{{ m.suffix }}</small>
+    }
+  </p>
+  <div class="stat__foot">
+    @if (m.trend !== undefined) {
+      <span class="badge" [class.badge--success]="trendUp()" [class.badge--danger]="!trendUp()">
+        <span class="icon" aria-hidden="true">{{ trendUp() ? 'trending_up' : 'trending_down' }}</span>
+        {{ trendUp() ? '+' : '' }}{{ m.trend }}%
+      </span>
+    }
+    @if (m.caption) {
+      <span class="stat__caption">{{ m.caption }}</span>
+    }
+  </div>
+</article>

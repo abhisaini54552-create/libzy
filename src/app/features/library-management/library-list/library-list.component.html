@@ -1,0 +1,55 @@
+<app-page-header title="My libraries" subtitle="Manage your listings, photos, opening hours and membership plans.">
+  <a routerLink="new" class="btn btn--primary"><span class="icon" aria-hidden="true">add</span>Add library</a>
+</app-page-header>
+
+@if (workspace.loading()) {
+  <app-loader label="Loading your libraries…" />
+} @else if (workspace.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load your libraries" [message]="error">
+    <button type="button" class="btn btn--primary" (click)="workspace.reload()">Try again</button>
+  </app-empty-state>
+} @else {
+  <div class="owned">
+    @for (row of rows(); track row.library.id) {
+      @let lib = row.library;
+      <article class="card owned__card">
+        <img class="owned__cover" [src]="lib.coverImage" [alt]="'Photo of ' + lib.name" appImgFallback loading="lazy" />
+        <div class="owned__body">
+          <div class="owned__title">
+            <h2>{{ lib.name }}</h2>
+            @if (lib.isVerified) {
+              <span class="badge badge--success"><span class="icon" aria-hidden="true">verified</span>Verified</span>
+            } @else if (lib.verificationStatus === 'rejected') {
+              <span class="badge badge--danger">Needs changes</span>
+            } @else {
+              <span class="badge badge--warning">Awaiting verification</span>
+            }
+          </div>
+          <p class="text-sm text-muted">{{ lib.address.line1 }}, {{ lib.address.area }}, {{ lib.address.city }}</p>
+          @if (lib.rejectionReason) { <p class="text-sm form-error">{{ lib.rejectionReason }}</p> }
+          <dl class="owned__stats">
+            <div><dt>Seats</dt><dd>{{ row.occupiedToday }} / {{ lib.totalSeats }} booked today</dd></div>
+            <div><dt>Members</dt><dd>{{ row.activeMemberships }} active</dd></div>
+            <div><dt>Price</dt><dd>{{ lib.pricePerMonth | inr }}/month</dd></div>
+            <div><dt>Rating</dt><dd>{{ lib.reviewCount ? lib.rating + ' ★ (' + lib.reviewCount + ')' : 'No reviews yet' }}</dd></div>
+          </dl>
+          <div class="cluster">
+            <a class="btn btn--outline btn--sm" [routerLink]="[lib.id, 'edit']"><span class="icon" aria-hidden="true">edit</span>Edit</a>
+            <a class="btn btn--outline btn--sm" [routerLink]="[lib.id, 'plans']"><span class="icon" aria-hidden="true">sell</span>Plans</a>
+            <a class="btn btn--outline btn--sm" routerLink="/owner/seats" [queryParams]="{ library: lib.id }"><span class="icon" aria-hidden="true">event_seat</span>Seats</a>
+            @if (lib.isVerified) {
+              <a class="btn btn--ghost btn--sm" [routerLink]="['/libraries', lib.slug]" target="_blank" rel="noopener">View listing</a>
+            }
+            <button type="button" class="btn btn--ghost btn--sm owned__delete" (click)="remove(row)" [disabled]="deletingId() === lib.id">
+              <span class="icon" aria-hidden="true">delete</span>{{ deletingId() === lib.id ? 'Deleting…' : 'Delete' }}
+            </button>
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <app-empty-state icon="storefront" title="No libraries yet" message="Add your first library. Our team verifies new listings before students can see them.">
+        <a routerLink="new" class="btn btn--primary">Add library</a>
+      </app-empty-state>
+    }
+  </div>
+}

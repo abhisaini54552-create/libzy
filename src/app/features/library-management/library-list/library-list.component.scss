@@ -1,0 +1,39 @@
+@use 'mixins' as *;
+
+.owned { display: grid; gap: var(--space-5); }
+
+.owned__card {
+  display: grid;
+  overflow: hidden;
+  @include up(md) { grid-template-columns: 240px minmax(0, 1fr); }
+}
+
+.owned__cover {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background: var(--color-surface-muted);
+  @include up(md) { height: 100%; min-height: 200px; }
+}
+
+.owned__body { display: grid; gap: var(--space-3); padding: var(--space-5); min-width: 0; }
+.owned__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  h2 { margin: 0; font-size: 1.125rem; }
+  .icon { font-size: 14px; }
+}
+.owned__body > p { margin: 0; }
+
+.owned__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  dt { color: var(--color-text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  dd { margin: 2px 0 0; font-weight: 600; font-size: 0.875rem; }
+}
+
+.owned__delete { color: var(--color-danger); }

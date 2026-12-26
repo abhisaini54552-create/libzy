@@ -1,0 +1,72 @@
+<div class="dashboard-grid">
+  <section class="panel">
+    <div class="panel__head">
+      <h2>{{ store.today | isoDate }}</h2>
+      @if (summary().total) {
+        <span class="text-sm text-muted">{{ summary().done }} of {{ summary().total }} sessions done</span>
+      }
+    </div>
+    <div class="panel__body">
+      @if (store.generating() && !sessions().length) {
+        <app-loader label="Building your timetable…" />
+      } @else if (sessions().length) {
+        <div class="progress progress--accent mb-4" role="progressbar" [attr.aria-valuenow]="summary().percent" aria-valuemin="0" aria-valuemax="100" aria-label="Today's progress">
+          <span [style.width.%]="summary().percent"></span>
+        </div>
+        <ol class="timeline">
+          @for (s of sessions(); track s.id) {
+            @let subject = store.subjectsById().get(s.subjectId);
+            <li class="slot" [class.is-done]="s.done" [class.is-next]="s.id === nextId()" [style.--subject]="subject?.color ?? '#94A3B8'">
+              <span class="slot__time">{{ s.start }}<small>{{ s.end }}</small></span>
+              <label class="slot__card">
+                <input type="checkbox" [checked]="s.done" (change)="store.toggleSession(s.id)" />
+                <span class="slot__check" aria-hidden="true"><span class="icon">check</span></span>
+                <span class="slot__text">
+                  <strong>{{ subject?.name ?? 'Deleted subject' }}</strong>
+                  <small>{{ s.minutes }} min @if (s.id === nextId()) { · <b>Up next</b> }</small>
+                </span>
+              </label>
+            </li>
+          }
+        </ol>
+      } @else if (isRestDay()) {
+        <app-empty-state icon="self_improvement" title="Rest day" message="No sessions planned today. Recharge and revise lightly if you feel like it." />
+      } @else if (!store.plan()?.subjects?.length) {
+        <app-empty-state icon="menu_book" title="Add your subjects" message="Your timetable is built from your subjects and daily study hours.">
+          <a routerLink="../subjects" class="btn btn--primary">Add subjects</a>
+        </app-empty-state>
+      } @else {
+        <app-empty-state icon="event_available" title="Nothing planned today" message="Rebuild this week's timetable to fill today with sessions.">
+          <button type="button" class="btn btn--primary" (click)="store.rebuildWeek()">Rebuild this week</button>
+        </app-empty-state>
+      }
+    </div>
+  </section>
+
+  <aside class="dashboard-stack">
+    <section class="panel">
+      <div class="panel__head"><h2>Today so far</h2></div>
+      <div class="panel__body today-stats">
+        <div><strong>{{ summary().hours }} h</strong><small>studied</small></div>
+        <div><strong>{{ summary().plannedHours }} h</strong><small>planned</small></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head"><h2>This week's goals</h2><a routerLink="../goals">All goals</a></div>
+      <div class="panel__body goals">
+        @for (g of weeklyGoals(); track g.goal.id) {
+          <div>
+            <div class="goals__row"><span>{{ g.goal.title }}</span><strong>{{ g.progress.percent }}%</strong></div>
+            <div class="progress"><span [style.width.%]="g.progress.percent"></span></div>
+            <small>{{ g.progress.label }}</small>
+          </div>
+        } @empty {
+          <p class="text-sm text-muted">No hour goals yet. <a routerLink="../goals">Set one</a></p>
+        }
+      </div>
+    </section>
+
+    <p class="text-sm text-muted">Ticking off a session adds its hours to your study progress on the dashboard.</p>
+  </aside>
+</div>

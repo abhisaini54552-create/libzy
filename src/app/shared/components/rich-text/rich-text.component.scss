@@ -1,0 +1,7 @@
+:host { display: block; line-height: 1.6; overflow-wrap: anywhere; }
+h4 { margin: 0 0 6px; color: var(--color-secondary); font-size: 0.98rem; }
+p { margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; padding-left: 1.25rem; }
+li + li { margin-top: 3px; }
+code { padding: 1px 5px; border-radius: 4px; background: var(--color-surface-muted); font-size: 0.85em; }
+:host > :last-child { margin-bottom: 0; }

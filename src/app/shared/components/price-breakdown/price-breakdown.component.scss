@@ -1,0 +1,16 @@
+.price {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.9rem;
+  div { display: flex; justify-content: space-between; gap: var(--space-3); }
+  dt { color: var(--color-text-muted); }
+  dd { margin: 0; color: var(--color-text); font-variant-numeric: tabular-nums; }
+  .is-discount dd { color: var(--color-success); }
+  .is-sub { padding-top: 8px; border-top: 1px dashed var(--color-border); }
+  .is-total {
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    dt, dd { color: var(--color-secondary); font-size: 1.05rem; font-weight: 700; }
+  }
+}

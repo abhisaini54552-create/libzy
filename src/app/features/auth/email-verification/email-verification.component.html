@@ -1,0 +1,16 @@
+<section class="auth-form">
+  <header><h1>Verify your email</h1><p class="text-muted">Confirm your email address to keep your Libzy account secure.</p></header>
+  @if (verified()) {
+    <div class="alert alert--success" role="status">Your email is verified. Thank you!</div>
+  } @else {
+    @if (error(); as message) { <div class="alert alert--danger" role="alert">{{ message }}</div> }
+    @if (route.snapshot.paramMap.get('id') && route.snapshot.paramMap.get('hash')) {
+      <button class="btn btn--primary btn--block" type="button" [disabled]="verifying()" (click)="verify()">{{ verifying() ? 'Verifying…' : 'Verify email address' }}</button>
+    } @else {
+      <p>Use the verification link sent to your email, or request a new one.</p>
+      <button class="btn btn--outline btn--block" type="button" [disabled]="sending()" (click)="resend()">{{ sending() ? 'Sending…' : 'Resend verification email' }}</button>
+      @if (demoUrl(); as url) { <p class="demo-link"><strong>Mock mode:</strong> Email delivery is disabled. <a [routerLink]="url">Open the demo verification link</a>.</p> }
+    }
+  }
+  <p class="auth-form__switch"><a routerLink="/">Return to Libzy</a></p>
+</section>

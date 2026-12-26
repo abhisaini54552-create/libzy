@@ -1,0 +1,200 @@
+LIBZY - BACKEND KA PENDING KAAM (Laravel API)
+
+Abhi ki sthiti: backend folder khali hai, yaani poora backend banana baaki hai.
+Frontend abhi mock data par chal raha hai. Neeche section 3 ke endpoints frontend
+ke code mein pehle se likhe hain, isliye URL aur field ke naam wahi rakhne hain.
+
+
+1. SETUP
+
+- backend folder mein naya Laravel project banana
+- MySQL database aur .env set karna
+- Laravel Sanctum (token login) lagana
+- CORS: http://localhost:4200 ko allow karna
+- API ka base URL: http://localhost:8000/api
+- Roles: student, owner, admin (har route par role check)
+
+Response ka format (frontend yahi expect karta hai):
+- Normal:      { "data": ..., "message": "..." }
+- List + page: { "data": [...], "meta": { "currentPage", "perPage", "total", "lastPage" } }
+- Error:       { "message": "...", "errors": { "field": ["..."] } }
+- Response ke fields camelCase mein (jaise availableSeats, createdAt)
+- IDs string mein bhejni hain
+- Status codes: 401 login nahi, 403 permission nahi, 404 nahi mila,
+  409 seat pehle hi book, 422 validation error
+
+
+2. DATABASE TABLES
+
+- users (name, email, phone, city, role, avatar, preferences, password)
+- libraries (owner, slug, address, lat/lng, price, seats, is_verified, is_featured)
+- library_images, facilities, opening_hours
+- membership_plans
+- seats (label, row, number, category, status, features)
+- bookings
+- payments
+- memberships
+- reviews (rating, title, comment, status, helpful count, owner reply)
+- review_helpful_votes
+- testimonials
+- notifications
+- study_plans, study_progress
+- Seeders: src/assets/mock-data ki JSON files se demo data
+
+
+3. API ENDPOINTS (frontend inhe call karta hai)
+
+Auth
+- POST   /auth/register
+- POST   /auth/login               (user, token, expiresAt return kare)
+- POST   /auth/logout
+- PUT    /auth/me                  (profile update)
+- PUT    /auth/password            (current_password, password, password_confirmation)
+
+Libraries (public)
+- GET    /libraries                (filters: q, city, area, max_price, ac, wifi, hours,
+                                    available_only, min_rating, sort, featured, ids,
+                                    exclude, lat, lng, page, per_page)
+- GET    /libraries/areas          (ise /{slug} wale route se pehle likhna)
+- GET    /libraries/id/{id}
+- GET    /libraries/{slug}
+- GET    /libraries/{id}/reviews
+- Public list mein sirf verified libraries aayengi
+
+Reviews
+- POST   /reviews/{id}/helpful
+- GET    /reviews/testimonials
+
+Seats
+- GET    /seats                    (library_id, date, slot)
+- GET    /seats/layout             (library_id)
+- GET    /seats/layout/status      (library_id)
+- PUT    /seats/layout             (owner; total seats bhi update ho)
+
+Bookings
+- GET    /bookings
+- POST   /bookings                 (libraryId, planId, seatId, slot, startDate)
+- GET    /bookings/{id}
+- POST   /bookings/{id}/cancel
+
+Payments (Razorpay)
+- GET    /payments
+- GET    /payments/{id}
+- POST   /payments/orders          (booking_id)
+- POST   /payments/verify          (signature server par check ho)
+- POST   /payments/failure         (booking_id, razorpay_order_id, reason)
+
+Memberships
+- GET    /memberships
+- PATCH  /memberships/{id}         (auto_renew)
+- GET    /memberships/plans        (library_id)
+- POST   /memberships/plans        (owner)
+- PUT    /memberships/plans/{id}   (owner)
+- DELETE /memberships/plans/{id}   (owner)
+
+Notifications
+- GET    /notifications
+- PATCH  /notifications/{id}/read
+- POST   /notifications/read-all
+- DELETE /notifications/{id}
+
+Student
+- GET    /students/me/stats
+- GET    /students/me/study-plan
+- PUT    /students/me/study-plan
+- GET    /students/me/study-progress
+- POST   /students/me/study-progress   (date, hours)
+
+Owner
+- GET    /owners/me/stats
+- GET    /owners/me/libraries
+- POST   /owners/me/libraries      (nayi library unverified banegi)
+- PUT    /owners/me/libraries/{id}
+- DELETE /owners/me/libraries/{id}
+- POST   /owners/me/uploads        (field ka naam: image; url return kare)
+- GET    /owners/me/bookings
+- GET    /owners/me/payments
+- GET    /owners/me/memberships
+- GET    /owners/me/students
+
+Admin
+- GET    /admin/stats
+
+AI (baad mein, optional)
+- POST   /ai/chat
+- GET    /ai/recommendations
+- POST   /ai/study-planner
+- POST   /ai/insights
+
+
+4. NAYE ENDPOINTS (frontend mein bhi abhi nahi bane; URL sirf suggestion hain)
+
+- POST   /auth/forgot-password
+- POST   /auth/reset-password
+- POST   /auth/email/verification-notification
+- POST   /auth/email/verify            (id, hash)
+- POST   /libraries/{id}/reviews            (student review likhe)
+- POST   /reviews/{id}/reply           (owner; message)
+- GET    /admin/libraries?status=pending
+- PATCH  /admin/libraries/{id}/approve
+- PATCH  /admin/libraries/{id}/reject
+- GET    /admin/users, PATCH /admin/users/{id} (active: boolean)
+- GET    /admin/reviews, PATCH /admin/reviews/{id}
+- GET    /admin/bookings, /admin/payments, /admin/reports
+- Saved libraries (frontend contract):
+  GET /students/me/saved-libraries
+  POST /students/me/saved-libraries   (library_id)
+  DELETE /students/me/saved-libraries/{library_id}
+- AI chat history (frontend contract):
+  GET /students/me/assistant/conversations
+  PUT /students/me/assistant/conversations (conversations)
+
+
+5. ZAROORI BUSINESS RULES
+
+- Price server par calculate ho, frontend ke amount par bharosa nahi:
+    slot price = plan price x 1 (full-day) ya x 0.6 (morning/afternoon/evening)
+    seat extra = standard 0%, premium 15%, cabin 35% (slot price par)
+    GST        = 18%
+- Ek seat do logon ko book na ho: database transaction aur lock use karna
+- Full-day booking baaki teeno slots se takrati hai
+- Start date past ki nahi ho sakti
+- Nayi booking pending_payment se shuru, payment ke baad confirmed
+- Payment na aaye to kuch time baad seat apne aap free ho (scheduled job)
+- Cancel sirf start date se pehle; paid booking par refund
+- Daily plan ko chhod kar, paid booking se membership bane
+- Booking cancel hone par uski membership bhi cancel ho
+- Booking, payment aur cancel par student ko notification jaye
+- Ek library mein sirf ek plan "popular" ho sakta hai
+- Owner sirf apni library, booking aur students ka data dekh sake
+- Student sirf apni booking aur payment dekh sake
+
+
+6. SECURITY AUR BACKGROUND KAAM
+
+- Har request par validation (Form Request)
+- Policies se ownership check
+- Login aur forgot password par rate limit
+- Register se koi admin na ban sake
+- Image upload mein type aur size check
+- Razorpay key secret sirf backend ke .env mein
+- Razorpay webhook (browser band ho jaye tab bhi payment confirm ho)
+- Scheduled jobs: membership expire, auto renew, expiry reminder
+- Emails: verification, password reset, booking confirmation
+- Feature tests: auth, booking, payment, permissions
+
+
+7. KIS ORDER MEIN KARNA HAI
+
+ 1. Setup, database tables, seeders
+ 2. Auth aur roles
+ 3. Libraries aur reviews ki public API
+ 4. Owner libraries, plans, seats, image upload
+ 5. Admin library approval
+ 6. Bookings
+ 7. Razorpay payments aur memberships
+ 8. Notifications aur emails
+ 9. Student/owner stats, study planner
+10. Baaki admin API
+11. AI (optional)
+12. Frontend mein useMockApi: false karke poora test

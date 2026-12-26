@@ -1,0 +1,7 @@
+<span class="stars" [attr.data-size]="size()" role="img" [attr.aria-label]="(rating() | number: '1.1-1') + ' out of 5 stars'">
+  @for (star of stars(); track $index) {
+    <span class="icon" [class.icon--filled]="star !== 'empty'" [class.is-empty]="star === 'empty'" aria-hidden="true">{{
+      star === 'half' ? 'star_half' : 'star'
+    }}</span>
+  }
+</span>

@@ -1,0 +1,36 @@
+<ng-template #inline let-segments>
+  @for (s of segments; track $index) {
+    @if (s.bold) {
+      <strong>{{ s.text }}</strong>
+    } @else if (s.code) {
+      <code>{{ s.text }}</code>
+    } @else {
+      {{ s.text }}
+    }
+  }
+</ng-template>
+
+@for (block of blocks(); track $index) {
+  @switch (block.kind) {
+    @case ('heading') {
+      <h4><ng-container *ngTemplateOutlet="inline; context: { $implicit: block.segments }" /></h4>
+    }
+    @case ('paragraph') {
+      <p><ng-container *ngTemplateOutlet="inline; context: { $implicit: block.segments }" /></p>
+    }
+    @case ('bullets') {
+      <ul>
+        @for (item of block.items; track $index) {
+          <li><ng-container *ngTemplateOutlet="inline; context: { $implicit: item }" /></li>
+        }
+      </ul>
+    }
+    @case ('numbered') {
+      <ol>
+        @for (item of block.items; track $index) {
+          <li><ng-container *ngTemplateOutlet="inline; context: { $implicit: item }" /></li>
+        }
+      </ol>
+    }
+  }
+}

@@ -1,0 +1,215 @@
+@if (library.error(); as error) {
+  <div class="container">
+    <app-empty-state icon="location_off" tone="danger" title="Library not available" [message]="error">
+      <a routerLink="/libraries" class="btn btn--primary">Browse libraries</a>
+      <button type="button" class="btn btn--outline" (click)="library.reload()">Try again</button>
+    </app-empty-state>
+  </div>
+} @else if (current(); as lib) {
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a><span aria-hidden="true">/</span>
+      <a routerLink="/libraries">Libraries</a><span aria-hidden="true">/</span>
+      <a routerLink="/libraries" [queryParams]="{ area: lib.address.area }">{{ lib.address.area }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ lib.name }}</span>
+    </nav>
+
+    <header class="head">
+      <div>
+        <div class="cluster head__badges">
+          @if (lib.isVerified) {
+            <span class="badge badge--primary"><span class="icon icon--filled" aria-hidden="true">verified</span>Verified</span>
+          }
+          @if (lib.isOpen24x7) {
+            <span class="badge badge--accent">Open 24×7</span>
+          }
+          <span class="badge" [class.badge--success]="openNow()" [class.badge--danger]="!openNow()">
+            {{ openNow() ? 'Open now' : 'Closed now' }}
+          </span>
+        </div>
+        <h1>{{ lib.name }}</h1>
+        <p class="head__meta">
+          <button type="button" class="head__rating" (click)="scrollTo('reviews')">
+            <app-rating-stars [rating]="lib.rating" size="sm" />
+            <strong>{{ lib.rating | number: '1.1-1' }}</strong>
+            <span>({{ lib.reviewCount }} reviews)</span>
+          </button>
+          <span><span class="icon" aria-hidden="true">location_on</span>{{ lib.address.line1 }}, {{ lib.address.area }}, {{ lib.address.city }}</span>
+          @if (lib.distanceKm !== undefined) {
+            <span><span class="icon" aria-hidden="true">near_me</span>{{ lib.distanceKm | number: '1.1-1' }} km away</span>
+          }
+        </p>
+      </div>
+      <div class="head__actions">
+        <button type="button" class="btn btn--outline btn--sm" (click)="share(lib)">
+          <span class="icon" aria-hidden="true">ios_share</span>Share
+        </button>
+        <button
+          type="button"
+          class="btn btn--outline btn--sm"
+          [class.is-saved]="isSaved()"
+          (click)="toggleSave(lib)"
+          [attr.aria-pressed]="isSaved()"
+        >
+          <span class="icon" [class.icon--filled]="isSaved()" aria-hidden="true">favorite</span>{{ isSaved() ? 'Saved' : 'Save' }}
+        </button>
+      </div>
+    </header>
+
+    <app-library-gallery [images]="lib.images" [name]="lib.name" />
+
+    <div class="layout">
+      <div class="main">
+        <nav class="section-tabs" aria-label="Sections">
+          @for (s of sections; track s.id) {
+            <button type="button" (click)="scrollTo(s.id)">{{ s.label }}</button>
+          }
+        </nav>
+
+        <section id="about" class="block">
+          <h2>About this library</h2>
+          <p>{{ lib.description }}</p>
+          <div class="cluster tags">
+            @for (tag of lib.tags; track tag) {
+              <span class="badge">{{ tag }}</span>
+            }
+          </div>
+        </section>
+
+        <section id="facilities" class="block">
+          <h2>Facilities</h2>
+          <ul class="facilities">
+            @for (f of facilities(); track f.key) {
+              <li>
+                <span class="tone-tile" data-tone="accent"><span class="icon" aria-hidden="true">{{ f.icon }}</span></span>
+                {{ f.label }}
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section id="hours" class="block">
+          <h2>Opening hours</h2>
+          <table class="hours">
+            <tbody>
+              @for (row of week(); track row.day) {
+                <tr [class.is-today]="row.isToday">
+                  <th scope="row">
+                    {{ row.label }}
+                    @if (row.isToday) {
+                      <span class="badge badge--primary">Today</span>
+                    }
+                  </th>
+                  <td [class.is-closed]="row.hours === 'Closed'">{{ row.hours }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+
+        <section id="plans" class="block">
+          <h2>Membership plans</h2>
+          @if (plans.loading()) {
+            <app-loader label="Loading plans…" />
+          } @else if (plans.error(); as error) {
+            <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load plans" [message]="error">
+              <button type="button" class="btn btn--outline" (click)="plans.reload()">Try again</button>
+            </app-empty-state>
+          } @else {
+            <div class="plans">
+              @for (plan of plans.data() ?? []; track plan.id) {
+                <app-plan-card [plan]="plan" ctaLabel="Book with this plan" (choose)="bookSeat($event)" />
+              } @empty {
+                <p class="text-muted">This library hasn't published plans yet. Contact them for pricing.</p>
+              }
+            </div>
+          }
+        </section>
+
+        <section id="location" class="block">
+          <h2>Location</h2>
+          <p class="text-muted">
+            {{ lib.address.line1 }}, {{ lib.address.area }}, {{ lib.address.city }}, {{ lib.address.state }} {{ lib.address.pincode }}
+          </p>
+          <app-map-view [markers]="markers()" [selectedId]="lib.id" height="280px" />
+          <a class="btn btn--outline btn--sm mt-4" [href]="directionsUrl()" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">directions</span>Get directions
+          </a>
+        </section>
+
+        <section id="reviews" class="block">
+          <app-library-reviews [libraryId]="lib.id" />
+        </section>
+      </div>
+
+      <aside class="side">
+        <div class="card book">
+          <p class="book__price">{{ lib.pricePerMonth | inr }}<small>/month</small></p>
+          <p class="text-muted text-sm">Day pass from {{ lib.pricePerDay | inr }}</p>
+
+          <div class="seats">
+            <div class="seats__row">
+              <span>Seats available</span>
+              <strong>{{ lib.availableSeats }} / {{ lib.totalSeats }}</strong>
+            </div>
+            <span
+              class="seats__bar"
+              role="progressbar"
+              [attr.aria-valuenow]="occupancy()"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-label="Occupancy"
+            >
+              <span [style.width.%]="occupancy()" [class.is-full]="occupancy() >= 90"></span>
+            </span>
+            <small>{{ occupancy() }}% occupied right now</small>
+          </div>
+
+          <p class="book__hours"><span class="icon" aria-hidden="true">schedule</span>Today: {{ todayHours() }}</p>
+
+          @if (lib.availableSeats > 0) {
+            <button type="button" class="btn btn--primary btn--lg btn--block" (click)="bookSeat()">
+              <span class="icon" aria-hidden="true">event_seat</span>Book a seat
+            </button>
+          } @else {
+            <button type="button" class="btn btn--secondary btn--lg btn--block" disabled>Fully booked today</button>
+          }
+          <button type="button" class="btn btn--outline btn--block" (click)="scrollTo('plans')">Compare plans</button>
+
+          <div class="contact">
+            <a [href]="'tel:+91' + lib.phone"><span class="icon" aria-hidden="true">call</span>Call</a>
+            <a [href]="whatsappUrl()" target="_blank" rel="noopener"><span class="icon" aria-hidden="true">chat</span>WhatsApp</a>
+            <a [href]="'mailto:' + lib.email"><span class="icon" aria-hidden="true">mail</span>Email</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    @if ((nearby.data() ?? []).length) {
+      <section class="similar">
+        <h2>Other libraries nearby</h2>
+        <div class="grid grid--cards">
+          @for (n of nearby.data() ?? []; track n.id) {
+            <app-library-card
+              [library]="n"
+              [saved]="isSavedId(n.id)"
+              (viewDetails)="openLibrary($event)"
+              (toggleSave)="toggleSave($event)"
+            />
+          }
+        </div>
+      </section>
+    }
+  </div>
+
+  <div class="mobile-bar">
+    <div>
+      <strong>{{ lib.pricePerMonth | inr }}</strong><small>/month</small>
+      <span>{{ lib.availableSeats }} seats free</span>
+    </div>
+    <button type="button" class="btn btn--primary" (click)="bookSeat()" [disabled]="lib.availableSeats === 0">Book a seat</button>
+  </div>
+} @else {
+  <app-loader variant="page" label="Loading library…" />
+}

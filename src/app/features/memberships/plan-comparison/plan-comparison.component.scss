@@ -1,0 +1,28 @@
+@use 'mixins' as *;
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  .form-field { flex: 1 1 280px; max-width: 420px; }
+}
+
+.compare__scroll { overflow-x: auto; }
+
+.compare__table {
+  min-width: 640px;
+  th, td { text-align: center; vertical-align: middle; }
+  thead th { padding-top: var(--space-4); strong { display: block; margin-top: 4px; color: var(--color-secondary); font-size: 0.95rem; } }
+  tbody th, tfoot th { position: sticky; left: 0; z-index: 1; background: var(--color-surface); color: var(--color-text-muted); font-weight: 600; text-align: left; }
+  .is-popular { background: var(--color-primary-soft); }
+  s { display: block; font-size: 0.78rem; }
+}
+
+.compare__corner { position: sticky; left: 0; z-index: 1; background: var(--color-surface); text-align: left !important; }
+
+.price { color: var(--color-secondary); font-size: 1.1rem; font-weight: 700; }
+.yes { color: var(--color-success); }
+.no { color: var(--color-text-subtle); }

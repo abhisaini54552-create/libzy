@@ -1,0 +1,22 @@
+:host { display: block; margin-bottom: var(--space-6); }
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.page-header__text {
+  min-width: 0;
+  h1 { margin: 0; font-size: clamp(1.4rem, 1vw + 1rem, 1.75rem); letter-spacing: -0.025em; }
+  p { margin: var(--space-1) 0 0; color: var(--color-text-muted); }
+}
+
+.page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  &:empty { display: none; }
+}

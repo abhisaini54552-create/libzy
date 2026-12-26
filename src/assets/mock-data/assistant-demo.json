@@ -1,0 +1,63 @@
+{
+  "suggested": [
+    { "icon": "calendar_month", "text": "How do I make a realistic study timetable?" },
+    { "icon": "psychology", "text": "How can I stay focused for long hours in the library?" },
+    { "icon": "replay", "text": "What is the best way to revise so I don't forget?" },
+    { "icon": "quiz", "text": "How should I use mock tests and previous year papers?" },
+    { "icon": "edit_note", "text": "How do I make notes that are quick to revise?" },
+    { "icon": "self_improvement", "text": "I feel stressed and burnt out. What should I do?" }
+  ],
+  "topics": [
+    {
+      "id": "timetable",
+      "keywords": ["timetable", "time table", "schedule", "routine", "plan my", "planner", "hours per day", "how many hours"],
+      "answer": "## Building a timetable you can keep\n\n1. **Start from your real day.** Block out sleep, meals, travel and classes first; only the hours left are study hours.\n2. **Study in 60–90 minute blocks** with a 10–15 minute break between them.\n3. **Put your hardest subject in your most alert block** (for most people, the morning).\n4. **Mix subjects** so you don't study the same one for more than two blocks in a row.\n5. **Keep one lighter day a week** for revision and catching up.\n\nAim for consistency over long days: 6 focused hours every day beats 12 hours twice a week.\n\nTip: the **Study planner** in this app can build a weekly timetable from your subjects and daily hours."
+    },
+    {
+      "id": "focus",
+      "keywords": ["focus", "concentrat", "distract", "phone", "mobile", "attention", "sleepy in library"],
+      "answer": "## Staying focused in the library\n\n- **Phone out of reach.** Keep it in your bag or locker on silent; check it only during breaks.\n- **Decide the task before you sit down**, e.g. \"finish 2 chapters of Polity and 30 MCQs\", not just \"study Polity\".\n- **Use a timer.** Work for 50 minutes, then take a 10-minute break away from your desk.\n- **Keep your desk minimal:** one book, one notebook, water.\n- **Pick the same seat and slot daily.** A fixed routine makes it easier to get started.\n\nIf your mind keeps drifting, switch to active work (solving questions or writing answers) instead of re-reading."
+    },
+    {
+      "id": "revision",
+      "keywords": ["revis", "revise", "forget", "remember", "memor", "retain", "recall"],
+      "answer": "## Revising so it sticks\n\nUse **spaced repetition**: revisit a topic at increasing gaps instead of reading it many times in one go.\n\n1. **Same day:** a 10-minute review of what you studied.\n2. **After 1 day, 1 week and 1 month:** short reviews of the same topic.\n3. **Test yourself** each time: close the book and write down what you remember, then check.\n\nActive recall (answering questions, explaining aloud, solving MCQs) is far more effective than re-reading or highlighting."
+    },
+    {
+      "id": "breaks",
+      "keywords": ["pomodoro", "break", "tired", "long hours", "fatigue", "exhaust", "stamina"],
+      "answer": "## Study blocks and breaks\n\n- Try **50 minutes of study + 10 minutes of break**, or 25 + 5 if you are building the habit.\n- After 3–4 blocks, take a **longer 30-minute break** and eat something light.\n- During breaks, **stand up, walk, drink water**. Scrolling on your phone doesn't rest your brain.\n- Stop for the day when your accuracy drops; tired hours add little."
+    },
+    {
+      "id": "mocks",
+      "keywords": ["mock", "test series", "previous year", "pyq", "practice paper", "practice test", "question paper"],
+      "answer": "## Getting the most from mock tests\n\n1. **Start previous year papers early** to understand what is actually asked.\n2. **Take full-length mocks in exam conditions:** same time of day, strict timer, no breaks.\n3. **Spend as long analysing a mock as taking it.** For every wrong or guessed answer, note *why*: concept gap, silly mistake or time pressure.\n4. **Keep an error notebook** and revise it before the next mock.\n5. Track your scores, but focus on reducing repeated mistakes."
+    },
+    {
+      "id": "notes",
+      "keywords": ["note", "notes", "note-making", "short notes"],
+      "answer": "## Notes that are quick to revise\n\n- **Make notes after understanding**, not while reading for the first time.\n- **Keep them short:** keywords, flowcharts, tables and diagrams instead of full sentences.\n- **One topic per page** so you can add updates later.\n- Use **margins for questions** you got wrong in tests.\n- Aim for notes you can revise in a fraction of the time the full chapter takes."
+    },
+    {
+      "id": "stress",
+      "keywords": ["stress", "anxi", "burnout", "burnt out", "burned out", "motivat", "demotivat", "depress", "overwhelm", "give up", "pressure"],
+      "answer": "## When preparation feels heavy\n\nLong preparation is hard, and feeling this way is common.\n\n- **Shrink the goal** to today's 2–3 tasks only.\n- **Protect sleep, food and some movement** every day; they directly affect focus and memory.\n- **Take one evening off each week** without guilt.\n- **Talk to someone** you trust: a friend, family member or mentor.\n\nIf you feel overwhelmed for days at a time, please reach out for support. In India you can call **Tele-MANAS at 14416** (free, 24×7)."
+    },
+    {
+      "id": "current-affairs",
+      "keywords": ["current affairs", "newspaper", "news", "editorial"],
+      "answer": "## A daily current affairs routine\n\n- **Fix a 45–60 minute slot** daily, ideally at the same time.\n- **Read one good newspaper** and skip what isn't exam-relevant.\n- **Note issues, not just news:** background, current development, and the points for and against.\n- **Revise weekly**, and use a reliable monthly compilation for final revision."
+    },
+    {
+      "id": "library",
+      "keywords": ["which library", "choose library", "best library", "library near", "seat", "reading room", "study hall"],
+      "answer": "## Choosing a study library\n\nLook for:\n\n- **A short commute**, ideally under 20–25 minutes\n- **A silent zone** and strict rules about phone calls\n- **AC, power backup and Wi-Fi**, if you study long hours\n- **Comfortable desks and good lighting**\n- **Flexible plans**: try a day pass before buying a monthly plan\n\nOpen **Library matches** to rank libraries near you by budget, distance and facilities."
+    },
+    {
+      "id": "sleep",
+      "keywords": ["sleep", "night", "early morning", "wake up", "all-nighter"],
+      "answer": "## Sleep and study\n\n- Most adults need about **7–8 hours of sleep**; memory consolidation happens during sleep.\n- **Avoid all-nighters** before tests; they usually lower recall.\n- **Keep fixed sleep and wake times**, even on weekends.\n- Choose a slot that suits your rhythm. Morning and evening library slots both work if you are consistent."
+    }
+  ],
+  "fallback": "I'm running in **demo mode**, so I can't answer open questions yet. Replies here are prewritten study tips, not generated by an AI model.\n\nI can help with topics like:\n\n- Making a study timetable\n- Staying focused and taking breaks\n- Revision and remembering what you study\n- Mock tests and previous year papers\n- Note-making\n- Handling stress\n\nOnce the Libzy AI service is connected, this chat will answer any study question."
+}

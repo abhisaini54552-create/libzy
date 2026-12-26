@@ -1,0 +1,127 @@
+@if (booking.error(); as error) {
+  <app-empty-state icon="receipt_long" tone="danger" title="Booking not found" [message]="error">
+    <a routerLink="/student/bookings" class="btn btn--primary">My bookings</a>
+  </app-empty-state>
+} @else if (booking.data(); as b) {
+  <a class="back-link" [routerLink]="['/student/bookings', b.id]"><span class="icon" aria-hidden="true">arrow_back</span>Booking {{ b.code }}</a>
+  <app-page-header title="Checkout" subtitle="Complete the payment to confirm your seat." />
+
+  @if (b.status !== 'pending_payment') {
+    <app-empty-state icon="task_alt" title="Nothing to pay" message="This booking does not need a payment.">
+      <a [routerLink]="['/student/bookings', b.id]" class="btn btn--primary">View booking</a>
+    </app-empty-state>
+  } @else {
+    <div class="layout">
+      <section class="panel">
+        <div class="panel__head">
+          <h2>Payment method</h2>
+          <span class="secure"><span class="icon" aria-hidden="true">lock</span>Secure payment</span>
+        </div>
+        <div class="panel__body">
+          @if (hosted) {
+            <p class="text-muted">You will complete the payment in the secure Razorpay window, using UPI, cards, net banking or wallets.</p>
+          } @else {
+            <div class="methods" role="tablist" aria-label="Payment method">
+              @for (m of methods; track m.id) {
+                <button type="button" role="tab" class="method" [class.is-active]="method() === m.id" [attr.aria-selected]="method() === m.id" (click)="method.set(m.id)">
+                  <span class="icon" aria-hidden="true">{{ m.icon }}</span>
+                  <strong>{{ m.label }}</strong>
+                  <small>{{ m.hint }}</small>
+                </button>
+              }
+            </div>
+
+            @switch (method()) {
+                @case ('upi') {
+                  <form class="form-field" [formGroup]="upiForm" (ngSubmit)="pay()" novalidate>
+                    <label class="form-label" for="pay-vpa">UPI ID</label>
+                    <div class="input-group">
+                      <span class="icon" aria-hidden="true">alternate_email</span>
+                      <input id="pay-vpa" class="form-control" formControlName="vpa" placeholder="yourname@okaxis" autocomplete="off" inputmode="email" />
+                    </div>
+                    <app-field-error [control]="upiForm.controls.vpa" label="UPI ID" />
+                    <span class="form-hint">You'll get a collect request in your UPI app.</span>
+                  </form>
+                }
+                @case ('card') {
+                  <form class="form-grid" [formGroup]="cardForm" (ngSubmit)="pay()" novalidate>
+                    <div class="form-field">
+                      <label class="form-label" for="pay-number">Card number</label>
+                      <div class="input-group">
+                        <span class="icon" aria-hidden="true">credit_card</span>
+                        <input id="pay-number" class="form-control" formControlName="number" (input)="formatCardNumber()" placeholder="1234 5678 9012 3456" autocomplete="cc-number" inputmode="numeric" maxlength="23" />
+                      </div>
+                      <app-field-error [control]="cardForm.controls.number" label="Card number" />
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="pay-name">Name on card</label>
+                      <input id="pay-name" class="form-control" formControlName="name" autocomplete="cc-name" />
+                      <app-field-error [control]="cardForm.controls.name" label="Name on card" />
+                    </div>
+                    <div class="form-grid form-grid--2">
+                      <div class="form-field">
+                        <label class="form-label" for="pay-expiry">Expiry</label>
+                        <input id="pay-expiry" class="form-control" formControlName="expiry" (input)="formatExpiry()" placeholder="MM/YY" autocomplete="cc-exp" inputmode="numeric" maxlength="5" />
+                        <app-field-error [control]="cardForm.controls.expiry" label="Expiry" />
+                      </div>
+                      <div class="form-field">
+                        <label class="form-label" for="pay-cvv">CVV</label>
+                        <input id="pay-cvv" class="form-control" type="password" formControlName="cvv" placeholder="•••" autocomplete="cc-csc" inputmode="numeric" maxlength="4" />
+                        <app-field-error [control]="cardForm.controls.cvv" label="CVV" />
+                      </div>
+                    </div>
+                    <button type="submit" hidden>Pay</button>
+                  </form>
+                }
+                @case ('netbanking') {
+                  <form class="form-field" [formGroup]="bankForm" (ngSubmit)="pay()" novalidate>
+                    <label class="form-label" for="pay-bank">Your bank</label>
+                    <select id="pay-bank" class="form-control" formControlName="bank">
+                      <option value="" disabled>Select a bank</option>
+                      @for (bank of banks; track bank) {
+                        <option [value]="bank">{{ bank }}</option>
+                      }
+                    </select>
+                    <app-field-error [control]="bankForm.controls.bank" label="Bank" />
+                    <span class="form-hint">You'll be redirected to your bank's secure login.</span>
+                  </form>
+                }
+            }
+
+            @if (showDemoHints) {
+              <div class="alert alert--info mt-6">
+                <span class="icon" aria-hidden="true">science</span>
+                <div>
+                  <strong>Demo mode</strong> — no real money is charged. Any valid UPI ID or card (e.g. 4111 1111 1111 1111) succeeds.
+                  To see a failure, use <code>{{ failureTriggers.upi }}</code> or a card ending in <code>{{ failureTriggers.cardSuffix }}</code> (e.g. 4000 0000 0000 0002).
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </section>
+
+      <aside class="panel summary">
+        <div class="panel__head"><h2>Order summary</h2></div>
+        <div class="panel__body">
+          <div class="summary__lib">
+            <strong>{{ b.libraryName }}</strong>
+            <small>{{ b.planName }} · Seat {{ b.seatLabel }} ({{ categoryMeta[b.seatCategory].label }})</small>
+            <small>{{ b.startDate | dateRange: b.endDate }} · {{ slotMeta[b.slot].label }}</small>
+          </div>
+          <app-price-breakdown [price]="b.price" [slot]="b.slot" [category]="b.seatCategory" />
+          <button type="button" class="btn btn--primary btn--lg btn--block mt-6" [disabled]="processing()" (click)="pay()">
+            @if (processing()) {
+              <span class="btn__spinner" aria-hidden="true"></span>Processing payment…
+            } @else {
+              <span class="icon" aria-hidden="true">lock</span>Pay {{ b.price.total | inr }}
+            }
+          </button>
+          <p class="fine-print">By paying you agree to the library's rules. Free cancellation until the day before your start date.</p>
+        </div>
+      </aside>
+    </div>
+  }
+} @else {
+  <app-loader variant="page" label="Loading checkout…" />
+}

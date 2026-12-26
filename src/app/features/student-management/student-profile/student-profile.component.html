@@ -1,0 +1,242 @@
+<a routerLink="/owner/students" class="back-link"><span class="icon" aria-hidden="true">arrow_back</span>All students</a>
+
+@if (workspace.loading()) {
+  <app-loader label="Loading student…" />
+} @else if (workspace.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load this student" [message]="error">
+    <button type="button" class="btn btn--primary" (click)="workspace.reload()">Try again</button>
+  </app-empty-state>
+} @else if (student(); as s) {
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="hero mb-6" appReveal>
+    <span class="hero__avatar" aria-hidden="true">{{ s.user.name | initials }}</span>
+    <div class="hero__main">
+      <div class="hero__title">
+        <h1>{{ s.user.name }}</h1>
+        <span class="badge badge--{{ statusMeta[s.status].tone }}">{{ statusMeta[s.status].label }}</span>
+      </div>
+      <p>Student since {{ s.user.createdAt | isoDate }}</p>
+      <ul class="hero__facts">
+        <li><span class="icon" aria-hidden="true">call</span><span class="sr-only">Mobile:</span>+91 {{ s.user.phone }}</li>
+        <li><span class="icon" aria-hidden="true">mail</span><span class="sr-only">Email:</span><span class="truncate">{{ s.user.email }}</span></li>
+        <li><span class="icon" aria-hidden="true">location_on</span><span class="sr-only">City:</span>{{ s.user.city }}</li>
+        @if (s.user.preferences?.targetExam; as exam) {
+          <li><span class="icon" aria-hidden="true">school</span>Preparing for {{ exam }}</li>
+        }
+      </ul>
+    </div>
+    <div class="hero__actions">
+      <a class="btn hero__btn" [href]="'tel:+91' + s.user.phone"><span class="icon" aria-hidden="true">call</span>Call</a>
+      <a class="btn hero__btn" [href]="'mailto:' + s.user.email"><span class="icon" aria-hidden="true">mail</span>Email</a>
+      <button type="button" class="btn hero__btn hero__btn--solid" (click)="exportHistory()"><span class="icon" aria-hidden="true">download</span>Export payments</button>
+    </div>
+  </header>
+
+  <section class="stats mb-6" aria-label="Key numbers">
+    @for (stat of stats(); track stat.label) {
+      <article class="stat card card--padded card--interactive" appReveal [revealDelay]="$index * 80">
+        <span class="tone-tile" [attr.data-tone]="stat.tone"><span class="icon" aria-hidden="true">{{ stat.icon }}</span></span>
+        <div>
+          <small>{{ stat.label }}</small>
+          <strong [appCountUp]="stat.value" [countPrefix]="stat.prefix ?? ''"></strong>
+          <span>{{ stat.caption }}</span>
+        </div>
+      </article>
+    }
+  </section>
+
+  <div class="split mb-6">
+    <section class="card card--padded membership" appReveal>
+      <span class="eyebrow">Membership</span>
+      @if (s.currentMembership; as m) {
+        <div class="plan">
+          <div class="ring" role="img" [attr.aria-label]="daysLeft() + ' days left'">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" />
+              <circle class="ring__value" cx="60" cy="60" r="52" pathLength="100" [style.stroke-dashoffset]="membershipUsed()" />
+            </svg>
+            <span aria-hidden="true"><strong>{{ daysLeft() }}</strong>days left</span>
+          </div>
+          <div class="plan__text">
+            <h2>{{ m.planName }}</h2>
+            <p>{{ m.libraryName }}</p>
+            <ul>
+              <li><span class="icon" aria-hidden="true">chair</span>Seat {{ m.seatLabel }} · {{ slotMeta[m.slot].label }}</li>
+              <li><span class="icon" aria-hidden="true">date_range</span>{{ m.startDate | dateRange: m.endDate }}</li>
+            </ul>
+          </div>
+        </div>
+      } @else {
+        <h2>No membership running today</h2>
+        <p class="text-muted">Invite {{ firstName() }} to pick a plan and reserve a regular seat.</p>
+      }
+      <a class="btn btn--primary btn--block" [href]="messageLink()" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">chat</span>{{ s.currentMembership ? 'Send WhatsApp reminder' : 'Invite on WhatsApp' }}
+      </a>
+    </section>
+
+    <section class="card card--padded" appReveal [revealDelay]="100">
+      <span class="eyebrow">Suggested next steps</span>
+      <ul class="steps">
+        @for (step of nextSteps(); track step.title) {
+          <li>
+            <span class="tone-tile" [attr.data-tone]="step.tone"><span class="icon" aria-hidden="true">{{ step.icon }}</span></span>
+            <div><strong>{{ step.title }}</strong><p>{{ step.detail }}</p></div>
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+
+  <div class="tab-list mb-4" role="group" aria-label="History">
+    <button type="button" [class.is-active]="tab() === 'bookings'" [attr.aria-pressed]="tab() === 'bookings'" (click)="selectTab('bookings')">Bookings <span class="tab-count">{{ bookings().length }}</span></button>
+    <button type="button" [class.is-active]="tab() === 'payments'" [attr.aria-pressed]="tab() === 'payments'" (click)="selectTab('payments')">Payments <span class="tab-count">{{ payments().length }}</span></button>
+    <button type="button" [class.is-active]="tab() === 'memberships'" [attr.aria-pressed]="tab() === 'memberships'" (click)="selectTab('memberships')">Memberships <span class="tab-count">{{ memberships().length }}</span></button>
+  </div>
+
+  <section class="panel mb-6" appReveal>
+    <div class="panel__body panel__body--flush table-responsive">
+      @switch (tab()) {
+        @case ('payments') {
+          @if (payments().length) {
+            <table class="table table--stack">
+              <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Method</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Receipt</th></tr></thead>
+              <tbody>
+                @for (p of payments(); track p.id) {
+                  <tr>
+                    <td data-label="Date">{{ p.createdAt | isoDate }}</td>
+                    <td data-label="Description" class="wrap">{{ p.description }}</td>
+                    <td data-label="Method">{{ p.methodLabel }}</td>
+                    <td data-label="Amount">{{ p.amount | inr }}</td>
+                    <td data-label="Status"><span class="badge badge--{{ paymentMeta[p.status].tone }}">{{ paymentMeta[p.status].label }}</span></td>
+                    <td data-label="Receipt">
+                      @if (canViewReceipt(p)) {
+                        <button type="button" class="btn btn--outline btn--sm" (click)="openReceipt(p)">Review / PDF</button>
+                      } @else {
+                        <span class="text-muted">Unavailable</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          } @else {
+            <app-empty-state icon="receipt_long" title="No payments" message="Payments by this student will appear here." />
+          }
+        }
+        @case ('memberships') {
+          @if (memberships().length) {
+            <table class="table table--stack">
+              <thead><tr><th scope="col">Plan</th><th scope="col">Library</th><th scope="col">Seat</th><th scope="col">Period</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                @for (m of memberships(); track m.id) {
+                  <tr>
+                    <td data-label="Plan">{{ m.planName }}</td>
+                    <td data-label="Library">{{ m.libraryName }}</td>
+                    <td data-label="Seat">{{ m.seatLabel }} · {{ slotMeta[m.slot].label }}</td>
+                    <td data-label="Period">{{ m.startDate | dateRange: m.endDate }}</td>
+                    <td data-label="Status" class="capitalize">{{ m.status }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          } @else {
+            <app-empty-state icon="workspace_premium" title="No memberships" message="This student has only bought day or week passes." />
+          }
+        }
+        @default {
+          @if (bookings().length) {
+            <table class="table table--stack">
+              <thead><tr><th scope="col">Booking</th><th scope="col">Library</th><th scope="col">Seat</th><th scope="col">Dates</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                @for (b of bookings(); track b.id) {
+                  <tr>
+                    <td data-label="Booking"><code>{{ b.code }}</code></td>
+                    <td data-label="Library">{{ b.libraryName }}</td>
+                    <td data-label="Seat">{{ b.seatLabel }} · {{ slotMeta[b.slot].label }}</td>
+                    <td data-label="Dates">{{ b.startDate | dateRange: b.endDate }}</td>
+                    <td data-label="Amount">{{ b.price.total | inr }}</td>
+                    <td data-label="Status"><span class="badge badge--{{ bookingMeta[b.status].tone }}">{{ bookingMeta[b.status].label }}</span></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          } @else {
+            <app-empty-state icon="event_seat" title="No bookings" message="This student has no bookings at your libraries." />
+          }
+        }
+      }
+    </div>
+  </section>
+
+  <div class="split mb-6">
+    <section class="panel" appReveal>
+      <div class="panel__head"><h2>Payments, last 6 months</h2></div>
+      <div class="panel__body">
+        @if (hasRecentPayments()) {
+          @defer (on viewport) {
+            <app-chart [config]="paymentChart()" height="300px" [label]="paymentChartLabel()" />
+          } @placeholder {
+            <div class="chart-space"></div>
+          }
+        } @else {
+          <app-empty-state icon="monitoring" title="No recent payments" message="Successful payments from the last 6 months will be charted here." />
+        }
+      </div>
+    </section>
+
+    <section class="panel" appReveal [revealDelay]="100">
+      <div class="panel__head"><h2>Booking habits</h2></div>
+      <div class="panel__body">
+        @if (habits(); as h) {
+          <h3 class="habit-title">Preferred time</h3>
+          @for (row of h.slots; track row.label) {
+            <div class="habit">
+              <span>{{ row.label }}</span><span>{{ row.count }} {{ row.count === 1 ? 'booking' : 'bookings' }}</span>
+              <div class="progress"><span [style.width.%]="row.percent"></span></div>
+            </div>
+          }
+          <h3 class="habit-title">Libraries used</h3>
+          @for (row of h.libraries; track row.label) {
+            <div class="habit">
+              <span>{{ row.label }}</span><span>{{ row.count }} {{ row.count === 1 ? 'booking' : 'bookings' }}</span>
+              <div class="progress progress--accent"><span [style.width.%]="row.percent"></span></div>
+            </div>
+          }
+        } @else {
+          <app-empty-state icon="insights" title="No habits yet" message="Preferred times and libraries appear after the first booking." />
+        }
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" appReveal>
+    <div class="panel__head"><h2>Recent activity</h2></div>
+    <div class="panel__body">
+      <ol class="timeline">
+        @for (item of activity(); track item.id) {
+          <li appReveal [revealDelay]="$index * 60">
+            <span class="tone-tile" [attr.data-tone]="item.tone"><span class="icon" aria-hidden="true">{{ item.icon }}</span></span>
+            <div><strong>{{ item.text }}</strong><time [attr.datetime]="item.at">{{ item.at | isoDate }}</time></div>
+          </li>
+        } @empty {
+          <li class="text-muted">No activity yet.</li>
+        }
+      </ol>
+    </div>
+  </section>
+} @else {
+  <app-empty-state icon="person_search" title="Student not found" message="This student has no bookings at your libraries, or the link is wrong.">
+    <a routerLink="/owner/students" class="btn btn--primary">Back to students</a>
+  </app-empty-state>
+}
+
+@if (receiptId(); as id) {
+  <div class="receipt-modal" role="dialog" aria-modal="true" aria-label="Payment receipt" (keydown.escape)="closeReceipt()">
+    <button class="receipt-modal__backdrop" type="button" aria-label="Close receipt preview" (click)="closeReceipt()"></button>
+    <div class="receipt-modal__content card">
+      <app-invoice [paymentId]="id" [inline]="true" (closed)="closeReceipt()" />
+    </div>
+  </div>
+}

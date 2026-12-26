@@ -1,0 +1,44 @@
+@use 'mixins' as *;
+
+.footer {
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.footer__grid {
+  display: grid;
+  gap: var(--space-8);
+  @include up(md) { grid-template-columns: 2fr 1fr 1fr 1fr 1.4fr; }
+}
+
+.footer__brand p {
+  max-width: 340px;
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 0.9rem;
+
+  h4 { margin-bottom: var(--space-2); font-size: 0.875rem; }
+  a, span { color: var(--color-text-muted); overflow-wrap: anywhere; }
+  a:hover { color: var(--color-primary); }
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-12);
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-subtle);
+  font-size: 0.8125rem;
+}

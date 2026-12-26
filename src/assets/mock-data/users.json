@@ -1,0 +1,536 @@
+[
+  {
+    "id": "u-student-001",
+    "name": "Aarav Sharma",
+    "email": "student@smartlibrary.in",
+    "password": "Student@123",
+    "phone": "9826012345",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "2026-07-14T10:30:00+05:30"
+  },
+  {
+    "id": "u-owner-001",
+    "name": "Priya Jain",
+    "email": "owner@smartlibrary.in",
+    "password": "Owner@123",
+    "phone": "9425098765",
+    "role": "owner",
+    "city": "Indore",
+    "createdAt": "2026-03-02T09:00:00+05:30"
+  },
+  {
+    "id": "u-admin-001",
+    "name": "Rohit Verma",
+    "email": "admin@smartlibrary.in",
+    "password": "Admin@123",
+    "phone": "9300011122",
+    "role": "admin",
+    "city": "Indore",
+    "createdAt": "2025-11-20T11:15:00+05:30"
+  },
+  {
+    "id": "u-student-002",
+    "name": "Ananya Patel",
+    "email": "ananya.patel2@example.com",
+    "password": "Student@123",
+    "phone": "9700000000",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-92d",
+    "preferences": {
+      "targetExam": "MPPSC",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-003",
+    "name": "Rohan Agrawal",
+    "email": "rohan.agrawal3@example.com",
+    "password": "Student@123",
+    "phone": "9700007919",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-56d",
+    "preferences": {
+      "targetExam": "UPSC CSE",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-004",
+    "name": "Ishita Gupta",
+    "email": "ishita.gupta4@example.com",
+    "password": "Student@123",
+    "phone": "9700015838",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-183d",
+    "preferences": {
+      "targetExam": "SSC CGL",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-005",
+    "name": "Kabir Malviya",
+    "email": "kabir.malviya5@example.com",
+    "password": "Student@123",
+    "phone": "9700023757",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-255d",
+    "preferences": {
+      "targetExam": "Banking (IBPS / SBI)",
+      "preferredSlot": "morning"
+    }
+  },
+  {
+    "id": "u-student-006",
+    "name": "Sneha Mishra",
+    "email": "sneha.mishra6@example.com",
+    "password": "Student@123",
+    "phone": "9700031676",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-215d",
+    "preferences": {
+      "targetExam": "NEET",
+      "preferredSlot": "evening"
+    }
+  },
+  {
+    "id": "u-student-007",
+    "name": "Aditya Thakur",
+    "email": "aditya.thakur7@example.com",
+    "password": "Student@123",
+    "phone": "9700039595",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-184d",
+    "preferences": {
+      "targetExam": "JEE",
+      "preferredSlot": "afternoon"
+    }
+  },
+  {
+    "id": "u-student-008",
+    "name": "Pooja Tiwari",
+    "email": "pooja.tiwari8@example.com",
+    "password": "Student@123",
+    "phone": "9700047514",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-208d",
+    "preferences": {
+      "targetExam": "CA",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-009",
+    "name": "Vikram Sharma",
+    "email": "vikram.sharma9@example.com",
+    "password": "Student@123",
+    "phone": "9700055433",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-104d",
+    "preferences": {
+      "targetExam": "MPPSC",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-010",
+    "name": "Neha Joshi",
+    "email": "neha.joshi10@example.com",
+    "password": "Student@123",
+    "phone": "9700063352",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-181d",
+    "preferences": {
+      "targetExam": "UPSC CSE",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-011",
+    "name": "Harsh Solanki",
+    "email": "harsh.solanki11@example.com",
+    "password": "Student@123",
+    "phone": "9700071271",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-182d",
+    "preferences": {
+      "targetExam": "SSC CGL",
+      "preferredSlot": "morning"
+    }
+  },
+  {
+    "id": "u-student-012",
+    "name": "Kritika Raghuwanshi",
+    "email": "kritika.raghuwanshi12@example.com",
+    "password": "Student@123",
+    "phone": "9700079190",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-49d",
+    "preferences": {
+      "targetExam": "Banking (IBPS / SBI)",
+      "preferredSlot": "evening"
+    }
+  },
+  {
+    "id": "u-student-013",
+    "name": "Yash Rathore",
+    "email": "yash.rathore13@example.com",
+    "password": "Student@123",
+    "phone": "9700087109",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-42d",
+    "preferences": {
+      "targetExam": "NEET",
+      "preferredSlot": "afternoon"
+    }
+  },
+  {
+    "id": "u-student-014",
+    "name": "Simran Pandey",
+    "email": "simran.pandey14@example.com",
+    "password": "Student@123",
+    "phone": "9700095028",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-65d",
+    "preferences": {
+      "targetExam": "JEE",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-015",
+    "name": "Arjun Verma",
+    "email": "arjun.verma15@example.com",
+    "password": "Student@123",
+    "phone": "9700102947",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-90d",
+    "preferences": {
+      "targetExam": "CA",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-016",
+    "name": "Tanvi Dubey",
+    "email": "tanvi.dubey16@example.com",
+    "password": "Student@123",
+    "phone": "9700110866",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-88d",
+    "preferences": {
+      "targetExam": "MPPSC",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-017",
+    "name": "Nikhil Jain",
+    "email": "nikhil.jain17@example.com",
+    "password": "Student@123",
+    "phone": "9700118785",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-114d",
+    "preferences": {
+      "targetExam": "UPSC CSE",
+      "preferredSlot": "morning"
+    }
+  },
+  {
+    "id": "u-student-018",
+    "name": "Riya Choudhary",
+    "email": "riya.choudhary18@example.com",
+    "password": "Student@123",
+    "phone": "9700126704",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-43d",
+    "preferences": {
+      "targetExam": "SSC CGL",
+      "preferredSlot": "evening"
+    }
+  },
+  {
+    "id": "u-student-019",
+    "name": "Saurabh Yadav",
+    "email": "saurabh.yadav19@example.com",
+    "password": "Student@123",
+    "phone": "9700134623",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-47d",
+    "preferences": {
+      "targetExam": "Banking (IBPS / SBI)",
+      "preferredSlot": "afternoon"
+    }
+  },
+  {
+    "id": "u-student-020",
+    "name": "Megha Patel",
+    "email": "megha.patel20@example.com",
+    "password": "Student@123",
+    "phone": "9700142542",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-233d",
+    "preferences": {
+      "targetExam": "NEET",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-021",
+    "name": "Pranav Agrawal",
+    "email": "pranav.agrawal21@example.com",
+    "password": "Student@123",
+    "phone": "9700150461",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-110d",
+    "preferences": {
+      "targetExam": "JEE",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-022",
+    "name": "Shruti Gupta",
+    "email": "shruti.gupta22@example.com",
+    "password": "Student@123",
+    "phone": "9700158380",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-221d",
+    "preferences": {
+      "targetExam": "CA",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-023",
+    "name": "Devansh Malviya",
+    "email": "devansh.malviya23@example.com",
+    "password": "Student@123",
+    "phone": "9700166299",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-84d",
+    "preferences": {
+      "targetExam": "MPPSC",
+      "preferredSlot": "morning"
+    }
+  },
+  {
+    "id": "u-student-024",
+    "name": "Aditi Mishra",
+    "email": "aditi.mishra24@example.com",
+    "password": "Student@123",
+    "phone": "9700174218",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-228d",
+    "preferences": {
+      "targetExam": "UPSC CSE",
+      "preferredSlot": "evening"
+    }
+  },
+  {
+    "id": "u-student-025",
+    "name": "Manish Thakur",
+    "email": "manish.thakur25@example.com",
+    "password": "Student@123",
+    "phone": "9700182137",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-110d",
+    "preferences": {
+      "targetExam": "SSC CGL",
+      "preferredSlot": "afternoon"
+    }
+  },
+  {
+    "id": "u-student-026",
+    "name": "Nandini Tiwari",
+    "email": "nandini.tiwari26@example.com",
+    "password": "Student@123",
+    "phone": "9700190056",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-211d",
+    "preferences": {
+      "targetExam": "Banking (IBPS / SBI)",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-027",
+    "name": "Rahul Sharma",
+    "email": "rahul.sharma27@example.com",
+    "password": "Student@123",
+    "phone": "9700197975",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-114d",
+    "preferences": {
+      "targetExam": "NEET",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-028",
+    "name": "Payal Joshi",
+    "email": "payal.joshi28@example.com",
+    "password": "Student@123",
+    "phone": "9700205894",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-243d",
+    "preferences": {
+      "targetExam": "JEE",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-029",
+    "name": "Akash Solanki",
+    "email": "akash.solanki29@example.com",
+    "password": "Student@123",
+    "phone": "9700213813",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-143d",
+    "preferences": {
+      "targetExam": "CA",
+      "preferredSlot": "morning"
+    }
+  },
+  {
+    "id": "u-student-030",
+    "name": "Divya Raghuwanshi",
+    "email": "divya.raghuwanshi30@example.com",
+    "password": "Student@123",
+    "phone": "9700221732",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-128d",
+    "preferences": {
+      "targetExam": "MPPSC",
+      "preferredSlot": "evening"
+    }
+  },
+  {
+    "id": "u-student-031",
+    "name": "Siddharth Rathore",
+    "email": "siddharth.rathore31@example.com",
+    "password": "Student@123",
+    "phone": "9700229651",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-87d",
+    "preferences": {
+      "targetExam": "UPSC CSE",
+      "preferredSlot": "afternoon"
+    }
+  },
+  {
+    "id": "u-student-032",
+    "name": "Komal Pandey",
+    "email": "komal.pandey32@example.com",
+    "password": "Student@123",
+    "phone": "9700237570",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-55d",
+    "preferences": {
+      "targetExam": "SSC CGL",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-033",
+    "name": "Varun Verma",
+    "email": "varun.verma33@example.com",
+    "password": "Student@123",
+    "phone": "9700245489",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-235d",
+    "preferences": {
+      "targetExam": "Banking (IBPS / SBI)",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-034",
+    "name": "Bhavna Dubey",
+    "email": "bhavna.dubey34@example.com",
+    "password": "Student@123",
+    "phone": "9700253408",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-99d",
+    "preferences": {
+      "targetExam": "NEET",
+      "preferredSlot": "full-day"
+    }
+  },
+  {
+    "id": "u-student-035",
+    "name": "Gaurav Jain",
+    "email": "gaurav.jain35@example.com",
+    "password": "Student@123",
+    "phone": "9700261327",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-144d",
+    "preferences": {
+      "targetExam": "JEE",
+      "preferredSlot": "morning"
+    }
+  },
+  {
+    "id": "u-student-036",
+    "name": "Swati Choudhary",
+    "email": "swati.choudhary36@example.com",
+    "password": "Student@123",
+    "phone": "9700269246",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-32d",
+    "preferences": {
+      "targetExam": "CA",
+      "preferredSlot": "evening"
+    }
+  },
+  {
+    "id": "u-student-037",
+    "name": "Ankit Yadav",
+    "email": "ankit.yadav37@example.com",
+    "password": "Student@123",
+    "phone": "9700277165",
+    "role": "student",
+    "city": "Indore",
+    "createdAt": "@today-110d",
+    "preferences": {
+      "targetExam": "MPPSC",
+      "preferredSlot": "afternoon"
+    }
+  }
+]

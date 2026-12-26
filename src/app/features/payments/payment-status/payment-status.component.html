@@ -1,0 +1,40 @@
+@if (payment.error(); as error) {
+  <app-empty-state icon="receipt_long" tone="danger" title="Payment not found" [message]="error">
+    <a routerLink="/student/payments" class="btn btn--primary">Payment history</a>
+  </app-empty-state>
+} @else if (payment.data(); as p) {
+  <section class="status card" [class.status--failed]="!succeeded()" role="status">
+    <span class="status__icon"><span class="icon" aria-hidden="true">{{ succeeded() ? 'check_circle' : 'cancel' }}</span></span>
+    @if (succeeded()) {
+      <h1>Payment successful</h1>
+      <p class="status__amount">{{ p.amount | inr }}</p>
+      <p class="text-muted">Your seat is confirmed. A receipt has been added to your notifications.</p>
+    } @else {
+      <h1>Payment failed</h1>
+      <p class="status__amount">{{ p.amount | inr }}</p>
+      <p class="text-muted">{{ p.failureReason || 'The payment could not be completed.' }} No money was deducted; if it was, it will be reversed automatically within 5–7 working days.</p>
+    }
+
+    <dl class="status__details">
+      <div><dt>For</dt><dd>{{ p.description }}</dd></div>
+      <div><dt>Method</dt><dd>{{ p.methodLabel }}</dd></div>
+      <div><dt>Reference</dt><dd>{{ p.gatewayRef }}</dd></div>
+      @if (p.invoiceNumber) {
+        <div><dt>Invoice</dt><dd>{{ p.invoiceNumber }}</dd></div>
+      }
+      <div><dt>Date</dt><dd>{{ p.createdAt | date: 'd MMM y, h:mm a' }}</dd></div>
+    </dl>
+
+    <div class="status__actions">
+      @if (succeeded()) {
+        <a class="btn btn--primary" [routerLink]="['/student/bookings', p.bookingId]" [queryParams]="{ confirmed: 1 }">View booking</a>
+        <a class="btn btn--outline" [routerLink]="['/student/payments', p.id, 'invoice']"><span class="icon" aria-hidden="true">receipt</span>Invoice</a>
+      } @else {
+        <a class="btn btn--primary" [routerLink]="['/student/payments/checkout', p.bookingId]"><span class="icon" aria-hidden="true">refresh</span>Try again</a>
+        <a class="btn btn--outline" [routerLink]="['/student/bookings', p.bookingId]">View booking</a>
+      }
+    </div>
+  </section>
+} @else {
+  <app-loader variant="page" label="Checking payment…" />
+}

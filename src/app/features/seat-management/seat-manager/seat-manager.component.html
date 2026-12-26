@@ -1,0 +1,137 @@
+<app-page-header
+  [title]="isAdmin() ? 'Seat layouts' : 'Seat management'"
+  [subtitle]="isAdmin() ? 'Arrange each library room row by row. Set the number and type of seats to match its floor plan.' : 'Arrange seats, set categories and block seats. Students see changes after you save.'">
+  @if (!isAdmin()) {
+    <a class="btn btn--outline" routerLink="calendar" [queryParams]="{ library: library()?.id }"><span class="icon" aria-hidden="true">calendar_month</span>Booking calendar</a>
+  }
+</app-page-header>
+
+@if (workspace.loading()) {
+  <app-loader [label]="isAdmin() ? 'Loading libraries…' : 'Loading your libraries…'" />
+} @else if (workspace.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load your libraries" [message]="error">
+    <button type="button" class="btn btn--primary" (click)="workspace.reload()">Try again</button>
+  </app-empty-state>
+} @else if (!library()) {
+  @if (isAdmin()) {
+    <app-empty-state icon="event_seat" title="No libraries found" message="There are no library seating layouts to manage yet." />
+  } @else {
+    <app-empty-state icon="event_seat" title="No libraries yet" message="Add a library first, then lay out its seats here.">
+      <a routerLink="/owner/libraries/new" class="btn btn--primary">Add library</a>
+    </app-empty-state>
+  }
+} @else {
+  <div class="toolbar card card--padded mb-4">
+    <div class="form-field">
+      <label class="form-label" for="sm-lib">Library</label>
+      <select id="sm-lib" class="form-control" [value]="library()?.id" (change)="changeLibrary($event)">
+        @for (lib of libraries(); track lib.id) {
+          <option [value]="lib.id">{{ lib.name }}{{ isAdmin() && lib.verificationStatus !== 'approved' ? ' · ' + (lib.verificationStatus ?? 'pending') : '' }}</option>
+        }
+      </select>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="sm-date">Show bookings on</label>
+      <input id="sm-date" class="form-control" type="date" [value]="viewDate()" (change)="onDate($event)" />
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="sm-slot">Slot</label>
+      <select id="sm-slot" class="form-control" [value]="viewSlot()" (change)="onSlot($event)">
+        @for (s of slots; track s.value) { <option [value]="s.value">{{ s.label }}</option> }
+      </select>
+    </div>
+    <div class="toolbar__save">
+      @if (dirty()) {
+        <span class="badge badge--warning">Unsaved changes</span>
+        <button type="button" class="btn btn--ghost btn--sm" (click)="discard()">Discard</button>
+      }
+      <button type="button" class="btn btn--primary" (click)="save()" [disabled]="!dirty() || saving()">
+        @if (saving()) { <span class="btn__spinner" aria-hidden="true"></span> }
+        Save seat plan
+      </button>
+    </div>
+  </div>
+
+  @if (inventory.loading() && !inventory.data()) {
+    <app-loader label="Loading seat plan…" />
+  } @else if (inventory.error(); as error) {
+    <app-empty-state icon="error" tone="danger" title="Couldn't load the seat plan" [message]="error">
+      <button type="button" class="btn btn--primary" (click)="inventory.reload()">Try again</button>
+    </app-empty-state>
+  } @else {
+    <div class="dashboard-grid">
+      <section class="panel">
+        <div class="panel__head">
+          <h2>{{ counts().total }} seats</h2>
+          <span class="text-sm text-muted">{{ counts().occupied }} booked · {{ counts().available }} free · {{ counts().blocked }} blocked</span>
+        </div>
+        <div class="panel__body">
+          @if (displaySeats().length) {
+            <app-seat-map [seats]="displaySeats()" [selectedId]="selectedId()" selectMode="any" (seatSelect)="selectSeat($event)" />
+          } @else {
+            <app-empty-state icon="event_seat" title="No seats" message="Add a row of seats to get started." />
+          }
+        </div>
+      </section>
+
+      <div class="dashboard-stack">
+        @if (selectedSeat(); as seat) {
+          <app-seat-inspector
+            [seat]="seat"
+            [bookings]="selectedBookings()"
+            [studentNames]="studentNames()"
+            [showStudentLinks]="!isAdmin()"
+            (patch)="patchSeat($event)"
+            (remove)="removeSelected($event)"
+            (closed)="selectedId.set(null)"
+          />
+        } @else {
+          <p class="alert alert--info mb-0"><span class="icon" aria-hidden="true">touch_app</span>Select a seat to change its category, block it or see its bookings.</p>
+        }
+
+        <section class="panel">
+          <div class="panel__head"><h2>Add seats</h2></div>
+          <form class="panel__body form-grid" [formGroup]="addForm" (ngSubmit)="addSeatsToPlan()" novalidate>
+            <p class="text-sm text-muted mb-0">Build the room one row at a time. Leave the row blank to use the next letter; each row can have a different number of seats.</p>
+            <div class="form-grid form-grid--2">
+              <div class="form-field">
+                <label class="form-label" for="sm-row">Row letter <span class="text-muted">(optional)</span></label>
+                <input id="sm-row" class="form-control" formControlName="row" maxlength="1" placeholder="Next row" />
+                <app-field-error [control]="addForm.controls.row" label="Row letter" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="sm-count">Seats</label>
+                <input id="sm-count" class="form-control" type="number" min="1" max="20" formControlName="count" />
+                <app-field-error [control]="addForm.controls.count" label="Number of seats" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="sm-cat">Category</label>
+              <select id="sm-cat" class="form-control" formControlName="category">
+                @for (c of categories; track c.key) { <option [value]="c.key">{{ c.label }}</option> }
+              </select>
+            </div>
+            <button type="submit" class="btn btn--outline"><span class="icon" aria-hidden="true">add</span>Add {{ addForm.controls.row.value || nextRowLetter() || 'row' }}</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel__head"><h2>Whole row</h2></div>
+          <div class="panel__body form-grid">
+            <div class="form-field">
+              <label class="form-label" for="sm-rowact">Row</label>
+              <select id="sm-rowact" class="form-control" [value]="rowForAction()" (change)="onRowPick($event)">
+                <option value="">Choose a row</option>
+                @for (r of rows(); track r) { <option [value]="r">Row {{ r }}</option> }
+              </select>
+            </div>
+            <div class="cluster">
+              <button type="button" class="btn btn--outline btn--sm" (click)="setRow(true)"><span class="icon" aria-hidden="true">block</span>Block row</button>
+              <button type="button" class="btn btn--outline btn--sm" (click)="setRow(false)"><span class="icon" aria-hidden="true">lock_open</span>Unblock row</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  }
+}

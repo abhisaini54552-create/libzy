@@ -1,0 +1,127 @@
+<app-page-header [title]="'Welcome back, ' + firstName()" subtitle="Here is how your libraries are doing today.">
+  @if ((workspace.data()?.libraries?.length ?? 0) > 1) {
+    <label class="sr-only" for="owner-lib-filter">Show figures for</label>
+    <select id="owner-lib-filter" class="form-control filter-select" [value]="libraryFilter()" (change)="onFilter($event)">
+      <option value="all">All libraries</option>
+      @for (lib of workspace.data()?.libraries ?? []; track lib.id) {
+        <option [value]="lib.id">{{ lib.name }}</option>
+      }
+    </select>
+  }
+  <a routerLink="/owner/libraries/new" class="btn btn--primary"><span class="icon" aria-hidden="true">add</span>Add library</a>
+</app-page-header>
+
+@if (workspace.loading()) {
+  <app-loader label="Loading your business overview…" />
+} @else if (workspace.error(); as error) {
+  <app-empty-state icon="cloud_off" tone="danger" title="Couldn't load your dashboard" [message]="error">
+    <button type="button" class="btn btn--primary" (click)="workspace.reload()"><span class="icon" aria-hidden="true">refresh</span>Try again</button>
+  </app-empty-state>
+} @else if (!workspace.data()?.libraries?.length) {
+  <app-empty-state icon="storefront" title="List your first library" message="Add your library to start taking seat bookings and memberships from students in Indore.">
+    <a routerLink="/owner/libraries/new" class="btn btn--primary">Add library</a>
+  </app-empty-state>
+} @else {
+  <section class="grid grid--stats mb-6" aria-label="Key metrics">
+    @for (metric of metrics(); track metric.id) {
+      <app-stat-card [metric]="metric" />
+    }
+  </section>
+
+  <div class="dashboard-grid">
+    <div class="dashboard-stack">
+      <section class="panel">
+        <div class="panel__head">
+          <h2>Revenue, last 6 months</h2>
+          <span class="text-sm text-muted">{{ sixMonthTotal() | inr }} in total</span>
+        </div>
+        <div class="panel__body">
+          <app-chart [config]="revenueChart()" [label]="revenueLabel()" height="260px" />
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <h2>Recent bookings</h2>
+          <a routerLink="/owner/seats/calendar">Booking calendar</a>
+        </div>
+        <div class="panel__body panel__body--flush">
+          @if (recentBookings().length) {
+            <div class="table-responsive">
+              <table class="table table--stack">
+                <thead>
+                  <tr><th scope="col">Student</th><th scope="col">Library</th><th scope="col">Seat</th><th scope="col">Plan</th><th scope="col">Amount</th><th scope="col">Status</th></tr>
+                </thead>
+                <tbody>
+                  @for (b of recentBookings(); track b.id) {
+                    <tr>
+                      <td data-label="Student"><a [routerLink]="['/owner/students', b.userId]">{{ studentNames().get(b.userId) ?? 'Student' }}</a></td>
+                      <td data-label="Library">{{ b.libraryName }}</td>
+                      <td data-label="Seat">{{ b.seatLabel }} · {{ slotMeta[b.slot].label }}</td>
+                      <td data-label="Plan">{{ b.planName }}</td>
+                      <td data-label="Amount">{{ b.price.total | inr }}</td>
+                      <td data-label="Status"><span class="badge badge--{{ statusMeta[b.status].tone }}">{{ statusMeta[b.status].label }}</span></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <app-empty-state icon="event_seat" title="No bookings yet" message="New bookings will show up here." />
+          }
+        </div>
+      </section>
+    </div>
+
+    <div class="dashboard-stack">
+      <section class="panel">
+        <div class="panel__head">
+          <h2>Business insights</h2>
+          <a routerLink="/owner/insights">See all</a>
+        </div>
+        <div class="panel__body">
+          <p class="text-sm text-muted mb-4">
+            {{ aiConnected ? 'Written by the AI service from your data.' : 'Calculated from your booking data with fixed rules. AI summaries need the AI backend.' }}
+          </p>
+          @if (insights.loading()) {
+            <app-loader label="Analysing…" />
+          } @else if (insights.error(); as error) {
+            <p class="text-muted">{{ error }} <button type="button" class="link-btn" (click)="insights.reload()">Retry</button></p>
+          } @else {
+            <app-insight-list [insights]="topInsights()" />
+          }
+        </div>
+      </section>
+
+      @if (byLibrary().length > 1) {
+        <section class="panel">
+          <div class="panel__head"><h2>Revenue by library</h2></div>
+          <div class="panel__body">
+            <app-chart [config]="libraryChart()" [label]="libraryLabel()" [height]="byLibrary().length * 48 + 40 + 'px'" />
+          </div>
+        </section>
+      }
+
+      <section class="panel">
+        <div class="panel__head"><h2>Recent activity</h2></div>
+        <div class="panel__body panel__body--flush">
+          @for (item of activity(); track item.id) {
+            <div class="list-row activity" [attr.data-tone]="item.tone">
+              <span class="icon activity__icon" aria-hidden="true">{{ item.icon }}</span>
+              <div class="list-row__main">
+                @if (item.link) {
+                  <a [routerLink]="item.link">{{ item.text }}</a>
+                } @else {
+                  <span>{{ item.text }}</span>
+                }
+                <small class="text-muted">{{ item.at | timeAgo }}</small>
+              </div>
+            </div>
+          } @empty {
+            <p class="text-muted text-sm panel-pad">No activity yet.</p>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+}

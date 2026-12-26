@@ -1,0 +1,118 @@
+<div class="dashboard-grid">
+  <div class="dashboard-stack">
+    <section class="panel">
+      <div class="panel__head">
+        <h2>Subjects</h2>
+        <span class="text-sm" [class.over]="capacity().requested > capacity().available">{{ capacity().requested }} / {{ capacity().available }} h per week</span>
+      </div>
+      @if (capacity().requested > capacity().available) {
+        <div class="alert alert--warning capacity">
+          <span class="icon" aria-hidden="true">warning</span>
+          Your subjects need more hours than your schedule has. Each subject will be scaled down, with high-priority subjects keeping more time.
+        </div>
+      }
+      <ul class="subjects">
+        @for (s of subjects(); track s.id) {
+          <li class="list-row" [class.is-editing]="s.id === editingId()">
+            <span class="swatch" [style.background]="s.color" aria-hidden="true"></span>
+            <span class="list-row__main">
+              <strong>{{ s.name }}</strong>
+              <small>{{ s.weeklyHours }} h/week · {{ priorityMeta[s.priority].label }} priority</small>
+            </span>
+            <button type="button" class="btn btn--icon btn--ghost" (click)="edit(s)" [attr.aria-label]="'Edit ' + s.name"><span class="icon" aria-hidden="true">edit</span></button>
+            <button type="button" class="btn btn--icon btn--ghost" (click)="store.removeSubject(s)" [attr.aria-label]="'Delete ' + s.name"><span class="icon" aria-hidden="true">delete</span></button>
+          </li>
+        } @empty {
+          <li class="panel__body text-muted text-sm">No subjects yet. Add your first one below.</li>
+        }
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head"><h2>{{ editingId() ? 'Edit subject' : 'Add a subject' }}</h2></div>
+      <form class="panel__body form-grid" [formGroup]="subjectForm" (ngSubmit)="saveSubject()" novalidate>
+        <div class="form-grid form-grid--2">
+          <div class="form-field">
+            <label class="form-label" for="sub-name">Name</label>
+            <input id="sub-name" class="form-control" formControlName="name" placeholder="e.g. Indian Polity" maxlength="40" />
+            <app-field-error [control]="subjectForm.controls.name" label="Name" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="sub-hours">Hours per week</label>
+            <input id="sub-hours" class="form-control" type="number" min="1" max="40" formControlName="weeklyHours" />
+            <app-field-error [control]="subjectForm.controls.weeklyHours" label="Hours per week" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="sub-priority">Priority</label>
+            <select id="sub-priority" class="form-control" formControlName="priority">
+              @for (p of priorities; track p) {
+                <option [value]="p">{{ priorityMeta[p].label }}</option>
+              }
+            </select>
+          </div>
+          <fieldset class="form-field">
+            <legend class="form-label">Colour</legend>
+            <div class="colors">
+              @for (c of colors; track c) {
+                <label class="color" [style.background]="c">
+                  <input type="radio" formControlName="color" [value]="c" [attr.aria-label]="'Colour ' + c" />
+                </label>
+              }
+            </div>
+          </fieldset>
+        </div>
+        <div class="cluster">
+          <button type="submit" class="btn btn--primary">{{ editingId() ? 'Save subject' : 'Add subject' }}</button>
+          @if (editingId()) {
+            <button type="button" class="btn btn--ghost" (click)="cancelEdit()">Cancel</button>
+          }
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel__head"><h2>Schedule settings</h2></div>
+    <form class="panel__body form-grid" [formGroup]="settingsForm" (ngSubmit)="saveSettings()" novalidate>
+      <div class="form-field">
+        <label class="form-label" for="set-hours">Study hours per day</label>
+        <input id="set-hours" class="form-control" type="number" min="1" max="14" formControlName="dailyHours" />
+        <app-field-error [control]="settingsForm.controls.dailyHours" label="Study hours" />
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="set-start">First session starts at</label>
+        <input id="set-start" class="form-control" type="time" formControlName="startTime" />
+        <app-field-error [control]="settingsForm.controls.startTime" label="Start time" />
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="set-rest">Rest day</label>
+        <select id="set-rest" class="form-control" formControlName="restDay">
+          <option value="">No rest day</option>
+          @for (d of days; track d.value) {
+            <option [value]="d.value">{{ d.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-grid form-grid--2">
+        <div class="form-field">
+          <label class="form-label" for="set-block">Session length</label>
+          <select id="set-block" class="form-control" formControlName="blockMinutes">
+            @for (m of blockOptions; track m) {
+              <option [ngValue]="m">{{ m }} min</option>
+            }
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="set-break">Break</label>
+          <select id="set-break" class="form-control" formControlName="breakMinutes">
+            @for (m of breakOptions; track m) {
+              <option [ngValue]="m">{{ m ? m + ' min' : 'None' }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn--primary" [disabled]="settingsForm.pristine">Save settings</button>
+      <p class="form-hint">New settings apply when a week is built. Rebuild the current week from the Week tab to use them now.</p>
+    </form>
+  </section>
+</div>

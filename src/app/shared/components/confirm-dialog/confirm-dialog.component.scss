@@ -1,0 +1,36 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  background: rgb(15 23 42 / 0.5);
+  backdrop-filter: blur(3px);
+  animation: fade-in 0.15s ease;
+}
+
+.dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: calc(var(--z-dialog) + 1);
+  width: min(440px, calc(100vw - 32px));
+  padding: var(--space-6);
+  transform: translate(-50%, -50%);
+  box-shadow: var(--shadow-lg);
+  animation: fade-in 0.15s ease;
+
+  h3 { margin: var(--space-4) 0 var(--space-2); }
+  p { color: var(--color-text-muted); }
+}
+
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+
+  @media (max-width: 575.98px) {
+    flex-direction: column-reverse;
+    .btn { width: 100%; }
+  }
+}

@@ -1,0 +1,8 @@
+.stars {
+  display: inline-flex;
+  color: #f59e0b;
+  .icon { font-size: 18px; }
+  .is-empty { color: var(--color-border-strong); }
+  &[data-size='sm'] .icon { font-size: 15px; }
+  &[data-size='lg'] .icon { font-size: 24px; }
+}
